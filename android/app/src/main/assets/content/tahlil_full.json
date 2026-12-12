@@ -2,7 +2,7 @@
  "kategori": "dzikir",
  "modul": "tahlil",
  "sumber_url": "https://quran.nu.or.id/tahlil",
- "sumber_umum": "Susunan Tahlil Ringkas (16 seksi) & Lengkap (32 seksi) diambil dari Tahlil-App (Kitab Tahlil Lengkap Malam Jumat) atas permintaan pengguna (2026-12-12); lafaz transisi dan wiridnya mengikuti konvensi NU Online. Susunan Buku Imam (22 bagian) tetap mengikuti dokumen jamaah “Tahlil dan doa IMAM” (2026-10-18). Entri `istighfar` lama (HR Muslim 591) dipertahankan sebagai target rujukan dzikir.json#istighfar.",
+ "sumber_umum": "Susunan Tahlil Ringkas (16 seksi) & Lengkap (32 seksi) diambil dari Tahlil-App (Kitab Tahlil Lengkap Malam Jumat) atas permintaan pengguna (2026-12-12); lafaz transisi dan wiridnya mengikuti konvensi NU Online. Susunan Buku Imam (22 bagian) tetap mengikuti dokumen jamaah “Tahlil dan doa IMAM” (2026-10-18). Entri warisan (istighfar HR Muslim 591, doa mayit, dan enam penunjuk rujukan surah/ayat Kursi MSI LPMQ Kemenag) dipertahankan tanpa susunan.",
  "bagian": [
   {
    "id": "ta_pembuka",
@@ -555,6 +555,37 @@
    "terjemahan": "Ya Allah, ampunilah dia, rahmatilah dia, sejahterakanlah dia dan maafkanlah dia.",
    "kategori": "hadis",
    "sumber": "HR Muslim (doa jenazah) — sunnah.com"
+  },
+  {
+   "id": "ikhlas",
+   "judul": "Surat Al-Ikhlas",
+   "ulangi": 3,
+   "rujukan_file": "surah_112.json"
+  },
+  {
+   "id": "falaq",
+   "judul": "Surat Al-Falaq",
+   "rujukan_file": "surah_113.json"
+  },
+  {
+   "id": "nas",
+   "judul": "Surat An-Nas",
+   "rujukan_file": "surah_114.json"
+  },
+  {
+   "id": "fatihah_1",
+   "judul": "Surat Al-Fatihah",
+   "rujukan_file": "surah_001.json"
+  },
+  {
+   "id": "kursi",
+   "judul": "Ayat Kursi (Al-Baqarah 255)",
+   "rujukan_file": "ayat_kursi.json"
+  },
+  {
+   "id": "fatihah_2",
+   "judul": "Al-Fatihah penutup",
+   "rujukan_file": "surah_001.json"
   }
  ],
  "catatan_verifikasi": "Teks Tahlil & doa diambil apa adanya dari bundel web Tahlil-App (SecretArrow/Tahlil-App, web/src/data/tahlil-content*.ts) dan divalidasi gate konten CI. Susunan tahlil dapat berbeda menurut tradisi; susunan ini bukan satu-satunya yang benar."

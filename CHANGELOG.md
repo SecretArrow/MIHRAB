@@ -13,8 +13,9 @@ Versi mengikuti [Semantic Versioning](https://semver.org/lang/id/).
   web Tahlil-App) dan **Tahlil Ringkas** (16 bagian — seksi yang bloknya identik memakai
   bagian yang sama, 5 seksi khas Ringkas jadi bagian `ta_rk_*`). Susunan Buku Imam (22
   bagian `bi_*`) tidak disentuh; entri warisan `istighfar` (HR Muslim 591, target rujukan
-  `dzikir.json#istighfar`) dan `doa_mayit` (penjaga LafazSama menuntutnya di dua modul)
-  dipertahankan tanpa susunan. Teks Arab Tahlil-App
+  `dzikir.json#istighfar`) dan `doa_mayit` (penjaga LafazSama menuntutnya di dua modul) serta enam penunjuk rujukan
+  surah/ayat Kursi (penjaga RujukanKontenBawaan memaku 6 kunci `rujukan_file`)
+  dipertahankan tanpa susunan — total 67 bagian. Teks Arab Tahlil-App
   berharakat penuh dengan tanda ayat mushaf `۝X`. Chip Android (`TahlilScreen`) menunjuk
   `ta_ringkas`/`ta_lengkap`/`buku_imam`; nilai preferensi lama jatuh ke susunan pertama
   secara aman (`PreferensiSusunan.idAktif`). Verifikasi: `validate_content.py --strict`,
