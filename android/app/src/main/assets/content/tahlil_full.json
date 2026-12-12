@@ -546,6 +546,15 @@
    "terjemahan": "Aku memohon ampun kepada Allah Yang Maha Agung, yang tidak ada tuhan selain Dia Yang Maha Hidup lagi Maha Berdiri Sendiri, dan aku bertaubat kepada-Nya.",
    "ulangi": 3,
    "sumber": "HR Muslim 591 — sunnah.com; versi umum membaca bentuk ringkas lafaz ini"
+  },
+  {
+   "id": "doa_mayit",
+   "judul": "Doa untuk jenazah (laki-laki; untuk perempuan: لَهَا / وَارْحَمْهَا / وَعَافِهَا / وَاعْفُ عَنْهَا)",
+   "arab": "اَللّٰهُمَّ اغْفِرْ لَهُ وَارْحَمْهُ وَعَافِهِ وَاعْفُ عَنْهُ",
+   "latin": "Allahummaghfir lahu warhamhu wa 'afihi wa'fu 'anhu.",
+   "terjemahan": "Ya Allah, ampunilah dia, rahmatilah dia, sejahterakanlah dia dan maafkanlah dia.",
+   "kategori": "hadis",
+   "sumber": "HR Muslim (doa jenazah) — sunnah.com"
   }
  ],
  "catatan_verifikasi": "Teks Tahlil & doa diambil apa adanya dari bundel web Tahlil-App (SecretArrow/Tahlil-App, web/src/data/tahlil-content*.ts) dan divalidasi gate konten CI. Susunan tahlil dapat berbeda menurut tradisi; susunan ini bukan satu-satunya yang benar."

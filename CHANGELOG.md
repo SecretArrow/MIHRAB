@@ -12,14 +12,15 @@ Versi mengikuti [Semantic Versioning](https://semver.org/lang/id/).
   digantikan **Tahlil Lengkap** (32 bagian `ta_*`, urutan & teks persis 32 seksi bundel
   web Tahlil-App) dan **Tahlil Ringkas** (16 bagian — seksi yang bloknya identik memakai
   bagian yang sama, 5 seksi khas Ringkas jadi bagian `ta_rk_*`). Susunan Buku Imam (22
-  bagian `bi_*`) tidak disentuh; entri `istighfar` lama (HR Muslim 591) dipertahankan
-  tanpa susunan sebagai target rujukan `dzikir.json#istighfar`. Teks Arab Tahlil-App
+  bagian `bi_*`) tidak disentuh; entri warisan `istighfar` (HR Muslim 591, target rujukan
+  `dzikir.json#istighfar`) dan `doa_mayit` (penjaga LafazSama menuntutnya di dua modul)
+  dipertahankan tanpa susunan. Teks Arab Tahlil-App
   berharakat penuh dengan tanda ayat mushaf `۝X`. Chip Android (`TahlilScreen`) menunjuk
   `ta_ringkas`/`ta_lengkap`/`buku_imam`; nilai preferensi lama jatuh ke susunan pertama
   secara aman (`PreferensiSusunan.idAktif`). Verifikasi: `validate_content.py --strict`,
-  simulasi penjaga JVM (LafazSama 173 lafaz tanpa penyimpangan, `ragam_dokumen` tetap 22,
-  jumlah bagian 60 selaras docs), dan uji urutan/isi langsung terhadap ekstraksi
-  Tahlil-App — semua lulus.
+  simulasi penjaga JVM (LafazSama 210 lafaz tanpa penyimpangan, `ragam_dokumen` tetap 22,
+  jumlah bagian 61 selaras docs, penjaga doa mayit dua modul, atribusi edisi), dan uji
+  urutan/isi langsung terhadap ekstraksi Tahlil-App — semua lulus.
 - **Sistem Pengaturan Tahlil-App diimplementasikan ke versi web** (permintaan pengguna,
   2026-12-12). Panel "⚙ Pengaturan" di `web/` membawa: toggle Teks Arab/Transliterasi/
   Terjemahan, Koma pada Teks Arab (sisip koma sebelum sambungan وَ — ayat Qur'an tidak
