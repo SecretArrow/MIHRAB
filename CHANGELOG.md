@@ -5,6 +5,8 @@ Versi mengikuti [Semantic Versioning](https://semver.org/lang/id/).
 
 ## [Unreleased]
 
+## [1.20.0] - 2026-12-12
+
 ### Ditambah
 - **Konten Tahlil & doa diambil dari Tahlil-App** (permintaan pengguna, 2026-12-12:
   *"Untuk Tahlil dan doa saya mau ambilkan dari SecretArrow/Tahlil-App, buatkan versi
@@ -38,6 +40,8 @@ Versi mengikuti [Semantic Versioning](https://semver.org/lang/id/).
   TajwidUtil, WaqafUtil, HamzaWashalUtil) — teks bacaan tidak pernah diubah, hanya
   diberi warna/dipotong baris. Daftar Arwah ikut menempel pada kartu slot arwah
   Tahlil-App (`ta_tawassul_arwah`, `ta_doa_pahala`, `ta_rk_doa`) di samping Buku Imam.
+
+**Rilis otomatis** dari commit `9ee8d5d670e27574cd1937fb7bdde9d98629fa33`: seluruh pipeline push `main` (CI lint+unit+build, E2E emulator, workflow-lint) telah lulus sebelum versi dinaikkan. Versi dan changelog ditulis oleh `tools/naik_versi.py` melalui `.github/workflows/auto-release.yml`; catatan lengkap perubahan dihasilkan otomatis pada GitHub Release tag `v1.20.0`.
 
 ## [1.19.3] - 2026-10-31
 
