@@ -1,0 +1,82 @@
+/* Font Arab yang dibundel (subset arab) — pilihan font di Pengaturan.
+   Amiri, Amiri Quran, Scheherazade New, Noto Naskh Arabic, Lateef: Google Fonts
+   (Lisensi OFL). Uthman Taha Naskh: KFGQPC, disalin dari bundel Tahlil-App. */
+@font-face {
+  font-family: 'Amiri';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('fonts/amiri-400.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Amiri';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url('fonts/amiri-700.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Amiri Quran';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('fonts/amiri-quran-400.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Lateef';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('fonts/lateef-400.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Noto Naskh Arabic';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('fonts/noto-naskh-arabic-400.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Noto Naskh Arabic';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url('fonts/noto-naskh-arabic-700.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Scheherazade New';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('fonts/scheherazade-new-400.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Scheherazade New';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url('fonts/scheherazade-new-700.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Uthman Taha Naskh';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('fonts/uthman-taha-400.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Uthman Taha Naskh';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url('fonts/uthman-taha-700.woff2') format('woff2');
+}

@@ -5,6 +5,38 @@ Versi mengikuti [Semantic Versioning](https://semver.org/lang/id/).
 
 ## [Unreleased]
 
+### Ditambah
+- **Konten Tahlil & doa diambil dari Tahlil-App** (permintaan pengguna, 2026-12-12:
+  *"Untuk Tahlil dan doa saya mau ambilkan dari SecretArrow/Tahlil-App, buatkan versi
+  Ringkas dan Lengkapnya masing-masing sesuai UI/UX MIHRAB"*). Kedua susunan NU Online
+  digantikan **Tahlil Lengkap** (32 bagian `ta_*`, urutan & teks persis 32 seksi bundel
+  web Tahlil-App) dan **Tahlil Ringkas** (16 bagian — seksi yang bloknya identik memakai
+  bagian yang sama, 5 seksi khas Ringkas jadi bagian `ta_rk_*`). Susunan Buku Imam (22
+  bagian `bi_*`) tidak disentuh; entri `istighfar` lama (HR Muslim 591) dipertahankan
+  tanpa susunan sebagai target rujukan `dzikir.json#istighfar`. Teks Arab Tahlil-App
+  berharakat penuh dengan tanda ayat mushaf `۝X`. Chip Android (`TahlilScreen`) menunjuk
+  `ta_ringkas`/`ta_lengkap`/`buku_imam`; nilai preferensi lama jatuh ke susunan pertama
+  secara aman (`PreferensiSusunan.idAktif`). Verifikasi: `validate_content.py --strict`,
+  simulasi penjaga JVM (LafazSama 173 lafaz tanpa penyimpangan, `ragam_dokumen` tetap 22,
+  jumlah bagian 60 selaras docs), dan uji urutan/isi langsung terhadap ekstraksi
+  Tahlil-App — semua lulus.
+- **Sistem Pengaturan Tahlil-App diimplementasikan ke versi web** (permintaan pengguna,
+  2026-12-12). Panel "⚙ Pengaturan" di `web/` membawa: toggle Teks Arab/Transliterasi/
+  Terjemahan, Koma pada Teks Arab (sisip koma sebelum sambungan وَ — ayat Qur'an tidak
+  diubah), Koma = Baris Baru, Warnai Kata Arab, **Tajwid** (7 aturan berwarna + tanda
+  Hamzatul Washal), **Warnai Waqaf** (biru pada huruf yang berubah bacaannya saat
+  berhenti), **Gulir Otomatis** (mode Terus-menerus/Per Blok, kecepatan 0.1–25, jeda per
+  bagian, FAB oranye yang bisa digeser dan posisinya tersimpan, ketuk layar = jeda),
+  **Pilihan 6 font Arab** (Amiri, Amiri Quran, Scheherazade New, Uthman Taha, Noto Naskh,
+  Lateef — dibundel di `web/fonts/`, tanpa CDN), Mode Tebal, slider tipografi (ukuran,
+  jarak antarbaris/antarkalimat/antarkata/antar huruf), perataan Smart/Kanan/Justifikasi/
+  Tengah, pratinjau langsung dengan legenda warna, **tema gelap/terang**, dan tombol
+  Reset — semua tersimpan otomatis di localStorage. Mesin teks Arabnya adalah port
+  baris-per-baris dari Tahlil-App (koma, pemecah kalimat, tanda ayat, warna kata,
+  TajwidUtil, WaqafUtil, HamzaWashalUtil) — teks bacaan tidak pernah diubah, hanya
+  diberi warna/dipotong baris. Daftar Arwah ikut menempel pada kartu slot arwah
+  Tahlil-App (`ta_tawassul_arwah`, `ta_doa_pahala`, `ta_rk_doa`) di samping Buku Imam.
+
 ## [1.19.3] - 2026-10-31
 
 ### Diperbaiki

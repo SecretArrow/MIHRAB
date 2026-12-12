@@ -13,8 +13,8 @@ Sumber resmi yang diizinkan (gate CI `tools/validate_content.py`):
 | `yasin_full.json` | Yasin 83 ayat (Arab, latin, terjemahan) | **MSI LPMQ Kemenag** + transliterasi & terjemah Kemenag | ✅ resmi |
 | `surah_001/112/113/114.json` | Al-Fatihah, Al-Ikhlas, Al-Falaq, An-Nas | idem | ✅ resmi |
 | `ayat_kursi.json` | Ayat Kursi (Al-Baqarah 255) | idem | ✅ resmi |
-| `tahlil_full.json` | 63 bagian susunan tahlil (Tahlil & Doa Arwah): 41 susunan NU Online + 22 bagian khusus Buku Imam (`bi_*`, bertanda `ragam_dokumen`) | **NU Online** (quran.nu.or.id/tahlil) + MSI Kemenag (berkas rujukan) + terjemah Kemenag 2019 (Baqarah 284-286) + sunnah.com (doa mayit); bagian `bi_*`: dokumen jamaah "Tahlil dan doa IMAM" (2026-10-18, metadata dokumen: NU Online) — teks dokumen dengan harakat Arab dilengkapi dan transliterasi Latin disederhanakan polos (permintaan pengguna 2026-10-19), tanpa terjemahan; penanda `ragam_dokumen` mengecualikannya dari penjaga LafazSama karena dokumen sumbernya memang berbeda | ✅ resmi + ⚠️ jamaah (bi_*) |
-| `tahlil.json` | Deskriptor 3 susunan (id merujuk `tahlil_full`): **Tahlil Lengkap — NU Online** (41 bagian) + **Tahlil Ringkas — NU Online** (28 bagian, susunan asli tab Ringkas di halamannya) + **Buku Imam — Tahlil dan doa imam** (22 bagian) | NU Online (quran.nu.or.id/tahlil) untuk dua versi; Buku Imam: buku panduan tahlil imam milik jamaah (dokumen pengguna "Tahlil dan doa IMAM", 2026-10-18) — 22 bagian khusus `bi_*`, teks dokumen dengan harakat Arab dilengkapi dan transliterasi Latin disederhanakan polos, termasuk takbir antar surat yang menyatu; tanpa terjemahan karena dokumen tak menyertakannya | ✅ resmi + ⚠️ jamaah (Buku Imam) |
+| `tahlil_full.json` | 60 bagian susunan tahlil (Tahlil & Doa Arwah): 37 bagian `ta_*` Tahlil-App (32 seksi Lengkap + 5 seksi khas Ringkas) + 22 bagian khusus Buku Imam (`bi_*`, bertanda `ragam_dokumen`) + entri `istighfar` lama (HR Muslim 591, tanpa susunan — target rujukan `dzikir.json#istighfar`) | **Tahlil-App** (SecretArrow/Tahlil-App — Kitab Tahlil Lengkap Malam Jumat; diambil apa adanya dari bundel webnya, permintaan pengguna 2026-12-12; lafaz transisi & wirid mengikuti konvensi NU Online) + MSI Kemenag (berkas rujukan surah & ayat Kursi, dipakai modul lain); bagian `bi_*`: dokumen jamaah "Tahlil dan doa IMAM" (2026-10-18) — teks dokumen dengan harakat Arab dilengkapi dan transliterasi Latin disederhanakan polos (permintaan pengguna 2026-10-19), tanpa terjemahan; penanda `ragam_dokumen` mengecualikannya dari penjaga LafazSama karena dokumen sumbernya memang berbeda | ✅ resmi + ⚠️ jamaah (bi_*) |
+| `tahlil.json` | Deskriptor 3 susunan (id merujuk `tahlil_full`): **Tahlil Lengkap** (32 bagian `ta_*`) + **Tahlil Ringkas** (16 bagian — memakai ulang bagian Lengkap yang bloknya identik, ditambah 5 bagian khas Ringkas) + **Buku Imam — Tahlil dan doa imam** (22 bagian) | Tahlil-App (SecretArrow/Tahlil-App — Kitab Tahlil Lengkap Malam Jumat, permintaan pengguna 2026-12-12: kedua versi diambil dari sana, urutan persis sumbernya); Buku Imam: buku panduan tahlil imam milik jamaah (dokumen pengguna "Tahlil dan doa IMAM", 2026-10-18) — 22 bagian khusus `bi_*`, teks dokumen dengan harakat Arab dilengkapi dan transliterasi Latin disederhanakan polos, termasuk takbir antar surat yang menyatu; tanpa terjemahan karena dokumen tak menyertakannya | ✅ resmi + ⚠️ jamaah (Buku Imam) |
 | `tahlil_imam.json` | Mode Imam Tahlil: aba-aba + label siapa membaca per bagian (Bersama/Imam/Sendiri-sendiri) — bacaan Mode Imam kini susunan Buku Imam (22 bagian `bi_*`, permintaan pengguna 2026-10-19, bukan lagi Lengkap); entri panduan 41 bagian Lengkap dipertahankan sebagai rujukan padanan peran | Peran: NU Online (quran.nu.or.id/tahlil) — panduan pelaksanaan umum tradisi tahlil; bacaan: dokumen jamaah "Tahlil dan doa IMAM" (2026-10-18) — dokumen tak mencantumkan penanda peran, lencana `bi_*` diturunkan dari padanan tahapan panduan | ✅ resmi (peran) + ⚠️ jamaah (bacaan) |
 | `adzan.json` | Lafaz adzan, iqomah, doa setelah adzan, menjawab adzan | **sunnah.com** (hadis sahih) + Fasolatan Kemenag | ✅ resmi |
 | `dzikir.json` | Dzikir & doa harian — 5 kelompok: *setelah sholat*, *pagi & petang*, *harian*, *doa khusus*, *doa memohon ampunan* | **sunnah.com** + Qur'an Kemenag (sumber per-entri) | ✅ resmi |
@@ -42,7 +42,8 @@ karena itu wajib menyatakan `kategori`:
 Kategori boleh dinyatakan **sekali di tingkat berkas**, dan **ditimpa per entri** bila berkasnya
 bercampur. Contohnya `sholat_bacaan.json` bertingkat berkas `hadis`, tetapi entri `niat`-nya
 `tradisi` dan `fatihah`/`surat_setelah_fatihah` `quran`; `tahlil_full.json` bertingkat `dzikir`
-dengan `tawassul_*` = `tradisi`, potongan Al-Baqarah/Al-Ahzab = `quran`, dan `doa_mayit` = `hadis`.
+dengan bagian tawassul & doa Tahlil-App = `tradisi`, potongan Al-Qur'an = `quran`, wirid & tahlil
+= `dzikir`, dan bagian `bi_*` (Buku Imam) mewarisi tingkat berkas.
 
 Kunci di luar daftar di atas **gagal di gate CI**. Di aplikasi, `SumberKategori.dikenal()`
 menyaringnya sehingga kunci tak dikenal **tidak ditampilkan sama sekali** — lebih baik tanpa label
@@ -69,7 +70,31 @@ dijalankan di CI) sehingga jejak pengambilan data dapat diaudit dan diulang. Inv
 uji `ContentSourceTest.quranTextUsesMsiAndOfficialTransliteration` dan
 `ContentSourceTest.noContentFileCitesNonOfficialTextSource`.
 
-## Pembaruan susunan Tahlil — NU Online (selesai)
+## Pembaruan susunan Tahlil — Tahlil-App (2026-12-12)
+
+Permintaan pengguna: *"Untuk Tahlil dan doa saya mau ambilkan dari SecretArrow/Tahlil-App,
+buatkan versi Ringkas dan Lengkapnya masing-masing sesuai UI/UX MIHRAB."*
+
+- Kedua susunan NU Online (`nu_online_lengkap` 41 bagian, `nu_online_ringkas` 28 bagian)
+  **digantikan** `ta_lengkap` (32 bagian) dan `ta_ringkas` (16 bagian) — isi & urutan persis
+  bundel web Tahlil-App (`web/src/data/tahlil-content.ts` + `tahlil-content-ringkas.ts`),
+  diekstrak tanpa suntingan teks. Seksi Ringkas yang bloknya identik dengan Lengkap memakai
+  bagian yang sama (Tahlil-App sendiri memakai ulang lewat `reuse()`/`blockOf()`).
+- Susunan **Buku Imam tidak disentuh** (22 bagian `bi_*`, penanda `ragam_dokumen` tetap 22).
+- Entri `istighfar` lama (HR Muslim 591) dipertahankan **tanpa susunan** semata sebagai target
+  rujukan `dzikir.json#istighfar` — kelompok "Doa memohon ampunan" tidak berubah lafaznya.
+- ID susunan lama dihapus: chip pemilih versi di `TahlilScreen` kini menunjuk `ta_ringkas` /
+  `ta_lengkap` / `buku_imam`, dan nilai localStorage web `tahlil_susunan` lama jatuh ke
+  susunan pertama secara aman.
+- Teks Arab Tahlil-App berharakat penuh dengan tanda ayat mushaf `۝X` — di web, tanda itu
+  dirender sebagai lingkaran angka (renderer ayah mark) dan bagian tanpa tanda ayat dipecah
+  per klausa koma, mengikuti mesin render Tahlil-App yang diporting ke `web/aplikasi.js`.
+
+## Pembaruan susunan Tahlil — NU Online (sejarah)
+
+> Catatan: bagian ini menjelaskan pembaruan susunan **lama** yang kini telah digantikan
+> Tahlil-App (lihat bagian di atas). Klaim rujukan di bawah hanya berlaku pada masa itu;
+> entri `istighfar` HR Muslim 591 tetap dipertahankan hingga kini sebagai target rujukan.
 
 Susunan Tahlil diperbarui mengikuti halaman resmi **NU Online** (`quran.nu.or.id/tahlil`, domain
 `nu.or.id` ada di whitelist): Tawassul 4 bagian, Al-Ikhlas/Falaq/Nas/Fatihah/Ayat Kursi via
@@ -100,7 +125,7 @@ manusia dari sumber resmi.
 | **Lafaz sholawat setelah adzan** | ✅ ada di `adzan.json` (`sholawat_setelah_adzan`) & tampil di layar Doa Adzan | HR Bukhari 3370 — sunnah.com |
 | **Penjelasan waktu membaca tiap bacaan adzan** | ✅ setiap entri di `adzan.json` (`menjawab_adzan`, `sholawat_setelah_adzan`, `doa_setelah_adzan`) punya field `waktu`, dan gate konten menolak entri yang kehilangannya | mengikuti urutan yang diperintahkan pada hadis yang **sudah dikutip entri itu sendiri** (menjawab → sholawat → doa; HR Bukhari & Muslim — sunnah.com). Field `waktu` hanya keterangan berbahasa Indonesia, **bukan lafaz atau hadis baru** |
 | **Niat sholat Jumat** | ⚠️ ditandai belum dicantumkan di panduan sholat | Fasolatan Kemenag / MSI LPMQ |
-| **Susunan Tahlil kedua** (`plan.txt`: "jika memungkinkan") | ✅ dua susunan di `tahlil.json`, keduanya dari NU Online: **Lengkap** (41 bagian) dan **Ringkas** (28 bagian — urutan asli tab "Ringkas" di halamannya); susunan lazim Indonesia yang lama dilepas agar pilihan pengguna persis seperti situs sumbernya | NU Online (quran.nu.or.id/tahlil), diambil langsung dari halaman resminya |
+| **Susunan Tahlil kedua** (`plan.txt`: "jika memungkinkan") | ✅ dua susunan di `tahlil.json`, keduanya dari NU Online: **Lengkap** (41 bagian) dan **Ringkas** (28 bagian — urutan asli tab "Ringkas" di halamannya); susunan lazim Indonesia yang lama dilepas agar pilihan pengguna persis seperti situs sumbernya — *(sejarah; sejak 2026-12-12 kedua susunan diambil dari Tahlil-App, lihat bagian "Pembaruan susunan Tahlil — Tahlil-App")* | NU Online (quran.nu.or.id/tahlil), diambil langsung dari halaman resminya |
 | **Rincian kata syarat/persiapan sholat** (`sholat_syarat.json`) | ⚠️ kerangka berbahasa Indonesia sudah ada dan tampil di layar detail sholat; kalimatnya **belum dicocokkan kata-per-kata** dengan modul Fasolatan resmi | modul Fasolatan Ditjen Bimas Islam (unduhan resmi) |
 
 > Catatan: teks Arab/hadis **tidak pernah** dibuat dengan AI. Bila sumber resmi belum

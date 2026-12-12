@@ -1,532 +1,552 @@
 {
-  "kategori": "dzikir",
-  "modul": "tahlil",
-  "sumber_url": "https://quran.nu.or.id/tahlil",
-  "sumber_umum": "Susunan Tahlil Ringkas (28 bagian) & Lengkap (41 bagian) mengikuti susunan bacaan tahlil yang beredar umum; susunan Buku Imam (22 bagian) mengikuti dokumen jamaah “Tahlil dan doa IMAM” (2026-10-18); bacaan surah dan ayat Kursi memakai MSI LPMQ Kemenag via berkas rujukan; terjemahan Al-Baqarah 284-286 Kemenag edisi 2019; doa mayit dari sunnah.com.",
-  "bagian": [
-    {
-      "id": "tawassul_1",
-      "judul": "Tawassul — Al-Fatihah untuk Rasulullah ﷺ",
-      "arab": "إِلَى حَضْرَةِ النَّبِيِّ الْمُصْطَفَى سَيِّدِنَا مُحمَّدٍ صَلَّى اللهُ عَلَيْهِ وَسَلَّمَ وَاٰلِهِ وَأَزْوَاجِهِ وَأَوْلَادِهِ وَذُرِّيَّاتِهِ الْفَــاتِحَةُ",
-      "latin": "Ila ḫadlratin-nabiyyil-musthafâ sayyidinâ Muḫammadin shallallahu ‘alaihi wa sallama wa âlihi wa azwâjihi wa awlâdihi wa dzurriyyâtihi al-fâtiḫah",
-      "terjemahan": "Kepada yang terhormat Nabi Muhammad ﷺ, segenap keluarga, istri-istrinya, anak-anaknya, dan keturunannya. Bacaan Al-Fatihah ini kami tujukan kepada Allah dan pahalanya untuk mereka semua. Al-Fatihah…",
-      "kategori": "tradisi",
-      "sumber": "Susunan bacaan tahlil umum"
-    },
-    {
-      "id": "tawassul_2",
-      "judul": "Tawassul — para nabi, wali, syuhada, ulama, dan Syekh Abdul Qadir al-Jilani",
-      "arab": "ثُمَّ إِلَى حَضْرَةِ إِخْوَانِهِ مِنَ الْأَنْبِيَاءِ وَالْمُرْسَلِيْنَ وَالْأَوْلِيَاءِ وَالشُّهَدَاءِ وَالصَّالِحِيْنَ وَالصَّحَابَةِ وَالتَّابِعِيْنَ وَالْعُلَمَاءِ الْعَامِلِيْنَ وَالْمُصَنِّفِيْنَ الْمُخْلِصِيْنَ وَجَمِيْعِ الْمَلَائِكَةِ الْمُقَرَّبِيْنَ، خُصُوْصًا إِلَى سَيِّدِنَا الشَّيْخِ عَبْدِ الْقَادِرِ الْجِيْلَانِي الْفَــاتِحَةُ",
-      "latin": "Tsumma ilâ ḫadlrati ikhwânihi minal-anbiya’i wal-mursalîn wal-auliya’i wasy-syuhadâ’i wash-shâlihîn wash-shaḫâbati wat tâbi‘în wal-‘ulamâ’il-‘âmilîn wal-mushannifînal-mukhlishîn wa jamî‘il-malâikatil-muqarrabîn, khusûshan ilâ sayyidinâsy-syaikh ‘abdil qâdir al-jîlânî al-fâtiḫah",
-      "terjemahan": "Lalu kepada segenap saudara beliau dari kalangan pada nabi, rasul, wali, syuhada, orang-orang saleh, sahabat, tabi‘in, ulama al-amilin (yang mengamalkan ilmunya), ulama penulis yang ikhlas, semua malaikat Muqarrabin, terkhusus kepada Syekh Abdul Qadir al-Jilani. Bacaan Al-Fatihah ini kami tujukan kepada Allah dan pahalanya untuk mereka semua. Al-Fatihah.",
-      "kategori": "tradisi",
-      "sumber": "Susunan bacaan tahlil umum"
-    },
-    {
-      "id": "tawassul_3",
-      "judul": "Tawassul — seluruh ahli kubur dan leluhur",
-      "arab": "ثُمَّ إِلَى جَمِيْعِ أَهْلِ الْقُبُوْرِ مِنَ الْمُسْلِمِيْنَ وَالْمُسْلِمَاتِ وَالْمُؤْمِنِيْنَ وَالْمُؤْمِنَاتِ مِنْ مَشَارِقِ الْأَرْضِ إِلَى مَغَارِبِهَا بَرِّهَا وَبَحْرِهَا خُصُوْصًا إِلَى اٰبَائِنَا وَأُمَّهَاتِنَا وَأَجْدَادِنَا وَجَدَّاتِنَا وَمَشَايِخِنَا وَمَشَايِخِ مَشَايِخِنَا وَأَسَاتِذَةِ أَسَاتِذَتِنَا وَلِمَنْ أَحْسَنَ إِلَيْنَا وَلِمَنِ اجْتَمَعْنَا هٰهُنَا بِسَبَبِهِ الْفَاتِحَةُ",
-      "latin": "Tsumma ilâ jamî‘i ahlil-qubûri minal-muslimîna wal-muslimâti wal-mu’minîna wal-mu’minâti min masyâriqil-ardli ilâ maghâribihâ barrihâ wa baḫrihâ khushushan ilâ abâ’inâ wa ummahâtinâ wa ajdâdinâ wa jaddâtina wa masyâkhinâ wa masyâyikhi masyâyikhinâ wa asâtidzati asâtidzatinâ wa liman aḫsana ilainâ wa liman ijtama‘nâ hâhunâ bisababihi, al-fâtiḫah",
-      "terjemahan": "Kemudian kepada semua ahli kubur Muslimin, Muslimat, Mukminin, Mukminat dari Timur ke Barat, baik di laut dan di darat, khususnya bapak kami, ibu kami, kakek kami, nenek kami, guru kami, pengajar dari guru kami, mereka yang telah berbuat baik kepada kami, dan bagi ahli kubur/arwah yang menjadi sebab kami berkumpul di sini. Bacaan Al-Fatihah ini kami tujukan kepada Allah dan pahalanya untuk mereka semua. Al-Fatihah.",
-      "kategori": "tradisi",
-      "sumber": "Susunan bacaan tahlil umum"
-    },
-    {
-      "id": "tawassul_4",
-      "judul": "Tawassul — arwah yang disebutkan namanya",
-      "arab": "ثُمَّ إِلَى جَمِيْعِ أهْلِ الْقُبُوْرِ مِمَّنْ ذُكِرَتْ أَسْمَاؤُهُ فِيْ هٰذِهِ الرِّسَالَةِ حَضْرَةِ رُوْحِ …\nوَحَضْرَةِ رُوْحِ …\nوَحَضْرَةِ رُوْحِ …\nرَحِمَهُمُ اللهُ وَغَفَرَهُمْ، الْفَاتِحَةُ",
-      "latin": "Tsumma ilâ jamî‘i ahlil-qubûri mimman dzukirot asmâ’uhu fi hâdzihir risâlati, ḫadlrati rûhi…, wa ḫadlrati rûhi…, wa ḫadlrati rûhi…, roḫimahumullâhu wa ghafarahum, al-fâtiḫah",
-      "terjemahan": "Kemudian kepada semua ahli kubur, yang namanya disebutkan dalam risalah ini. Kepada…, dan kepada…, dan kepada…. Semoga Allah merahmati dan mengampuni mereka. Bacaan Al-Fatihah ini kami tujukan kepada Allah dan pahalanya untuk mereka semua. Al-Fatihah.",
-      "kategori": "tradisi",
-      "sumber": "Susunan bacaan tahlil umum"
-    },
-    {
-      "id": "ikhlas",
-      "judul": "Surat Al-Ikhlas",
-      "ulangi": 3,
-      "rujukan_file": "surah_112.json"
-    },
-    {
-      "id": "tahlil_takbir_1",
-      "judul": "Tahlil dan takbir setelah Al-Ikhlas",
-      "arab": "لَا إِلٰهَ إِلَّا اللهُ وَاللهُ أَكْبَرُ",
-      "latin": "Lâ ilâha illâllâhu wallâhu akbar",
-      "terjemahan": "Tiada tuhan yang layak disembah kecuali Allah. Allah maha besar."
-    },
-    {
-      "id": "falaq",
-      "judul": "Surat Al-Falaq",
-      "rujukan_file": "surah_113.json"
-    },
-    {
-      "id": "tahlil_takbir_2",
-      "judul": "Tahlil dan takbir setelah Al-Falaq",
-      "arab": "لَا إِلٰهَ إِلَّا اللهُ وَاللهُ أَكْبَرُ",
-      "latin": "Lâ ilâha illâllâhu wallâhu akbar",
-      "terjemahan": "Tiada tuhan yang layak disembah kecuali Allah. Allah maha besar."
-    },
-    {
-      "id": "nas",
-      "judul": "Surat An-Nas",
-      "rujukan_file": "surah_114.json"
-    },
-    {
-      "id": "tahlil_takbir_3",
-      "judul": "Tahlil dan takbir setelah An-Nas",
-      "arab": "لَا إِلٰهَ إِلَّا اللهُ وَاللهُ أَكْبَرُ",
-      "latin": "Lâ ilâha illâllâhu wallâhu akbar",
-      "terjemahan": "Tiada tuhan yang layak disembah kecuali Allah. Allah maha besar."
-    },
-    {
-      "id": "fatihah_1",
-      "judul": "Surat Al-Fatihah",
-      "rujukan_file": "surah_001.json"
-    },
-    {
-      "id": "baqarah_1_5",
-      "judul": "Awal Surat Al-Baqarah (ayat 1-5)",
-      "arab": "بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ، الۤــــــمّۤ ۚ، ذٰلِكَ الْكِتٰبُ لَا رَيْبَ ۛ فِيْهِ ۛ هُدًى لِّلْمُتَّقِيْنَ ۙ، الَّذِيْنَ يُؤْمِنُوْنَ بِالْغَيْبِ وَيُقِيْمُوْنَ الصَّلٰوةَ وَمِمَّا رَزَقْنٰهُمْ يُنْفِقُوْنَ ۙ، وَالَّذِيْنَ يُؤْمِنُوْنَ بِمَآ اُنْزِلَ اِلَيْكَ وَمَآ اُنْزِلَ مِنْ قَبْلِكَ ۚ وَبِالْاٰخِرَةِ هُمْ يُوْقِنُوْنَ ۗ، اُولٰۤىِٕكَ عَلٰى هُدًى مِّنْ رَّبِّهِمْ ۙ وَاُولٰۤىِٕكَ هُمُ الْمُفْلِحُوْنَ",
-      "latin": "Bismillâhir-rahmânir-rahîm(i), Alif Lâm Mîm, dzâlikal-kitâbu lâ raiba fîhi, hudal-lilmuttaqîn, al-ladzîna yu’minûna bil-ghaibi wa yuqîmûnash-shalâta wa mimmâ razaqnâhum yunfiqûn, wal-ladzîna yu’minûna bimâ unzila ilaika wa mâ unzila min qablika, wa bil-âkhirati hum yûqinûn, ulâ’ika ‘alâ hudam mir rabbihim wa ulâ’ika humul-mufliḫûn.",
-      "terjemahan": "Dengan menyebut nama Allah yang maha pengasih lagi maha penyayang. Alif lam mim. Demikian itu kitab ini tidak ada keraguan padanya. Sebagai petunjuk bagi mereka yang bertakwa. Yaitu mereka yang beriman kepada yang ghaib, yang mendirikan shalat, dan menafkahkan sebagian rezeki yang kami anugerahkan kepada mereka. Dan mereka yang beriman kepada kitab Al-Qur’an yang telah diturunkan kepadamu (Muhammad ﷺ) dan kitab-kitab yang telah diturunkan sebelumnya, serta mereka yakin akan adanya kehidupan akhirat. Mereka itulah yang tetap mendapat petunjuk dari tuhannya. Merekalah orang orang yang beruntung.",
-      "kategori": "quran",
-      "sumber": "Teks dan terjemahan susunan umum"
-    },
-    {
-      "id": "baqarah_163",
-      "judul": "QS Al-Baqarah 163",
-      "arab": "وَإِلٰهُكُمْ إِلٰهٌ وَّاحِدٌ لَا إِلٰهَ إِلَّا هُوَ الرَّحْمٰنُ الرَّحِيمُ",
-      "latin": "Wa ilâhukum ilâhuw wâḫidul lâ ilâha illa Huwar-raḫmânur-raḫîm.",
-      "terjemahan": "Artinya, “Dan Tuhan kalian adalah Tuhan yang maha esa. Tiada tuhan yang layak disembah kecuali Dia yang maha pengasih lagi maha penyayang.”",
-      "kategori": "quran",
-      "sumber": "Teks dan terjemahan susunan umum"
-    },
-    {
-      "id": "kursi",
-      "judul": "Ayat Kursi (Al-Baqarah 255)",
-      "rujukan_file": "ayat_kursi.json"
-    },
-    {
-      "id": "baqarah_284_286",
-      "judul": "Penutup Surat Al-Baqarah 284-286 (Amanar rasul)",
-      "arab": "لِلّٰهِ مَا فِى السَّمٰوٰتِ وَمَا فِى الْاَرْضِۗ وَاِنْ تُبْدُوْا مَا فِيْٓ اَنْفُسِكُمْ اَوْ تُخْفُوْهُ يُحَاسِبْكُمْ بِهِ اللّٰهُۗ فَيَغْفِرُ لِمَنْ يَّشَاۤءُ وَيُعَذِّبُ مَنْ يَّشَاۤءُۗ وَاللّٰهُ عَلٰى كُلِّ شَيْءٍ قَدِيْرٌ، اٰمَنَ الرَّسُوْلُ بِمَآ اُنْزِلَ اِلَيْهِ مِنْ رَّبِّهٖ وَالْمُؤْمِنُوْنَۗ كُلٌّ اٰمَنَ بِاللّٰهِ وَمَلٰۤىِٕكَتِهٖ وَكُتُبِهٖ وَرُسُلِهٖۗ لَا نُفَرِّقُ بَيْنَ اَحَدٍ مِّنْ رُّسُلِهٖۗ وَقَالُوْا سَمِعْنَا وَاَطَعْنَا غُفْرَانَكَ رَبَّنَا وَاِلَيْكَ الْمَصِيْرُ، لَا يُكَلِّفُ اللّٰهُ نَفْسًا اِلَّا وُسْعَهَاۗ لَهَا مَا كَسَبَتْ وَعَلَيْهَا مَا اكْتَسَبَتْۗ رَبَّنَا لَا تُؤَاخِذْنَآ اِنْ نَّسِيْنَآ اَوْ اَخْطَأْنَاۚ رَبَّنَا وَلَا تَحْمِلْ عَلَيْنَآ اِصْرًا كَمَا حَمَلْتَهٗ عَلَى الَّذِيْنَ مِنْ قَبْلِنَاۚ رَبَّنَا وَلَا تُحَمِّلْنَا مَا لَا طَاقَةَ لَنَا بِهٖۚ\nوَاعْفُ عَنَّا وَاغْفِرْ لَنَا وَارْحَمْنَا ×٧\nأَنْتَ مَوْلَانَا فَانْصُرْنَا عَلَى الْقَوْمِ الْكَافِرِينَ",
-      "latin": "Lillâhi mâ fis-samawâti wa mâ fil-ardli, wa in tubdû mâ fî anfusikum au tukhfûhu yuḫâsibkum bihillah. Fayaghfiru limay yasyâ’u wa yu‘adzdzibu may yasyâ’u. Wallahu ‘alâ kulli syai’in qadîr. Âmanar-rasûlu bimâ unzila ilaihi mir rabbihi wal-mu’minûn(a), kullun âmana billâhi wa malâ’ikatihi wa kutubihi wa rusulih(i). Lâ nufarriqu baina aḫadim mir-rusulihi wa qâlû sami‘nâ wa atha‘nâ gufrânaka rabbanâ wa ilaikal-mashîr. La yukallifullâhu nafsan illâ wus‘ahâ lahâ mâ kasabat wa ‘alaihâ mâk tasabat. Rabbanâ la tu’akhidhnâ in nasînâ au akhtha’na rabbanâ walâ taḫmil alainâ ishran kamâ ḫamaltahu ‘alal-ladzinâ min qablinâ rabbanâ wa lâ tuḫammilnâ mâ lâ thâqata lanâ bihi\nwa‘fu ‘annâ waghfir lanâ warḫamnâ 7x\nAnta maulânâ fanshurnâ ‘alal qaumil kâfirîn.",
-      "kategori": "quran",
-      "sumber": "Teks susunan bacaan tahlil umum; terjemahan Kemenag edisi 2019",
-      "terjemahan": "Milik Allahlah apa yang ada di langit dan apa yang ada di bumi. Jika kamu menyatakan apa yang ada di dalam hatimu atau kamu menyembunyikannya, niscaya Allah memperhitungkannya bagimu. Dia mengampuni siapa saja yang Dia kehendaki dan mengazab siapa pun yang Dia kehendaki. Allah Maha Kuasa atas segala sesuatu.\nRasul (Muhammad) beriman pada apa (Al-Qur’an) yang diturunkan kepadanya dari Tuhannya, demikian pula orang-orang mukmin. Masing-masing beriman kepada Allah, malaikat-malaikat-Nya, kitab-kitab-Nya, dan rasul-rasul-Nya. (Mereka berkata,) “Kami tidak membeda-bedakan seorang pun dari rasul-rasul-Nya.” Mereka juga berkata, “Kami dengar dan kami taat. Ampunilah kami, wahai Tuhan kami. Hanya kepada-Mu tempat (kami) kembali.”\nAllah tidak membebani seseorang, kecuali menurut kesanggupannya. Baginya ada sesuatu (pahala) dari (kebajikan) yang diusahakannya dan terhadapnya ada (pula) sesuatu (siksa) atas (kejahatan) yang diperbuatnya. (Mereka berdoa,) “Wahai Tuhan kami, janganlah Engkau hukum kami jika kami lupa atau kami salah. Wahai Tuhan kami, janganlah Engkau bebani kami dengan beban yang berat sebagaimana Engkau bebankan kepada orang-orang sebelum kami. Wahai Tuhan kami, janganlah Engkau pikulkan kepada kami apa yang tidak sanggup kami memikulnya. Maafkanlah kami, ampunilah kami, dan rahmatilah kami. Engkaulah pelindung kami. Maka, tolonglah kami dalam menghadapi kaum kafir.”"
-    },
-    {
-      "id": "irhamna",
-      "judul": "Wirid — Irhamna ya Arhamar Rahimin",
-      "arab": "ارْحَمْنَا، يَا أَرْحَمَ الرَّاحِمِيْنَ",
-      "latin": "Irḫamnâ yâ arḫamar-râḫimîn 7x",
-      "terjemahan": "Kasihani kami, wahai Tuhan yang maha kasih (7 kali).",
-      "ulangi": 7,
-      "sumber": "Susunan bacaan tahlil umum"
-    },
-    {
-      "id": "ahlalbait_salam",
-      "judul": "Salam dan rahmat untuk ahlul bait",
-      "arab": "رَحْمَةُ اللهِ وَبَرَكَاتُهُ عَلَيْكُمْ أَهْلَ الْبَيْتِ إِنَّهُ حَمِيْدٌ مَّجِيْدٌ",
-      "latin": "Raḫmatul-lâhi wa barakâtuhu ‘alaikum ahlal-baiti innahu ḫamîdun majîd",
-      "terjemahan": "Dan rahmat Allah serta berkah-Nya (kami harapkan) melimpah di atas kamu sekalian wahai ahlul bait. Sungguh Dia maha terpuji lagi maha pemurah.",
-      "sumber": "Susunan bacaan tahlil umum"
-    },
-    {
-      "id": "ahlalbait_tathir",
-      "judul": "QS Al-Ahzab 33 — ayat tathir",
-      "arab": "إِنَّمَا يُريِدُ اللهُ لِيُذْهِبَ عَنْكُمُ الرِّجْسَ أَهْلَ الْبَيْتِ وَيُطَهِّرَكُمْ تَطْهِيْرًا",
-      "latin": "Innamâ yurîdullâhu liyudzhiba ‘ankumur-rijsa ahlal-baiti wa yuthahhira kum tathhîra",
-      "terjemahan": "Sungguh Allah berkehendak menghilangkan segala kotoran padamu, wahai ahlul bait, dan menyucikanmu sebersih-bersihnya.",
-      "kategori": "quran",
-      "sumber": "Teks dan terjemahan susunan umum"
-    },
-    {
-      "id": "sholawat_ahzab",
-      "judul": "QS Al-Ahzab 56 — dalil sholawat",
-      "arab": "إِنَّ اللهَ وَمَلَائِكَتَهُ يُصَلُّونَ عَلَى النَّبِيِّ، يَا أَيُّهَا الَّذِيْنَ أٰمَنُوْا صَلُّوْا عَلَيْهِ وَسَلِّمُوْا تَسْلِيْمًا",
-      "latin": "Innallâha wa malâ’ikatahu yushallûna ‘alan-nabiyyi yâ ayyuhal-ladzina âmanû shallû ‘alaihi wa sallimû taslîmâ",
-      "terjemahan": "Sungguh Allah dan para malaikat-Nya bershalawat untuk nabi. Wahai orang-orang yang beriman, bacalah shalawat untuknya dan ucapkanlah salam penghormatan kepadanya.",
-      "kategori": "quran",
-      "sumber": "Teks dan terjemahan susunan umum"
-    },
-    {
-      "id": "sholawat_afdhal_1",
-      "judul": "Sholawat afdhal — Nuril huda",
-      "arab": "اَللّٰهُمَّ صَلِّ أَفْضَلَ الصَّلَاةِ عَلَى أَسْعَدِ مَخْلُوْقَاتِكَ نُوْرِ الْهُدَى سَيِّدِنَا مُحَمَّدٍ وَعَلَى اٰلِهِ وَصَحْبِهِ وَسَلِّمْ، عَدَدَ مَعْلُوْمَاتِكَ وَمِدَادَ كَلِمَاتِكَ كُلَّمَا ذَكَرَكَ الذَّاكِرُوْنَ وَغَفَلَ عَنْ ذِكْرِكَ الْغَافِلُوْنَ",
-      "latin": "Allâhumma shalli afdlalash-shalâti ‘alâ as‘adi makhlûqôtika nûril-hudâ sayyidinâ Muḫammadin wa ‘alâ âlihi wa shaḫbihi wa sallim, ‘adada ma‘lûmâtika wa midâda kalimâtika kullamâ dzakaradz dzâkirûna wa ghafala ‘an dzikrikal ghâfilûn",
-      "terjemahan": "Ya Allah, tambahkanlah rahmat dan kesejahteraan untuk makhluk paling bahagia, cahaya petunjuk, pemimpin dan tuan kami, Nabi Muhammad ﷺ, serta keluarganya, sebanyak pengetahuan-Mu dan sebanyak tinta kalimat-kalimat-Mu pada saat dzikir orang-orang yang ingat dan pada saat lengah orang-orang yang lalai berzikir kepada-Mu.",
-      "sumber": "Susunan bacaan tahlil umum"
-    },
-    {
-      "id": "sholawat_afdhal_2",
-      "judul": "Sholawat afdhal — Syamsidh dhuha",
-      "arab": "اَللّٰهُمَّ صَلِّ أَفْضَلَ الصَّلَاةِ عَلَى أَسْعَدِ مَخْلُوْقَاتِكَ شَمْسِ الضُّحَى سَيِّدِنَا مُحَمَّدٍ وَعَلَى اٰلِهِ وَصَحْبِهِ وَسَلِّمْ، عَدَدَ مَعْلُوْمَاتِكَ وَمِدَادَ كَلِمَاتِكَ كُلَّمَا ذَكَرَكَ الذَّاكِرُوْنَ وَغَفَلَ عَنْ ذِكْرِكَ الْغَافِلُوْنَ",
-      "latin": "Allâhumma shalli afdlalash shalati ‘alâ as‘adi makhlûqôtika syamsidl dluḫâ sayyidinâ Muḫammadin wa ‘alâ âlihi wa shaḫbihi wa sallim, ‘adada ma‘lûmâtika wa midâda kalimâtika kullamâ dzakaradz dzâkirûna wa ghafala ‘an dzikrikal ghâfilûn",
-      "terjemahan": "Ya Allah, tambahkanlah rahmat dan kesejahteraan untuk makhluk paling bahagia, matahari dhuha, pemimpin dan tuan kami, Nabi Muhammad ﷺ, serta keluarganya, sebanyak pengetahuan-Mu dan sebanyak tinta kalimat-kalimat-Mu pada saat dzikir orang-orang yang ingat dan pada saat lengah orang-orang yang lalai berzikir kepada-Mu.",
-      "sumber": "Susunan bacaan tahlil umum"
-    },
-    {
-      "id": "sholawat_afdhal_3",
-      "judul": "Sholawat afdhal — Badrid duja",
-      "arab": "اَللّٰهُمَّ صَلِّ أَفْضَلَ الصَّلَاةِ عَلَى أَسْعَدِ مَخْلُوْقَاتِكَ بَدْرِ الدُّجَى سَيِّدِنَا مُحَمَّدٍ وَعَلَى اٰلِهِ وَصَحْبِهِ وَسَلِّمْ، عَدَدَ مَعْلُوْمَاتِكَ وَمِدَادَ كَلِمَاتِكَ كُلَّمَا ذَكَرَكَ الذَّاكِرُوْنَ وَغَفَلَ عَنْ ذِكْرِكَ الْغَافِلُوْنَ",
-      "latin": "Allâhumma shalli afdlalash-shalati ‘alâ as‘adi makhlûqôtika badrid-dujâ sayyidinâ Muḫammadin wa ‘alâ âlihi wa shaḫbihi wa sallim, ‘adada ma‘lûmâtika wa midâda kalimâtika kullamâ dzakaradz-dzâkirûna wa ghafala ‘an dzikrikal-ghâfilûn",
-      "terjemahan": "Ya Allah, tambahkanlah rahmat dan kesejahteraan untuk makhluk paling bahagia, purnama kegelapan, pemimpin dan tuan kami, Nabi Muhammad ﷺ, serta keluarganya, sebanyak pengetahuan-Mu dan sebanyak tinta kalimat-kalimat-Mu pada saat dzikir orang-orang yang ingat dan pada saat lengah orang-orang yang lalai berzikir kepada-Mu.",
-      "sumber": "Susunan bacaan tahlil umum"
-    },
-    {
-      "id": "sholawat_radha",
-      "judul": "Sholawat penutup — ridha untuk para sahabat",
-      "arab": "وَسَلِّمْ وَرَضِيَ اللهُ تَعَالَى عَنْ سَادَاتِنَا أَصْحَابِ رَسُوْلِ اللهِ أَجْمَعِيْنَ",
-      "latin": "Wa sallim wa radliyallahu ta‘âla ‘an sâdâtinâ ash-ḫabi rasulillah ajma‘în",
-      "terjemahan": "Semoga Allah yang maha suci dan tinggi meridhai seluruh sahabat Rasulullah.",
-      "sumber": "Susunan bacaan tahlil umum"
-    },
-    {
-      "id": "hasbunallah",
-      "judul": "Wirid — Hasbunallahu wa ni’mal wakil",
-      "arab": "حَسْبُنَا اللهُ وَنِعْمَ الْوَكِيْلُ، نِعْمَ الْمَوْلَى وَنِعْمَ النَّصِيْرُ",
-      "latin": "Ḫasbunâllâhu wa ni‘mal wakîl, ni‘mal maula w ani‘man nashîr",
-      "terjemahan": "Cukup Allah bagi kami. Dia sebaik-baik wakil (Surat Ali Imran ayat 173). Dia sebaik-baik pemimpin dan penolong (Surat Al-Anfal ayat 40).",
-      "sumber": "Susunan bacaan tahlil umum"
-    },
-    {
-      "id": "la_hawla",
-      "judul": "Wirid — La haula wa la quwwata illa billah",
-      "arab": "وَلَاحَوْلَ وَلَا قُوَّةَ إِلَّا بِاللهِ العَلِيِّ الْعَظِيْمِ",
-      "latin": "Wa lâ ḫaula wa lâ quwwata illâ billâhil ‘aliyyil-‘adhim",
-      "terjemahan": "Tidak ada daya dan kekuatan kecuali dengan pertolongan Allah yang maha tinggi dan agung.",
-      "sumber": "Susunan bacaan tahlil umum"
-    },
-    {
-      "id": "istighfar",
-      "judul": "Istighfar",
-      "arab": "أَسْتَغْفِرُ اللهَ الْعَظِيْمَ الَّذِيْ لَا إِلٰهَ إِلَّا هُوَ الْحَيُّ الْقَيُّوْمُ وَأَتُوْبُ إِلَيْهِ",
-      "latin": "Astaghfirullahal 'adzim, alladzi la ilaha illa huwal hayyul qayyumu wa atubu ilaih.",
-      "terjemahan": "Aku memohon ampun kepada Allah Yang Maha Agung, yang tidak ada tuhan selain Dia Yang Maha Hidup lagi Maha Berdiri Sendiri, dan aku bertaubat kepada-Nya.",
-      "ulangi": 3,
-      "sumber": "HR Muslim 591 — sunnah.com; versi umum membaca bentuk ringkas lafaz ini"
-    },
-    {
-      "id": "afdaludz_dzikri",
-      "judul": "Wirid — Afdhaludz dzikri (La ilaha illallahu hayyun maujud)",
-      "arab": "أَفْضَلُ الذِّكْرِ فَاعْلَمْ أَنَّهُ لَا إِلٰهَ إِلَّا اللهُ، حَيٌّ مَوْجُوْدٌ",
-      "latin": "Afdlaludz dzikri fa‘lam annahu lâ ilâha illallâhu ḫayyun maujûd(un)",
-      "terjemahan": "Sebaik-baik dzikir–ketahuilah–adalah lafal ‘Lâ ilâha illallâh’, tiada tuhan selain Allah, Dzat yang Mahahidup dan Wujud.",
-      "sumber": "Susunan bacaan tahlil umum"
-    },
-    {
-      "id": "hayyun_mabud",
-      "judul": "Tahlil — La ilaha illallahu hayyun ma’bud",
-      "arab": "لَا إِلٰهَ إِلَّا اللهُ، حَيٌّ مَعْبُوْدٌ",
-      "latin": "La ilâha illâllâhu ḫayyun ma‘bûd",
-      "terjemahan": "Tiada tuhan selain Allah, Dzat yang mahahidup dan disembah.”",
-      "sumber": "Susunan bacaan tahlil umum"
-    },
-    {
-      "id": "hayyun_baqi",
-      "judul": "Tahlil — La ilaha illallahu hayyun baqi",
-      "arab": "لَاَ إِلٰهَ إِلَّا اللهُ، حَيٌّ بَاقٍ",
-      "latin": "La ilâha illâllâhu ḫayyun bâq",
-      "terjemahan": "Tiada tuhan selain Allah, Dzat yang Mahahidup dan kekal.",
-      "sumber": "Susunan bacaan tahlil umum"
-    },
-    {
-      "id": "tahlil",
-      "judul": "Tahlil — La ilaha illallah",
-      "arab": "لَا إِلٰهَ إِلَّا اللهُ",
-      "latin": "La ilaha illallah.",
-      "terjemahan": "Tidak ada tuhan selain Allah.",
-      "ulangi": 100,
-      "sumber": "Susunan bacaan tahlil umum (100x)"
-    },
-    {
-      "id": "sholawat",
-      "judul": "Sholawat Nabi",
-      "arab": "اَللّٰهُمَّ صَلِّ عَلَى سَيِّدِنَا مُحَمَّدٍ اَللّٰهُمَّ صَلِّ عَلَيْهِ وَسَلِّمْ",
-      "latin": "Allâhumma shalli ‘alâ sayyidinâ Muḫammadin, Allâhumma shalli ‘alaihi wa sallim",
-      "terjemahan": "Ya Allah, limpahkan rahmat takzim dan keselamatan kepada pemimpin kami, Nabi Muhammad (2 kali).",
-      "ulangi": 2,
-      "sumber": "Susunan bacaan tahlil umum"
-    },
-    {
-      "id": "subhanallah_adada",
-      "judul": "Tasbih — Subhanallahi ’adada ma khalaqallahu",
-      "arab": "سُبْحَــانَ اللهِ عَدَدَ مَـــا خَلَقَ اللهُ",
-      "latin": "Subḫânallâhi ‘adada mâ khalaqallâhu",
-      "terjemahan": "Mahasuci Allah sebanyak makhluk yang Allah ciptakan (7 kali).",
-      "ulangi": 7,
-      "sumber": "Susunan bacaan tahlil umum"
-    },
-    {
-      "id": "tasbih",
-      "judul": "Tasbih",
-      "arab": "سُبْحَانَ اللهِ وَبِحَمْدِهِ سُبْحَانَ اللهِ الْعَظِيْمِ",
-      "latin": "Subhanallahi wa bihamdih, subhanallahil 'adzim.",
-      "terjemahan": "Maha Suci Allah dan dengan memuji-Nya, Maha Suci Allah Yang Maha Agung.",
-      "ulangi": 33,
-      "sumber": "Susunan bacaan tahlil umum (33x)"
-    },
-    {
-      "id": "sholawat_habib_1",
-      "judul": "Sholawat kepada kekasih Allah",
-      "arab": "اَللّٰهُمَّ صَلِّ عَلَى حَبِيْبِكَ سَيِّدِنَا مُحَمَّدٍ وَعَلَى اٰلِهِ وَصَحْبِهِ وَسَلِّمْ",
-      "latin": "Allâhumma shalli ‘alâ ḫabîbika sayyidinâ Muḫammadin wa âlihi wa shaḫbihi wa sallim 2x",
-      "terjemahan": "Ya Allah, limpahkan rahmat takzim dan keselamatan kepada kekasih-Mu, pemimpin kami, Nabi Muhammad, berikut keluarga dan sahabatnya (2 kali).",
-      "ulangi": 2,
-      "sumber": "Susunan bacaan tahlil umum"
-    },
-    {
-      "id": "sholawat_habib_2",
-      "judul": "Sholawat serta salam untuk Nabi dan seluruh keluarganya",
-      "arab": "اَللّٰهُمَّ صَلِّ عَلَى حَبِيْبِكَ سَيِّدِنَا مُحَمَّدٍ وَعَلَى اٰلِهِ وَصَحْبِهِ وَبَارِكْ وَسَلِّمْ أَجْمَعِيْنَ",
-      "latin": "Allâhumma shalli ‘alâ ḫabîbika sayyidinâ Muḫammadin wa ‘alâ âlihi wa shaḫbihi wa bârik wa sallim ajma‘în",
-      "terjemahan": "Ya Allah, limpahkanlah rahmat kepada kekasih-Mu, pemimpin kami, Nabi Muhammad, berikut keluarga dan sahabatnya. Limpahkanlah pula berkah dan keselamatan kepada mereka semua.",
-      "sumber": "Susunan bacaan tahlil umum"
-    },
-    {
-      "id": "doa_pembuka",
-      "judul": "Doa — pembukaan",
-      "arab": "أَعُوْذُ بِاللهِ مِنَ الشَّيْطَانِ الرَّجِيْمِ، بِسْمِ اللهِ الرَّحْمٰنِ الرَّحِيْمِ، الْحَمْدُ لِلّٰهِ رَبِّ الْعٰلَمِيْنَ، حَمْدَ الشَّاكِرِيْنَ حَمْدَ النَّاعِمِيْنَ، حَمْدًا يُّوَافِي نِعَمَهُ وَيُكَافِئُ مَزِيْدَهُ، يَا رَبَّنَا لَكَ الْحَمْدُ كَمَا يَنْبَغِيْ لِجَلَالِ وَجْهِكَ وَعَظِيْمِ سُلْطَانِكَ، اللّٰهُمَّ صَلِّ عَلَى سَيِّدِنَا مُحَمَّدٍ وَّعَلَى اٰلِ سَيِّدِنَا مُحِمَّدٍ",
-      "latin": "A‘ûdzubillâhi minasy-syaithâr-rajîm, bismillâhir-raḫmânir-raḫîm, al-ḫamdulillâhi rabbil-‘alamîn, ḫamdasy syâkirin, ḫamdan nâ‘imîn, ḫamdan yuwâfî ni‘amahu wa yukâfî’u mazîdah(u), yâ rabbanâ lakal-ḫamdu kamâ yanbaghî lijalâli wajhika wa ‘adhîmi sulthânika, allâhumma shalli ‘alâ sayyidinâ Muḫammadin wa ‘alâ âli sayyidinâ Muḫammadin.",
-      "terjemahan": "Aku berlindung diri kepada Engkau dari setan yang di rajam. Dengan nama Allah yang Maha Pengasih lagi Maha Penyayang. Segala puji bagi Allah, Tuhan seru sekalian alam, sebagaimana orang-orang yang bersyukur dan orang yang memperoleh nikmat sama memuji, dengan pujian yang sesuai dengan nikmatnya dan memungkinkan di tambah nikmatnya. Tuhan kami, hanya Engkau segala puji, sebagaimana yang patut terhadap kemuliaan Engkau dan keagungan Engkau. Ya Allah tambahkanlah kesejahteraan dan keselamatan kepada penghulu kami Nabi Muhammad dan kepada keluarganya.",
-      "sumber": "Susunan bacaan tahlil umum"
-    },
-    {
-      "id": "doa_tawasul_pahala",
-      "judul": "Doa — pengantar pahala bacaan kepada Nabi dan seluruh arwah",
-      "arab": "اَللّٰهُمَّ تَقَبَّلْ وَأَوْصِلْ ثَوَابَ مَا قَرَاْنَاهُ مِنَ الْقُرْآنِ الْعَظِيْمِ وَمَا هَلَّلْنَا وَمَا سَبَّحْنَا وَمَا اسْتَغْفَرْنَا وَمَا صَلَّيْنَا عَلَى سَيِّدِنَا مُحَمَّدٍ صَلَّى اللهُ عَلَيْهِ وَسَلَّمَ هَدِيَّةً وَاصِلَةً وَرَحْمَةً نَازِلَةً وَبَرَكَةً شَامِلَةً إِلَى حَضَرَةِ حَبِيْبِنَا وَشَفِيْعِنَا وَقُرَّةِ أَعْيُنِنَا سَيِّدِنَا وَمَوْلَانَا مُحَمَّدٍ صَلَّى اللهُ عَلَيْهِ وَسَلَّمَ، وَإِلَى جَمِيْعِ إِخْوَانِهِ مِنَ الْأَنْبِيَاءِ وَالْمُرْسَلِيْنَ وَالْأَوْلِيَاءِ وَالشُّهَدَاءِ وَالصَّالِحِيْنَ وَالصَّحَابَةِ وَالتَّابِعِيْنَ وَالْعُلَمَاءِ الْعَامِلِيْنَ وَالْمُصَنِّفِيْنَ الْمُخْلِصِيْنَ وَجَمِيْعِ الْمُجَاهِدِيْنَ فِي سَبِيْلِ اللهِ رَبِّ الْعَلَمِيْنَ وَالْمَلَائِكَةِ الْمُقَرَّبِيْن، خُصُوْصًا إِلَى سَيِّدِنَا الشَّيْخِ عَبْدِ الْقَادِرِ الْجِيْلَانِيّ، ثُمَّ إِلَى أَرْوَاحِ جَمِيْعِ أَهْلِ الْقُبُوْرِ مِنَ الْمُسْلِمِيْنَ وَالْمُسْلِمَاتِ وَالْمُؤْمِنِيْنَ وَالْمُؤْمِنَاتِ مِنْ مَشَارِقِ الْأَرْضِ وَمَغَارِبِهَا بَرِّهَا وَبَحْرِهَا خُصُوْصًا إِلَى آبَائِنَا وَاُمَّهَاتِنَا وَأَجْدَادِنَا وَجَدَّاتِنَا، وَنَخَصُّ خَصُوْصًا إِلَى مَنِ اجْتَمَعْنَا هٰهُنَا بِسَبَبِهِ وَلِأَجْلِهِ",
-      "latin": "Allâhumma taqabbal wa aushil tsawâba mâ qara’nâhu minal-qur’anil-‘adhîmi wa mâ hallalnâ wamâ sabbaḫnâ wamâstaghfarnâ wamâ shallainâ ‘alâ sayyidinâ Muḫammadin shallallâhu ‘alaihi wa sallamâ hadiyyatan wâshilatan wa raḫmatan nâzilatan wa barakatan syâmilatan ilâ ḫadlrati ḫabîbinâ wa syafî‘nâ wa qurrati a‘yuninâ sayyidinâ wa maulana Muḫammadin shallallâhu ‘alaihi wa sallamâ, wa ilâ jamî‘i ikhwânihi minal-anbiyâ’i wal mursalîna wal-auliyâ’i wasy-syuhadâ’i wash-shaliḫina wash-shaḫâbati wat-tâbi‘înâ wal-‘ulamâ’il-‘âmilîna wal-mushannifînal-mukhlashîna wa jamî‘il-mujâhidînâ fî sabîlillâhi rabbil-‘âlamîna wal-malâ’ikatil-muqarrabîna, khusûshan ilâ sayyidinâsy-Syaikhi Abdil Qâdir al-Jîlâni, tsumma ilâ arwâhi jami‘i ahlil-qubûri minal-muslimînâ wal-muslimâti wal-mu’minînâ wal-mu’minâti min masyâriqil-ardli wa maghâribihâ barrihâ wa baḫrihâ khusushan ilâ âbâ’inâ wa ummahâtinâ wa ajdâdinâ wa jaddâtinâ, wa nakhushshu khusûshan ilâ man ijtama‘nâ hahunâ bisababihi wa liajlihi.",
-      "terjemahan": "Ya Allah, terimalah dan sampaikanlah pahala ayat-ayat Quranul ‘adhim yang telah kami baca, tahlil kami, tasbih dan istighfar kami, dan bacaan shalawat kami kepada penghulu kami Nabi Muhammad dan kepada keluarganya. Sebagai hadiah yang bisa sampai, rahmat yang turun, dan berkah yang cukup kepada kekasih kami, penolong dan buah mata kami, penghulu dan pemimpin kami, yaitu Nabi Muhammad ﷺ, kepada semua temannya dari para Nabi dan para Utusan, kepada para wali, pahlawan yang gugur (Syuhada), orang-orang yang salih, para sahabat, dan tabi’in (para pengikutnya); kepada para ulama yang mengamalkan ilmunya, para pengarang yang ikhlas, kepada semua pejuang di jalan Allah (membela agama-Nya), Allah raja seru sekalian alam; dan kepada para Malaikat muqarrabin, terutama Syekh Abdul Qadir al-Jilani, kemudian kepada ahli kubur, muslim yang laki-laki dan yang perempuan, mukmin yang laki-laki dan yang perempuan, dari dunia timur dan barat di darat dan di laut, terutama lagi kepada bapak-bapak kami, ibu-ibu kami, nenek-nenek kami yang laki-laki dan yang perempuan, lebih terutama lagi kepada orang yang menyebabkan kami sekalian berkumpul di sini dan untuk keperluannya.",
-      "sumber": "Susunan bacaan tahlil umum"
-    },
-    {
-      "id": "doa_ahlulqubur",
-      "judul": "Doa — ampunan untuk ahli kubur",
-      "arab": "اَللّٰهُمَّ اغْفِرْ لَهُمْ وَارْحَمْهُمْ وَعَافِهِمْ وَاعْفُ عَنْهُمْ، اَللّٰهُمَّ أَنْزِلِ الرَّحْمَةَ وَالْمَغْفِرَةَ عَلَى أَهْلِ الْقُبُوْرِ مِنْ أَهْلِ لَا إِلٰهَ إِلَّا اللهُ مُحَمَّدٌ رَّسُوْلُ اللهِ",
-      "latin": "Allâhummaghfirlahum warḫamhum wa ‘âfihim wa‘fu ‘anhum, allâhumma anzilir-raḫmata wal-maghfirata ‘alâ ahlil-qubûri min ahli lâ ilâha illallâhu muḫammadur-rasûlullahi",
-      "terjemahan": "Ya Allah ampunilah mereka, kasihanilah mereka, dan maafkanlah mereka. Ya Allah turunkanlah rahmat, dan ampunan kepada ahlul kubur yang ahli mengucapkan “Laa ilaaha illaallah, Muhammadur rasulullah” (Tidak ada tuhan selain Allah, Muhammad Utusan Allah).",
-      "sumber": "Susunan bacaan tahlil umum"
-    },
-    {
-      "id": "doa_mayit",
-      "judul": "Doa untuk jenazah (laki-laki; untuk perempuan: لَهَا / وَارْحَمْهَا / وَعَافِهَا / وَاعْفُ عَنْهَا)",
-      "arab": "اَللّٰهُمَّ اغْفِرْ لَهُ وَارْحَمْهُ وَعَافِهِ وَاعْفُ عَنْهُ",
-      "latin": "Allahummaghfir lahu warhamhu wa 'afihi wa'fu 'anhu.",
-      "terjemahan": "Ya Allah, ampunilah dia, rahmatilah dia, sejahterakanlah dia dan maafkanlah dia.",
-      "kategori": "hadis",
-      "sumber": "HR Muslim (doa jenazah) — sunnah.com"
-    },
-    {
-      "id": "doa_penutup",
-      "judul": "Doa penutup — Rabbana arinal haqqa",
-      "arab": "رَبَّنَا أَرِنَا الْحَقَّ حَقًّا وَّارْزُقْنَا اتِّبَاعَهُ، وَأَرِنَا الْبَاطِلَ بَاطِلًا وَّارْزُقْنَا اجْتِنَابَهُ، رَبَّنَا اٰتِنَا فِي الدُّنْيَا حَسَنَةً وَّفِي الْآخِرَةِ حَسَنَةً وَّقِنَا عَذَابَ النَّارِ، سُبْحَانَ رَبِّكَ رَبِّ الْعِزَّةِ عَمَّا يَصِفُوْنَ وَسَلَامٌ عَلَى الْمُرْسَلِيْنَ وَالْحَمْدُ لِلّٰهِ رَبِّ الْعَلَمِيْنَ، اَلْفَاتِحَة",
-      "latin": "Rabbanâ arinâl-ḫaqqa ḫaqqan warzuqnât-tibâ‘ah, wa arinâl-bâthila bâthilan warzuqnâj tinâbah. Rabbanâ âtinâ fid-dunyâ ḫasanatan wa fil-âkhirati ḫasanatan wa qinâ ‘adzaban-nâr. Subḫâna rabbika rabbil-‘izzati ‘ammâ yashifun, wa salamun ‘alal-mursalîn, wal-ḫamdulillâhi rabbil-‘âlamîn. Al-fâtiḫah..",
-      "terjemahan": "Tuhan kami, tunjukkanlah kami kebenaran dengan jelas, jadikanlah kami pengikutnya, tunjukkanlah kami perkara batil dengan jelas, dan jadikanlah kami menjauhinya. Tuhan kami, berikanlah kami kebaikan di dunia dan kebaikan di akhirat, dan jagalah kami dari siksa api neraka, Maha Suci Tuhanku, tuhan yang bersih dari sifat yang di berikan oleh orang-orang kafir, semoga keselamatan tetap melimpahkan kepada para Utusannya dan segala puji bagi Allah Tuhan seru sekalian Alam. Al Fatihah.",
-      "sumber": "Susunan bacaan tahlil umum"
-    },
-    {
-      "id": "fatihah_2",
-      "judul": "Al-Fatihah penutup",
-      "rujukan_file": "surah_001.json"
-    },
-    {
-      "id": "bi_01",
-      "judul": "Hadiah Al-Fatihah untuk Nabi Muhammad SAW",
-      "arab": "إِلَى حَضْرَةِ النَّبِيِّ الْمُصْطَفَى سَيِّدِنَا مُحَمَّدٍ صَلَّى اللّٰهُ عَلْيْهِ وَسَلَّمَ وَاٰلِهِ وَأَزْوَاجِهِ وَأَوْلَادِهِ وَذُرِّيَّاتِهِ الْفَــاتِحَةُ",
-      "latin": "Ila hadhratin-nabiyyil-musthafa sayyidina Muhammadin shallallahu 'alaihi wa sallama wa alihi wa azwajihi wa awladihi wa dzurriyyatihi, al-fatihah",
-      "ulangi": 1,
-      "sumber": "Dokumen jamaah \"Tahlil dan doa IMAM\" (2026-10-18) — teks dokumen dengan harakat Arab dilengkapi dan transliterasi Latin disederhanakan polos (permintaan pengguna 2026-10-19)",
-      "ragam_dokumen": true
-    },
-    {
-      "id": "bi_02",
-      "judul": "Hadiah Al-Fatihah untuk Para Nabi, Rasul, Wali, dan Ulama",
-      "arab": "ثُمَّ إِلَى حَضْرَةِ إِخْوَانِهِ مِنَ الْأَنْبِيَاءِ وَالْمُرْسَلِيْنَ وَالْأَوْلِيَاءِ وَالشُّهَدَاءِ وَالصَّالِحِيْنَ وَالصَّحَابَةِ وَالتَّابِعِيْنَ وَالْعُلَمَاءِ الْعَامِلِيْنَ وَالْمُصَنِّفِيْنَ الْمُخْلِصِيْنَ وَجَمِيْعِ الْمَلَائِكَةِ الْمُقَرَّبِيْنَ، خُصُوْصًا إِلَى سَيِّدِنَا الشَّيْخِ عَبْدِ الْقَادِرِ الْجِيْلَانِي، شَيْءٌ لِلّٰهِ لَهُمُ الْفَــاتِحَةُ",
-      "latin": "Tsumma ila hadhrati ikhwanihi minal-anbiya'i wal-mursalin wal-auliya'i wasy-syuhada'i wash-shalihin wash-shahabati wat-tabi'in wal-'ulama'il-'amilin wal-mushannifinal-mukhlishin wa jami'il-mala'ikatil-muqarrabin, khusushan ila sayyidinasy-syaikh 'Abdil Qadir al-Jilani, syai'un lillahi lahumul-fatihah",
-      "ulangi": 1,
-      "sumber": "Dokumen jamaah \"Tahlil dan doa IMAM\" (2026-10-18) — teks dokumen dengan harakat Arab dilengkapi dan transliterasi Latin disederhanakan polos (permintaan pengguna 2026-10-19)",
-      "ragam_dokumen": true
-    },
-    {
-      "id": "bi_03",
-      "judul": "Hadiah Al-Fatihah untuk Seluruh Ahli Kubur Muslimin & Muslimat",
-      "arab": "ثُمَّ إِلَى جَمِيْعِ أَهْلِ الْقُبُوْرِ مِنَ الْمُسْلِمِيْنَ وَالْمُسْلِمَاتِ وَالْمُؤْمِنِيْنَ وَالْمُؤْمِنَاتِ مِنْ مَشَارِقِ الْأَرْضِ إِلَى مَغَارِبِهَا بَرِّهَا وَبَحْرِهَا خُصُوْصًا إِلَى اٰبَائِنَا وَأُمَّهَاتِنَا وَأَجْدَادِنَا وَجَدَّاتِنَا وَمَشَايِخِنَا وَمَشَايِخِ مَشَايِخِنَا وَأَسَاتِذَةِ أَسَاتِذَتِنَا وَلِمَنْ أَحْسَنَ إِلَيْنَا وَلِمَنِ اجْتَمَعْنَا هٰهُنَا بِسَبَبِهِ الْفَاتِحَةُ",
-      "latin": "Tsumma ila jami'i ahlil-quburi minal-muslimina wal-muslimati wal-mu'minina wal-mu'minati min masyariqil-ardli ila magharibiha barriha wa bahriha khushushan ila aba'ina wa ummahatina wa ajdadina wa jaddatina wa masyakhina wa masyaykhi masyayikhina wa asatidzati asatidzatina wa liman ahsana ilaina wa liman ijtama'na hahuna bisababihi, al-fatihah",
-      "ulangi": 1,
-      "sumber": "Dokumen jamaah \"Tahlil dan doa IMAM\" (2026-10-18) — teks dokumen dengan harakat Arab dilengkapi dan transliterasi Latin disederhanakan polos (permintaan pengguna 2026-10-19)",
-      "ragam_dokumen": true
-    },
-    {
-      "id": "bi_04",
-      "judul": "Hadiah Al-Fatihah untuk Arwah yang Dituju",
-      "arab": "ثُمَّ إِلَى جَمِيْعِ أَهْلِ الْقُبُوْرِ مِمَّنْ ذُكِرَتْ أَسْمَاؤُهُ فِيْ هٰذِهِ الرِّسَالَةِ حَضْرَةِ رُوْحِ … وَحَضْرَةِ رُوْحِ … وَحَضْرَةِ رُوْحِ … رَحِمَهُمُ اللّٰهُ وَغَفَرَهُمْ، الْفَاتِحَةُ",
-      "latin": "Tsumma ila jami'i ahlil-quburi mimman dzukirat asma'uhu fi hadzihir risalati, hadhrati ruhi..., wa hadhrati ruhi..., wa hadhrati ruhi..., rahimahumullahu wa ghafarahum, al-fatihah",
-      "ulangi": 1,
-      "sumber": "Dokumen jamaah \"Tahlil dan doa IMAM\" (2026-10-18) — teks dokumen dengan harakat Arab dilengkapi dan transliterasi Latin disederhanakan polos (permintaan pengguna 2026-10-19)",
-      "ragam_dokumen": true
-    },
-    {
-      "id": "bi_05",
-      "judul": "Surat Al-Ikhlas (3x)",
-      "arab": "بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ قُلْ هُوَ اللّٰهُ اَحَدٌۚ، اَللّٰهُ الصَّمَدُۚ، لَمْ يَلِدْ وَلَمْ يُوْلَدْۙ، وَلَمْ يَكُنْ لَّهٗ كُفُوًا اَحَـــــدٌ\n\nلَا إِلٰهَ إِلَّا اللّٰهُ وَاللّٰهُ أَكْبَرُ",
-      "latin": "Bismillahir-rahmanir-rahim(i), qul huwallahu ahad, Allahush-shamad, lam yalid wa lam yulad, wa lam yakul lahu kufuwan ahad (3x)\n\nLa ilaha illallahu wallahu akbar",
-      "ulangi": 3,
-      "sumber": "Dokumen jamaah \"Tahlil dan doa IMAM\" (2026-10-18) — teks dokumen dengan harakat Arab dilengkapi dan transliterasi Latin disederhanakan polos (permintaan pengguna 2026-10-19)",
-      "ragam_dokumen": true
-    },
-    {
-      "id": "bi_06",
-      "judul": "Surat Al-Falaq",
-      "arab": "بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ قُلْ اَعُوْذُ بِرَبِّ الْفَلَقِۙ، مِنْ شَرِّ مَـــا خَلَقَۙ، وَمِنْ شَرِّ غَاسِقٍ اِذَا وَقَبَۙ، وَمِنْ شَرِّ النَّفّٰثٰتِ فِى الْعُقَدِۙ، وَمِنْ شَرِّ حَاسِدٍ اِذَا حَسَدَ\n\nلَا إِلٰهَ إِلَّا اللّٰهُ وَاللّٰهُ أَكْبَرُ",
-      "latin": "Bismillahir-rahmanir-rahim(i), qul a'udzu bi rabbil-falaq, min syarri ma khalaq, wa min syarri ghasiqin idza waqab, wa min syarrin-naffatsati fil-'uqad, wa min syarri hasidin idza hasad\n\nLa ilaha illallahu wallahu akbar",
-      "ulangi": 1,
-      "sumber": "Dokumen jamaah \"Tahlil dan doa IMAM\" (2026-10-18) — teks dokumen dengan harakat Arab dilengkapi dan transliterasi Latin disederhanakan polos (permintaan pengguna 2026-10-19)",
-      "ragam_dokumen": true
-    },
-    {
-      "id": "bi_07",
-      "judul": "Surat An-Nas",
-      "arab": "بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ قُلْ اَعُوْذُ بِرَبِّ النَّاسِۙ، مَلِكِ النَّـــاسِۙ، اِلٰهِ النَّاسِۙ، مِنْ شَرِّ الْوَسْوَاسِ ەۙ الْخَنَّاسِۖ، الَّذِيْ يُوَسْوِسُ فِيْ صُدُوْرِ النَّاسِۙ، مِنَ الْجِنَّةِ وَالنَّــاسِ\n\nلَا إِلٰهَ إِلَّا اللّٰهُ وَاللّٰهُ أَكْبَرُ",
-      "latin": "Bismillahir-rahmanir-rahim(i), qul a'udzu bi rabbin-nas, malikin-nas, ilahin-nas, min syarril-waswasil khannas, alladzi yuwaswisu fi shudurin-nas, minal-jinnati wan-nas\n\nLa ilaha illallahu wallahu akbar",
-      "ulangi": 1,
-      "sumber": "Dokumen jamaah \"Tahlil dan doa IMAM\" (2026-10-18) — teks dokumen dengan harakat Arab dilengkapi dan transliterasi Latin disederhanakan polos (permintaan pengguna 2026-10-19)",
-      "ragam_dokumen": true
-    },
-    {
-      "id": "bi_08",
-      "judul": "Surat Al-Fatihah",
-      "arab": "بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ، اَلْحَمْدُ لِلّٰهِ رَبِّ الْعٰلَمِيْنَۙ، الرَّحْمٰنِ الرَّحِيْمِۙ، مٰلِكِ يَوْمِ الدِّيْنِۗ، اِيَّاكَ نَعْبُدُ وَاِيَّاكَ نَسْتَعِيْنُۗ، اِهْدِنَا الصِّرَاطَ الْمُسْتَقِيْمَۙ، صِرَاطَ الَّذِيْنَ اَنْعَمْتَ عَلَيْهِمْ ەۙ غَيْرِ الْمَغْضُوْبِ عَلَيْهِمْ وَلَا الضَّاۤلِّيْنَ",
-      "latin": "Bismillahir-rahmanir-rahim(i), al-hamdu lillahi rabbil-'alamin, ar-rahmanir-rahim, maliki yaumid-din, iyyaka na'budu wa iyyaka nasta'in, ihdinash-shirathal-mustaqim, shirathal-ladzina an'amta 'alaihim ghairil-maghdhubi 'alaihim wa ladh-dhallin. Amin",
-      "ulangi": 1,
-      "sumber": "Dokumen jamaah \"Tahlil dan doa IMAM\" (2026-10-18) — teks dokumen dengan harakat Arab dilengkapi dan transliterasi Latin disederhanakan polos (permintaan pengguna 2026-10-19)",
-      "ragam_dokumen": true
-    },
-    {
-      "id": "bi_09",
-      "judul": "Awal Surat Al-Baqarah",
-      "arab": "بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ، الۤمۤۚ، ذٰلِكَ الْكِتٰبُ لَا رَيْبَۛ فِيْهِۛ هُدًى لِّلْمُتَّقِيْنَۙ، الَّذِيْنَ يُؤْمِنُوْنَ بِالْغَيْبِ وَيُقِيْمُوْنَ الصّٰلٰوةَ وَمِمَّا رَزَقْنٰهُمْ يُنْفِقُوْنَۙ، وَالَّذِيْنَ يُؤْمِنُوْنَ بِمَآ اُنْزِلَ اِلَيْكَ وَمَآ اُنْزِلَ مِنْ قَبْلِكَ ۚ وَبِالْاٰخِرَةِ هُمْ يُوْقِنُوْنَۗ، اُولٰۤىِٕكَ عَلٰى هُدًى مِّنْ رَّبِّهِمْۙ وَاُولٰۤىِٕكَ هُمُ الْمُفْلِحُوْنَ",
-      "latin": "Bismillahir-rahmanir-rahim(i), alif lam mim, dzalikal-kitabu la raiba fih, hudal-lilmuttaqin, alladzina yu'minuna bil-ghaibi wa yuqimunash-shalata wa mimma razaqnahum yunfiqun, wal-ladzina yu'minuna bima unzila ilaika wa ma unzila min qablika, wa bil-akhirati hum yuqinun, ula'ika 'ala hudam-mir-rabbihim wa ula'ika humul-muflihun",
-      "ulangi": 1,
-      "sumber": "Dokumen jamaah \"Tahlil dan doa IMAM\" (2026-10-18) — teks dokumen dengan harakat Arab dilengkapi dan transliterasi Latin disederhanakan polos (permintaan pengguna 2026-10-19)",
-      "ragam_dokumen": true
-    },
-    {
-      "id": "bi_10",
-      "judul": "QS Al-Baqarah Ayat 163",
-      "arab": "وَإِلٰهُكُمْ إِلٰهٌ وَّاحِدٌ لَا إِلٰهَ إِلَّا هُوَ الرَّحْمٰنُ الرَّحِيْمُ",
-      "latin": "Wa ilahukum ilahun wahid, la ilaha illa huwar-rahmanur-rahim",
-      "ulangi": 1,
-      "sumber": "Dokumen jamaah \"Tahlil dan doa IMAM\" (2026-10-18) — teks dokumen dengan harakat Arab dilengkapi dan transliterasi Latin disederhanakan polos (permintaan pengguna 2026-10-19)",
-      "ragam_dokumen": true
-    },
-    {
-      "id": "bi_11",
-      "judul": "Ayat Kursi (QS Al-Baqarah Ayat 255)",
-      "arab": "اَللّٰهُ لَآ اِلٰهَ اِلَّا هُوَۚ اَلْحَيُّ الْقَيُّوْمُ ەۚ لَا تَأْخُذُهٗ سِنَةٌ وَّلَا نَوْمٌۗ لَهٗ مَا فِى السَّمٰوٰتِ وَمَا فِى الْاَرْضِۗ مَنْ ذَا الَّذِيْ يَشْفَعُ عِنْدَهٗٓ اِلَّا بِاِذْنِهٖۗ يَعْلَمُ مَا بَيْنَ اَيْدِيْهِمْ وَمَا خَلْفَهُمْۚ وَلَا يُحِيْطُوْنَ بِشَيْءٍ مِّنْ عِلْمِهٖٓ اِلَّا بِمَا شَاۤءَۚ وَسِعَ كُرْسِيُّهُ السَّمٰوٰتِ وَالْاَرْضَۚ وَلَا يَـُٔوْدُهٗ حِفْظُهُمَاۚ وَهُوَ الْعَلِيُّ الْعَظِيْمُ",
-      "latin": "Allahu la ilaha illa huwal-hayyul-qayyum, la ta'khudzuhu sinatuw wa la naum, lahu ma fis-samawati wa ma fil-ardh, man dzalladzi yasyfa'u 'indahu illa bi idznih, ya'lamu ma baina aidihim wa ma khalfahum, wa la yuhithuna bi syai'im-min 'ilmihi illa bima sya', wasi'a kursiyyuhus-samawati wal-ardh, wa la ya'uduhu hifzhuhuma, wa huwal-'aliyyul-'azhim",
-      "ulangi": 1,
-      "sumber": "Dokumen jamaah \"Tahlil dan doa IMAM\" (2026-10-18) — teks dokumen dengan harakat Arab dilengkapi dan transliterasi Latin disederhanakan polos (permintaan pengguna 2026-10-19)",
-      "ragam_dokumen": true
-    },
-    {
-      "id": "bi_12",
-      "judul": "Istighfar (3x)",
-      "arab": "أَسْتَغْفِرُ اللّٰهَ الْعَـــظِيْمَ",
-      "latin": "Astaghfirullahal-'azhim (3x)",
-      "ulangi": 3,
-      "sumber": "Dokumen jamaah \"Tahlil dan doa IMAM\" (2026-10-18) — teks dokumen dengan harakat Arab dilengkapi dan transliterasi Latin disederhanakan polos (permintaan pengguna 2026-10-19)",
-      "ragam_dokumen": true
-    },
-    {
-      "id": "bi_13",
-      "judul": "Afdhaludz-Dzikr dan Lafaz Tahlil",
-      "arab": "أَفْضَلُ الذِّكْرِ فَاعْلَمْ أَنَّهُ لَا إِلٰهَ إِلَّا اللّٰهُ، حَيٌّ مَوْجُوْدٌ\n\nلَا إِلٰهَ إِلَّا اللّٰهُ، حَيٌّ مَعْبُوْدٌ\n\nلَاَ إِلٰهَ إِلَّا اللّٰهُ، حَيٌّ بَاقٍ",
-      "latin": "Afdhaludz-dzikri fa'lam annahu la ilaha illallahu, hayyun maujud\n\nLa ilaha illallahu, hayyun ma'bud\n\nLa ilaha illallahu, hayyun baqin",
-      "ulangi": 1,
-      "sumber": "Dokumen jamaah \"Tahlil dan doa IMAM\" (2026-10-18) — teks dokumen dengan harakat Arab dilengkapi dan transliterasi Latin disederhanakan polos (permintaan pengguna 2026-10-19)",
-      "ragam_dokumen": true
-    },
-    {
-      "id": "bi_14",
-      "judul": "Tahlil (100x)",
-      "arab": "لَا إِلٰهَ إِلَّا اللّٰهُ",
-      "latin": "La ilaha illallah (100x)",
-      "ulangi": 100,
-      "sumber": "Dokumen jamaah \"Tahlil dan doa IMAM\" (2026-10-18) — teks dokumen dengan harakat Arab dilengkapi dan transliterasi Latin disederhanakan polos (permintaan pengguna 2026-10-19)",
-      "ragam_dokumen": true
-    },
-    {
-      "id": "bi_15",
-      "judul": "Shalawat Nabi (2x)",
-      "arab": "اَللّٰهُمَّ صَلِّ عَلَى سَيِّدِنَا مُحَمَّدٍ، اَللّٰهُمَّ صَلِّ عَلَيْهِ وَسَلِّمْ",
-      "latin": "Allahumma shalli 'ala sayyidina Muhammadin, Allahumma shalli 'alaihi wa sallim (2x)",
-      "ulangi": 2,
-      "sumber": "Dokumen jamaah \"Tahlil dan doa IMAM\" (2026-10-18) — teks dokumen dengan harakat Arab dilengkapi dan transliterasi Latin disederhanakan polos (permintaan pengguna 2026-10-19)",
-      "ragam_dokumen": true
-    },
-    {
-      "id": "bi_16",
-      "judul": "Tasbih (7x)",
-      "arab": "سُبْحَــانَ اللّٰهِ عَدَدَ مَـــا خَلَقَ اللّٰهُ",
-      "latin": "Subhanallahi 'adada ma khalaqallahu (7x)",
-      "ulangi": 7,
-      "sumber": "Dokumen jamaah \"Tahlil dan doa IMAM\" (2026-10-18) — teks dokumen dengan harakat Arab dilengkapi dan transliterasi Latin disederhanakan polos (permintaan pengguna 2026-10-19)",
-      "ragam_dokumen": true
-    },
-    {
-      "id": "bi_17",
-      "judul": "Tasbih (33x)",
-      "arab": "سُبْحَانَ اللّٰهِ وَبِحَمْدِهِ سُبْحَانَ اللّٰهِ الْعَظِيْمِ",
-      "latin": "Subhanallahi wa bihamdihi, subhanallahil-'azhim (33x)",
-      "ulangi": 33,
-      "sumber": "Dokumen jamaah \"Tahlil dan doa IMAM\" (2026-10-18) — teks dokumen dengan harakat Arab dilengkapi dan transliterasi Latin disederhanakan polos (permintaan pengguna 2026-10-19)",
-      "ragam_dokumen": true
-    },
-    {
-      "id": "bi_18",
-      "judul": "Shalawat Penutup",
-      "arab": "اَللّٰهُمَّ صَلِّ عَلَى حَبِيْبِكَ سَيِّدِنَا مُحَمَّدٍ وَعَلَى اٰلِهِ وَصَحْبِهِ وَسَلِّمْ\n\nاَللّٰهُمَّ صَلِّ عَلَى حَبِيْبِكَ سَيِّدِنَا مُحَمَّدٍ وَعَلَى اٰلِهِ وَصَحْبِهِ وَبَارِكْ وَسَلِّمْ أَجْمَعِيْنَ",
-      "latin": "Allahumma shalli 'ala habibika sayyidina Muhammadin wa 'ala alihi wa shahbihi wa sallim (2x)\n\nAllahumma shalli 'ala habibika sayyidina Muhammadin wa 'ala alihi wa shahbihi wa barik wa sallim ajma'in",
-      "ulangi": 2,
-      "sumber": "Dokumen jamaah \"Tahlil dan doa IMAM\" (2026-10-18) — teks dokumen dengan harakat Arab dilengkapi dan transliterasi Latin disederhanakan polos (permintaan pengguna 2026-10-19)",
-      "ragam_dokumen": true
-    },
-    {
-      "id": "bi_19",
-      "judul": "Pembuka Doa",
-      "arab": "أَعُوْذُ بِاللّٰهِ مِنَ الشَّيْطَانِ الرَّجِيْمِ، بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ، الْحَمْدُ لِلّٰهِ رَبِّ الْعٰلَمِيْنَ، حَمْدَ الشَّاكِرِيْنَ حَمْدَ النَّاعِمِيْنَ، حَمْدًا يُّوَافِي نِعَمَهُ وَيُكَافِئُ مَزِيْدَهُ، يَا رَبَّنَا لَكَ الْحَمْدُ كَمَا يَنْبَغِي لِجَلَالِ وَجْهِكَ وَعَظِيْمِ سُلْطَانِكَ، اللّٰهُمَّ صَلِّ عَلَى سَيِّدِنَا مُحَمَّدٍ وَّعَلَى اٰلِ سَيِّدِنَا مُحَمَّدٍ",
-      "latin": "A'udzubillahi minasy-syaitanir-rajim, bismillahir-rahmanir-rahim, al-hamdulillahi rabbil-'alamin, hamdasy-syakirin, hamdan na'imin, hamdan yuwafi ni'amahu wa yukafi'u mazidah, ya rabbana lakal-hamdu kama yanbaghi lijalali wajhika wa 'azhimi sulthanika, Allahumma shalli 'ala sayyidina Muhammadin wa 'ala ali sayyidina Muhammadin",
-      "ulangi": 1,
-      "sumber": "Dokumen jamaah \"Tahlil dan doa IMAM\" (2026-10-18) — teks dokumen dengan harakat Arab dilengkapi dan transliterasi Latin disederhanakan polos (permintaan pengguna 2026-10-19)",
-      "ragam_dokumen": true
-    },
-    {
-      "id": "bi_20",
-      "judul": "Doa Hadiah Pahala Bacaan",
-      "arab": "اَللّٰهُمَّ تَقَبَّلْ وَأَوْصِلْ ثَوَابَ مَا قَرَاْنَاهُ مِنَ الْقُرْآنِ الْعَظِيْمِ وَمَا هَلَّلْنَا وَمَا سَبَّحْنَا وَمَا اسْتَغْفَرْنَا وَمَا صَلَّيْنَا عَلَى سَيِّدِنَا مُحَمَّدٍ صَلَّى اللّٰهُ عَلَيْهِ وَسَلَّمَ هَدِيَّةً وَاصِلَةً وَرَحْمَةً نَازِلَةً وَبَرَكَةً شَامِلَةً إِلَى حَضَرَةِ حَبِيْبِنَا وَشَفِيْعِنَا وَقُرَّةِ أَعْيُنِنَا سَيِّدِنَا وَمَوْلَانَا مُحَمَّدٍ صَلَّى اللّٰهُ عَلَيْهِ وَسَلَّمَ، وَإِلَى جَمِيْعِ إِخْوَانِهِ مِنَ الْأَنْبِيَاءِ وَالْمُرْسَلِيْنَ وَالْأَوْلِيَاءِ وَالشُّهَدَاءِ وَالصَّالِحِيْنَ وَالصَّحَابَةِ وَالتَّابِعِيْنَ وَالْعُلَمَاءِ الْعَامِلِيْنَ وَالْمُصَنِّفِيْنَ الْمُخْلِصِيْنَ وَجَمِيْعِ الْمُجَاهِدِيْنَ فِيْ سَبِيْلِ اللّٰهِ رَبِّ الْعٰلَمِيْنَ وَالْمَلَائِكَةِ الْمُقَرَّبِيْنَ، خُصُوْصًا إِلَى سَيِّدِنَا الشَّيْخِ عَبْدِ الْقَادِرِ الْجِيْلَانِيّ، ثُمَّ إِلَى أَرْوَاحِ جَمِيْعِ أَهْلِ الْقُبُوْرِ مِنَ الْمُسْلِمِيْنَ وَالْمُسْلِمَاتِ وَالْمُؤْمِنِيْنَ وَالْمُؤْمِنَاتِ مِنْ مَشَارِقِ الْأَرْضِ وَمَغَارِبِهَا بَرِّهَا وَبَحْرِهَا خُصُوْصًا إِلَى آبَائِنَا وَأُمَّهَاتِنَا وَأَجْدَادِنَا وَجَدَّاتِنَا، وَنَخُصُّ خَصُوْصًا إِلَى مَنِ اجْتَمَعْنَا هٰهُنَا بِسَبَبِهِ وَلِأَجْلِهِ",
-      "latin": "Allahumma taqabbal wa-aushil tsawaba ma qara'nahu minal-qur'anil-'azhimi wa ma hallalna wa ma sabbahna wa ma-staghfarna wa ma shallaina 'ala sayyidina Muhammadin shallallahu 'alaihi wa sallama hadiyyatan washilatan wa rahmatan nazilatan wa barakatan syamilatan ila hadhrati habibina wa syafi'ina wa qurrati a'yunina sayyidina wa maulana Muhammadin shallallahu 'alaihi wa sallama, wa ila jami'i ikhwanihi minal-anbiya'i wal-mursalin wal-auliya'i wasy-syuhada'i wash-shalihin wash-shahabati wat-tabi'in wal-'ulama'il-'amilina wal-mushannifinal-mukhlishina wa jami'il-mujahidina fi sabilillahi rabbil-'alamina wal-mala'ikatil-muqarrabin, khusushan ila sayyidinasy-Syaikh 'Abdil Qadir al-Jilani, tsumma ila arwahi jami'i ahlil-quburi minal-muslimina wal-muslimati wal-mu'minina wal-mu'minati min masyariqil-ardli wa magharibiha barriha wa bahriha khusushan ila aba'ina wa ummahatina wa ajdadina wa jaddatina, wa nakhushshu khusushan ila man ijtama'na hahuna bisababihi wa li-ajlihi",
-      "ulangi": 1,
-      "sumber": "Dokumen jamaah \"Tahlil dan doa IMAM\" (2026-10-18) — teks dokumen dengan harakat Arab dilengkapi dan transliterasi Latin disederhanakan polos (permintaan pengguna 2026-10-19)",
-      "ragam_dokumen": true
-    },
-    {
-      "id": "bi_21",
-      "judul": "Doa Ampunan untuk Ahli Kubur",
-      "arab": "اَللّٰهُمَّ اِغْفِرْ لَهُمْ وَارْحَمْهُمْ وَعَافِهِمْ وَاعْفُ عَنْهُمْ، اَللّٰهُمَّ أَنْزِلِ الرَّحْمَةَ وَالْمَغْفِرَةَ عَلَى أَهْلِ الْقُبُوْرِ مِنْ أَهْلِ لَا إِلٰهَ إِلَّا اللّٰهُ مُحَمَّدٌ رَّسُوْلُ اللّٰهِ",
-      "latin": "Allahummaghfir lahum warhamhum wa 'afihim wa'fu 'anhum, Allahumma anzilir-rahmata wal-maghfirata 'ala ahlil-quburi min ahli la ilaha illallahu Muhammadur-rasulullah",
-      "ulangi": 1,
-      "sumber": "Dokumen jamaah \"Tahlil dan doa IMAM\" (2026-10-18) — teks dokumen dengan harakat Arab dilengkapi dan transliterasi Latin disederhanakan polos (permintaan pengguna 2026-10-19)",
-      "ragam_dokumen": true
-    },
-    {
-      "id": "bi_22",
-      "judul": "Doa Penutup dan Al-Fatihah",
-      "arab": "رَبَّنَا أَرِنَا الْحَقَّ حَقًّا وَّارْزُقْنَا اتِّبَاعَهُ، وَأَرِنَا الْبَاطِلَ بَاطِلًا وَّارْزُقْنَا اجْتِنَابَهُ، رَبَّنَا اٰتِنَا فِي الدُّنْيَا حَسَنَةً وَّفِي الْآخِرَةِ حَسَنَةً وَّقِنَا عَذَابَ النَّارِ، سُبْحَانَ رَبِّكَ رَبِّ الْعِزَّةِ عَمَّا يَصِفُوْنَ وَسَلَامٌ عَلَى الْمُرْسَلِيْنَ وَالْحَمْدُ لِلّٰهِ رَبِّ الْعٰلَمِيْنَ، اَلْفَاتِحَة",
-      "latin": "Rabbana arinal-haqqa haqqan warzuqnat-tiba'ah, wa arinal-bathila bathilan warzuqnaj-tinabah, Rabbana atina fid-dunya hasanatan wa fil-akhirati hasanatan wa qina 'adzaban-nar, Subhana rabbika rabbil-'izzati 'amma yashifun, wa salamun 'alal-mursalin, wal-hamdulillahi rabbil-'alamin. Al-fatihah",
-      "ulangi": 1,
-      "sumber": "Dokumen jamaah \"Tahlil dan doa IMAM\" (2026-10-18) — teks dokumen dengan harakat Arab dilengkapi dan transliterasi Latin disederhanakan polos (permintaan pengguna 2026-10-19)",
-      "ragam_dokumen": true
-    }
-  ],
-  "catatan_verifikasi": "Teks diambil dari halaman resmi quran.nu.or.id/tahlil dan divalidasi gate konten CI. Susunan tahlil dapat berbeda menurut tradisi; susunan ini bukan satu-satunya yang benar."
+ "kategori": "dzikir",
+ "modul": "tahlil",
+ "sumber_url": "https://quran.nu.or.id/tahlil",
+ "sumber_umum": "Susunan Tahlil Ringkas (16 seksi) & Lengkap (32 seksi) diambil dari Tahlil-App (Kitab Tahlil Lengkap Malam Jumat) atas permintaan pengguna (2026-12-12); lafaz transisi dan wiridnya mengikuti konvensi NU Online. Susunan Buku Imam (22 bagian) tetap mengikuti dokumen jamaah “Tahlil dan doa IMAM” (2026-10-18). Entri `istighfar` lama (HR Muslim 591) dipertahankan sebagai target rujukan dzikir.json#istighfar.",
+ "bagian": [
+  {
+   "id": "ta_pembuka",
+   "judul": "Pembuka — Basmalah dan Syahadat",
+   "arab": "بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ\nأَشْهَدُ أَنْ لَا إِلٰهَ إِلَّا اللّٰهُ وَأَشْهَدُ أَنَّ مُحَمَّدًا رَسُوْلُ اللّٰهِ",
+   "latin": "Bismillâhir-rahmânir-rahîm\nAsyhadu an lâ ilâha illallâh, wa asyhadu anna Muhammadar rasûlullâh",
+   "terjemahan": "Dengan menyebut nama Allah Yang Maha Pengasih lagi Maha Penyayang.\nSaya bersaksi tidak ada Tuhan yang berhak disembah kecuali Allah. Dan saya bersaksi bahwa sesungguhnya Nabi Muhammad adalah utusan Allah.",
+   "kategori": "tradisi",
+   "sumber": "Tahlil-App — Kitab Tahlil Lengkap (Malam Jumat)"
+  },
+  {
+   "id": "ta_istighfar",
+   "judul": "Istighfar",
+   "arab": "أَسْتَغْفِرُ اللّٰهَ الْعَظِيْمَ\nأَسْتَغْفِرُ اللّٰهَ الْعَظِيْمَ الَّذِيْ لَا إِلٰهَ إِلَّا هُوَ الْحَيُّ الْقَيُّوْمُ وَأَتُوْبُ إِلَيْهِ",
+   "latin": "Astaghfirullâhal-'azhîm\nAstaghfirullâhal-'azhîmal-ladzî lâ ilâha illâ huwal-hayyul-qayyûm wa atûbu ilaih",
+   "terjemahan": "Saya mohon ampun kepada Allah Yang Maha Agung.\nSaya mohon ampun kepada Allah Yang Maha Agung, yang tiada Tuhan selain Dia, Yang Maha Hidup lagi terus-menerus mengurus makhluk-Nya, dan saya bertobat kepada-Nya.",
+   "kategori": "dzikir",
+   "sumber": "Tahlil-App — Kitab Tahlil Lengkap (Malam Jumat)"
+  },
+  {
+   "id": "ta_tawassul_nabi",
+   "judul": "Tawassul / Hadhoroh Pertama",
+   "arab": "إِلَى حَضْرَةِ النَّبِيِّ الْمُصْطَفَى سَيِّدِنَا مُحَمَّدٍ صَلَّى اللّٰهُ عَلَيْهِ وَسَلَّمَ وَاٰلِهِ وَأَزْوَاجِهِ وَأَوْلَادِهِ وَذُرِّيَّاتِهِ، شَيْءٌ لِلّٰهِ لَهُمُ الْفَاتِحَةُ",
+   "latin": "Ilâ hadhratin-nabiyyil-musthafâ sayyidinâ Muhammadin shallallâhu 'alaihi wa sallama wa âlihi wa azwâjihi wa aulâdihi wa dzurriyyâtihi, syai'un lillâhi lahumul-Fâtihah",
+   "terjemahan": "Kepada yang terhormat Nabi terpilih, junjungan kami Muhammad ﷺ, segenap keluarga, istri-istri, anak-anak, dan keturunannya. Bacaan Al-Fatihah ini kami tujukan kepada Allah dan pahalanya untuk mereka semua. Al-Fatihah…",
+   "kategori": "tradisi",
+   "sumber": "Tahlil-App — Kitab Tahlil Lengkap (Malam Jumat)"
+  },
+  {
+   "id": "ta_fatihah_1",
+   "judul": "Surah Al-Fatihah",
+   "arab": "بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ ۝١ اَلْحَمْدُ لِلّٰهِ رَبِّ الْعٰلَمِيْنَ ۝٢ الرَّحْمٰنِ الرَّحِيْمِ ۝٣ مٰلِكِ يَوْمِ الدِّيْنِ ۝٤ إِيَّاكَ نَعْبُدُ وَإِيَّاكَ نَسْتَعِيْنُ ۝٥ اِهْدِنَا الصِّرَاطَ الْمُسْتَقِيْمَ ۝٦ صِرَاطَ الَّذِيْنَ أَنْعَمْتَ عَلَيْهِمْ غَيْرِ الْمَغْضُوْبِ عَلَيْهِمْ وَلَا الضَّاۤلِّيْنَ ۝٧ رَبِّ اغْفِرْ لِيْ وَلِوَالِدَيَّ وَلِلْمُؤْمِنِيْنَ اٰمِيْنَ",
+   "latin": "Bismillâhir-rahmânir-rahîm. Alhamdu lillâhi rabbil-'âlamîn. Ar-rahmânir-rahîm. Mâliki yaumid-dîn. Iyyâka na'budu wa iyyâka nasta'în. Ihdinash-shirâthal-mustaqîm. Shirâthal-ladzîna an'amta 'alaihim, ghairil-maghdhûbi 'alaihim wa ladh-dhâllîn. Rabbighfir lî wa liwâlidayya wa lil-mu'minîna, âmîn",
+   "terjemahan": "Dengan menyebut nama Allah Yang Maha Pengasih lagi Maha Penyayang. Segala puji bagi Allah, Tuhan semesta alam. Yang Maha Pengasih lagi Maha Penyayang. Yang menguasai hari pembalasan. Hanya kepada-Mu kami menyembah dan hanya kepada-Mu kami mohon pertolongan. Tunjukilah kami jalan yang lurus, yaitu jalan orang-orang yang telah Engkau beri nikmat, bukan jalan mereka yang dimurkai dan bukan pula jalan mereka yang sesat. Ya Tuhanku, ampunilah aku, kedua orang tuaku, dan orang-orang mukmin. Kabulkanlah.",
+   "kategori": "quran",
+   "sumber": "Tahlil-App — Kitab Tahlil Lengkap (Malam Jumat) — Al-Fatihah (Surat ke-1)"
+  },
+  {
+   "id": "ta_tawassul_kedua",
+   "judul": "Tawassul Kedua",
+   "arab": "ثُمَّ إِلَى حَضْرَةِ إِخْوَانِهِ مِنَ الْأَنْبِيَاءِ وَالْمُرْسَلِيْنَ وَالْأَوْلِيَاءِ وَالشُّهَدَاءِ وَالصَّالِحِيْنَ وَالصَّحَابَةِ وَالتَّابِعِيْنَ وَالْعُلَمَاءِ الْعَامِلِيْنَ وَالْمُصَنِّفِيْنَ الْمُخْلِصِيْنَ وَجَمِيْعِ الْمُجَاهِدِيْنَ فِيْ سَبِيْلِ اللّٰهِ رَبِّ الْعٰلَمِيْنَ وَالْمَلَائِكَةِ الْمُقَرَّبِيْنَ، خُصُوْصًا إِلَى سَيِّدِنَا الشَّيْخِ عَبْدِ الْقَادِرِ الْجِيْلَانِيْ رَضِيَ اللّٰهُ عَنْهُ، شَيْءٌ لِلّٰهِ لَهُمُ الْفَاتِحَةُ",
+   "latin": "Tsumma ilâ hadhrati ikhwânihi minal-anbiyâ'i wal-mursalîn, wal-auliyâ'i wasy-syuhadâ'i wash-shâlihîn, wash-shahâbati wat-tâbi'în, wal-'ulamâ'il-'âmilîn, wal-mushannifînal-mukhlishîn, wa jamî'il-mujâhidîna fî sabîlillâhi rabbil-'âlamîn, wal-malâ'ikatil-muqarrabîn, khushûshan ilâ sayyidinâsy-syaikh 'Abdil-Qâdir Al-Jîlânî radhiyallâhu 'anhu, syai'un lillâhi lahumul-Fâtihah",
+   "terjemahan": "Kemudian kepada segenap saudara beliau dari kalangan para nabi, rasul, wali, syuhada, orang-orang saleh, sahabat, tabi'in, ulama yang mengamalkan ilmunya, para pengarang yang ikhlas, semua pejuang di jalan Allah Tuhan semesta alam, dan para malaikat yang dekat dengan Allah, khususnya kepada junjungan kami Syekh Abdul Qadir Al-Jailani — semoga Allah meridhainya. Al-Fatihah…",
+   "kategori": "dzikir",
+   "sumber": "Tahlil-App — Kitab Tahlil Lengkap (Malam Jumat)"
+  },
+  {
+   "id": "ta_tawassul_arwah",
+   "judul": "Tawassul Khusus",
+   "arab": "ثُمَّ إِلَى جَمِيْعِ أَهْلِ الْقُبُوْرِ مِمَّنْ ذُكِرَتْ أَسْمَاؤُهُ فِيْ هٰذِهِ الرِّسَالَةِ، حَضْرَةِ رُوْحِ ______، وَحَضْرَةِ رُوْحِ ______، وَحَضْرَةِ رُوْحِ ______، رَحِمَهُمُ اللّٰهُ وَغَفَرَهُمْ، الْفَاتِحَةُ",
+   "latin": "Tsumma ilâ jamî'i ahlil-qubûri mimman dzukirat asmâ'uhu fî hâdzihir-risâlah, hadhrati rûhi ______, wa hadhrati rûhi ______, wa hadhrati rûhi ______, rahimahumullâhu wa ghafarahum, al-Fâtihah",
+   "terjemahan": "Kemudian kepada semua ahli kubur yang namanya disebut dalam risalah ini: kepada roh ______, dan roh ______, dan roh ______ (sebutkan nama arwah yang dituju). Semoga Allah merahmati dan mengampuni mereka. Al-Fatihah…",
+   "kategori": "tradisi",
+   "sumber": "Tahlil-App — Kitab Tahlil Lengkap (Malam Jumat) — Sebutkan nama arwah yang dituju pada bagian ______ (dapat diisi hingga tiga arwah)."
+  },
+  {
+   "id": "ta_tawassul_ahlikubur",
+   "judul": "Tawassul Ketiga",
+   "arab": "ثُمَّ إِلَى جَمِيْعِ أَهْلِ الْقُبُوْرِ مِنَ الْمُسْلِمِيْنَ وَالْمُسْلِمَاتِ وَالْمُؤْمِنِيْنَ وَالْمُؤْمِنَاتِ مِنْ مَشَارِقِ الْأَرْضِ إِلَى مَغَارِبِهَا بَرِّهَا وَبَحْرِهَا، خُصُوْصًا إِلَى اٰبَائِنَا وَأُمَّهَاتِنَا وَأَجْدَادِنَا وَجَدَّاتِنَا وَمَشَايِخِنَا وَمَشَايِخِ مَشَايِخِنَا وَأَسَاتِذَةِ أَسَاتِذَتِنَا وَلِمَنْ أَحْسَنَ إِلَيْنَا وَلِمَنِ اجْتَمَعْنَا هٰهُنَا بِسَبَبِهِ، الْفَاتِحَةُ",
+   "latin": "Tsumma ilâ jamî'i ahlil-qubûri minal-muslimîna wal-muslimâti wal-mu'minîna wal-mu'minâti min masyâriqil-ardhi ilâ maghâribihâ barrihâ wa bahrihâ, khushûshan ilâ âbâ'inâ wa ummahâtinâ wa ajdâdinâ wa jaddâtinâ, wa masyâyikhinâ, wa masyâyikhi masyâyikhinâ, wa asâtidzati asâtidzatinâ, wa liman ahsana ilainâ, wa liman ijtama'nâ hâhunâ bisababihi, al-Fâtihah",
+   "terjemahan": "Kemudian kepada semua ahli kubur dari kaum Muslimin, Muslimat, Mukminin, dan Mukminat dari timur bumi sampai baratnya, di darat maupun di laut, khususnya kepada bapak-bapak kami, ibu-ibu kami, kakek-kakek kami, nenek-nenek kami, guru-guru kami, guru dari guru-guru kami, orang-orang yang berbuat baik kepada kami, serta orang yang menjadi sebab kami berkumpul di sini. Al-Fatihah…",
+   "kategori": "dzikir",
+   "sumber": "Tahlil-App — Kitab Tahlil Lengkap (Malam Jumat)"
+  },
+  {
+   "id": "ta_ikhlas",
+   "judul": "Surah Al-Ikhlas",
+   "arab": "بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ.\nقُلْ هُوَ اللّٰهُ أَحَدٌ ۝١ اَللّٰهُ الصَّمَدُ ۝٢ لَمْ يَلِدْ وَلَمْ يُوْلَدْ ۝٣ وَلَمْ يَكُنْ لَهُ كُفُوًا أَحَدٌ ۝٤\nلَا إِلٰهَ إِلَّا اللّٰهُ وَاللّٰهُ أَكْبَرُ وَلِلّٰهِ الْحَمْدُ",
+   "latin": "Bismillâhir-rahmânir-rahîm. Qul huwallâhu ahad. Allâhush-shamad. Lam yalid wa lam yûlad. Wa lam yakul lahû kufuwan ahad (×3)\nLâ ilâha illallâhu wallâhu akbar wa lillâhil-hamd",
+   "terjemahan": "Dengan menyebut nama Allah Yang Maha Pengasih lagi Maha Penyayang. Katakanlah (Muhammad), \"Dialah Allah, Yang Maha Esa. Allah tempat meminta segala sesuatu. Dia tidak beranak dan tidak pula diperanakkan. Dan tidak ada sesuatu yang setara dengan Dia.\" (×3)\nTiada Tuhan selain Allah, Allah Maha Besar, dan hanya bagi Allah segala puji.",
+   "kategori": "quran",
+   "sumber": "Tahlil-App — Kitab Tahlil Lengkap (Malam Jumat) — Al-Ikhlas (Surat ke-112) Dibaca setiap selesai Al-Ikhlas, Al-Falaq, dan An-Nas"
+  },
+  {
+   "id": "ta_falaq",
+   "judul": "Surah Al-Falaq",
+   "arab": "بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ.\nقُلْ أَعُوْذُ بِرَبِّ الْفَلَقِ ۝١ مِنْ شَرِّ مَا خَلَقَ ۝٢ وَمِنْ شَرِّ غَاسِقٍ إِذَا وَقَبَ ۝٣ وَمِنْ شَرِّ النَّفّٰثٰتِ فِي الْعُقَدِ ۝٤ وَمِنْ شَرِّ حَاسِدٍ إِذَا حَسَدَ ۝٥\nلَا إِلٰهَ إِلَّا اللّٰهُ وَاللّٰهُ أَكْبَرُ وَلِلّٰهِ الْحَمْدُ",
+   "latin": "Bismillâhir-rahmânir-rahîm. Qul a'ûdzu bi rabbil-falaq. Min syarri mâ khalaq. Wa min syarri ghâsiqin idzâ waqab. Wa min syarrin-naffâtsâti fil-'uqad. Wa min syarri hâsidin idzâ hasad\nLâ ilâha illallâhu wallâhu akbar wa lillâhil-hamd",
+   "terjemahan": "Dengan menyebut nama Allah Yang Maha Pengasih lagi Maha Penyayang. Katakanlah, \"Aku berlindung kepada Tuhan yang menguasai subuh, dari kejahatan makhluk yang Dia ciptakan, dan dari kejahatan malam apabila telah gelap gulita, dan dari kejahatan perempuan-perempuan penyihir yang meniup pada buhul-buhul, dan dari kejahatan orang yang dengki apabila dia dengki.\"\nTiada Tuhan selain Allah, Allah Maha Besar, dan hanya bagi Allah segala puji.",
+   "kategori": "quran",
+   "sumber": "Tahlil-App — Kitab Tahlil Lengkap (Malam Jumat) — Al-Falaq (Surat ke-113)"
+  },
+  {
+   "id": "ta_nas",
+   "judul": "Surah An-Nas",
+   "arab": "بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ.\nقُلْ أَعُوْذُ بِرَبِّ النَّاسِ ۝١ مَلِكِ النَّاسِ ۝٢ إِلٰهِ النَّاسِ ۝٣ مِنْ شَرِّ الْوَسْوَاسِ الْخَنَّاسِ ۝٤ الَّذِيْ يُوَسْوِسُ فِيْ صُدُوْرِ النَّاسِ ۝٥ مِنَ الْجِنَّةِ وَالنَّاسِ ۝٦\nلَا إِلٰهَ إِلَّا اللّٰهُ وَاللّٰهُ أَكْبَرُ وَلِلّٰهِ الْحَمْدُ",
+   "latin": "Bismillâhir-rahmânir-rahîm. Qul a'ûdzu bi rabbin-nâs. Malikin-nâs. Ilâhin-nâs. Min syarril-waswâsil-khannâs. Alladzî yuwaswisu fî shudûrin-nâs. Minal-jinnati wan-nâs\nLâ ilâha illallâhu wallâhu akbar wa lillâhil-hamd",
+   "terjemahan": "Dengan menyebut nama Allah Yang Maha Pengasih lagi Maha Penyayang. Katakanlah, \"Aku berlindung kepada Tuhan manusia, Raja manusia, Sembahan manusia, dari kejahatan bisikan setan yang bersembunyi, yang membisikkan kejahatan ke dalam dada manusia, dari golongan jin dan manusia.\"\nTiada Tuhan selain Allah, Allah Maha Besar, dan hanya bagi Allah segala puji.",
+   "kategori": "quran",
+   "sumber": "Tahlil-App — Kitab Tahlil Lengkap (Malam Jumat) — An-Nas (Surat ke-114)"
+  },
+  {
+   "id": "ta_baqarah_1_5",
+   "judul": "Surah Al-Baqarah Ayat 1–5",
+   "arab": "بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ.\nالۤمّۤ ۝١ ذٰلِكَ الْكِتٰبُ لَا رَيْبَ فِيْهِ هُدًى لِلْمُتَّقِيْنَ ۝٢ الَّذِيْنَ يُؤْمِنُوْنَ بِالْغَيْبِ وَيُقِيْمُوْنَ الصَّلٰوةَ وَمِمَّا رَزَقْنٰهُمْ يُنْفِقُوْنَ ۝٣ وَالَّذِيْنَ يُؤْمِنُوْنَ بِمَا أُنْزِلَ إِلَيْكَ وَمَا أُنْزِلَ مِنْ قَبْلِكَ وَبِالْاٰخِرَةِ هُمْ يُوْقِنُوْنَ ۝٤ أُولٰئِكَ عَلٰى هُدًى مِنْ رَبِّهِمْ وَأُولٰئِكَ هُمُ الْمُفْلِحُوْنَ ۝٥",
+   "latin": "Bismillâhir-rahmânir-rahîm. Alif lâm mîm. Dzâlikal-kitâbu lâ raiba fîhi hudal lil-muttaqîn. Alladzîna yu'minûna bil-ghaibi wa yuqîmûnash-shalâta wa mimmâ razaqnâhum yunfiqûn. Walladzîna yu'minûna bimâ unzila ilaika wa mâ unzila min qablika wa bil-âkhirati hum yûqinûn. Ulâ'ika 'alâ hudam mir rabbihim wa ulâ'ika humul-muflihûn",
+   "terjemahan": "Dengan menyebut nama Allah Yang Maha Pengasih lagi Maha Penyayang. Alif Lam Mim. Kitab (Al-Qur'an) ini tidak ada keraguan di dalamnya; petunjuk bagi orang-orang yang bertakwa, yaitu orang-orang yang beriman pada yang gaib, menegakkan salat, dan menginfakkan sebagian rezeki yang Kami anugerahkan kepada mereka, dan mereka yang beriman pada (Al-Qur'an) yang diturunkan kepadamu dan kitab-kitab yang diturunkan sebelum engkau, dan mereka yakin akan adanya akhirat. Merekalah yang mendapat petunjuk dari Tuhannya dan mereka itulah orang-orang yang beruntung.",
+   "kategori": "quran",
+   "sumber": "Tahlil-App — Kitab Tahlil Lengkap (Malam Jumat) — QS Al-Baqarah: 1–5"
+  },
+  {
+   "id": "ta_baqarah_163",
+   "judul": "Surah Al-Baqarah Ayat 163",
+   "arab": "وَإِلٰهُكُمْ إِلٰهٌ وَاحِدٌ لَا إِلٰهَ إِلَّا هُوَ الرَّحْمٰنُ الرَّحِيْمُ ۝١٦٣",
+   "latin": "Wa ilâhukum ilâhun wâhid, lâ ilâha illâ huwar-rahmânur-rahîm",
+   "terjemahan": "Dan Tuhanmu adalah Tuhan Yang Maha Esa. Tidak ada Tuhan selain Dia Yang Maha Pengasih lagi Maha Penyayang.",
+   "kategori": "quran",
+   "sumber": "Tahlil-App — Kitab Tahlil Lengkap (Malam Jumat) — QS Al-Baqarah: 163"
+  },
+  {
+   "id": "ta_kursi",
+   "judul": "Ayat Kursi",
+   "arab": "اَللّٰهُ لَا إِلٰهَ إِلَّا هُوَ الْحَيُّ الْقَيُّوْمُ، لَا تَأْخُذُهُ سِنَةٌ وَلَا نَوْمٌ، لَهُ مَا فِي السَّمٰوٰتِ وَمَا فِي الْأَرْضِ، مَنْ ذَا الَّذِيْ يَشْفَعُ عِنْدَهُ إِلَّا بِإِذْنِهِ، يَعْلَمُ مَا بَيْنَ أَيْدِيْهِمْ وَمَا خَلْفَهُمْ، وَلَا يُحِيْطُوْنَ بِشَيْءٍ مِنْ عِلْمِهِ إِلَّا بِمَا شَاءَ، وَسِعَ كُرْسِيُّهُ السَّمٰوٰتِ وَالْأَرْضَ، وَلَا يَئُوْدُهُ حِفْظُهُمَا، وَهُوَ الْعَلِيُّ الْعَظِيْمُ ۝٢٥٥",
+   "latin": "Allâhu lâ ilâha illâ huwal-hayyul-qayyûm. Lâ ta'khudzuhû sinatuw wa lâ naum. Lahû mâ fis-samâwâti wa mâ fil-ardh. Man dzal-ladzî yasyfa'u 'indahû illâ bi idznih. Ya'lamu mâ baina aidîhim wa mâ khalfahum. Wa lâ yuhîthûna bi syai'in min 'ilmihî illâ bimâ syâ'. Wasi'a kursiyyuhus-samâwâti wal-ardh. Wa lâ ya'ûduhû hifzhuhumâ. Wa huwal-'aliyyul-'azhîm",
+   "terjemahan": "Allah, tidak ada Tuhan selain Dia, Yang Maha Hidup lagi terus-menerus mengurus makhluk-Nya. Dia tidak mengantuk dan tidak tidur. Milik-Nya apa yang ada di langit dan di bumi. Tidak ada yang dapat memberi syafaat di sisi-Nya tanpa izin-Nya. Dia mengetahui apa yang ada di hadapan mereka dan apa yang ada di belakang mereka, dan mereka tidak mengetahui sesuatu pun tentang ilmu-Nya melainkan apa yang Dia kehendaki. Kursi-Nya meliputi langit dan bumi, dan Dia tidak merasa berat memelihara keduanya. Dan Dia Maha Tinggi lagi Maha Agung.",
+   "kategori": "quran",
+   "sumber": "Tahlil-App — Kitab Tahlil Lengkap (Malam Jumat) — QS Al-Baqarah: 255"
+  },
+  {
+   "id": "ta_baqarah_284_286",
+   "judul": "Surah Al-Baqarah Ayat 284–286",
+   "arab": "لِلّٰهِ مَا فِي السَّمٰوٰتِ وَمَا فِي الْأَرْضِ، وَإِنْ تُبْدُوْا مَا فِيْ أَنْفُسِكُمْ أَوْ تُخْفُوْهُ يُحَاسِبْكُمْ بِهِ اللّٰهُ، فَيَغْفِرُ لِمَنْ يَشَاءُ وَيُعَذِّبُ مَنْ يَشَاءُ، وَاللّٰهُ عَلٰى كُلِّ شَيْءٍ قَدِيْرٌ\nاٰمَنَ الرَّسُوْلُ بِمَا أُنْزِلَ إِلَيْهِ مِنْ رَبِّهِ وَالْمُؤْمِنُوْنَ، كُلٌّ اٰمَنَ بِاللّٰهِ وَمَلَائِكَتِهِ وَكُتُبِهِ وَرُسُلِهِ، لَا نُفَرِّقُ بَيْنَ أَحَدٍ مِنْ رُسُلِهِ، وَقَالُوْا سَمِعْنَا وَأَطَعْنَا غُفْرَانَكَ رَبَّنَا وَإِلَيْكَ الْمَصِيْرُ ۝٢٨٥\nلَا يُكَلِّفُ اللّٰهُ نَفْسًا إِلَّا وُسْعَهَا، لَهَا مَا كَسَبَتْ وَعَلَيْهَا مَا اكْتَسَبَتْ، رَبَّنَا لَا تُؤَاخِذْنَا إِنْ نَسِيْنَا أَوْ أَخْطَأْنَا، رَبَّنَا وَلَا تَحْمِلْ عَلَيْنَا إِصْرًا كَمَا حَمَلْتَهُ عَلَى الَّذِيْنَ مِنْ قَبْلِنَا، رَبَّنَا وَلَا تُحَمِّلْنَا مَا لَا طَاقَةَ لَنَا بِهِ\nوَاعْفُ عَنَّا وَاغْفِرْ لَنَا وَارْحَمْنَا\nأَنْتَ مَوْلَانَا فَانْصُرْنَا عَلَى الْقَوْمِ الْكٰفِرِيْنَ ۝٢٨٦ بِرَحْمَتِكَ يَا أَرْحَمَ الرَّاحِمِيْنَ",
+   "latin": "Lillâhi mâ fis-samâwâti wa mâ fil-ardh. Wa in tubdû mâ fî anfusikum au tukhfûhu yuhâsibkum bihillâh. Fayaghfiru limay yasyâ'u wa yu'adzdzibu may yasyâ'. Wallâhu 'alâ kulli syai'in qadîr\nÂmanar-rasûlu bimâ unzila ilaihi mir rabbihî wal-mu'minûn. Kullun âmana billâhi wa malâ'ikatihî wa kutubihî wa rusulih. Lâ nufarriqu baina ahadim mir rusulih. Wa qâlû sami'nâ wa atha'nâ, ghufrânaka rabbanâ wa ilaikal-mashîr\nLâ yukallifullâhu nafsan illâ wus'ahâ. Lahâ mâ kasabat wa 'alaihâ maktasabat. Rabbanâ lâ tu'âkhidznâ in nasînâ au akhtha'nâ. Rabbanâ wa lâ tahmil 'alainâ ishran kamâ hamaltahû 'alal-ladzîna min qablinâ. Rabbanâ wa lâ tuhammilnâ mâ lâ thâqata lanâ bih\nWa'fu 'annâ waghfir lanâ warhamnâ (×7)\nAnta maulânâ fanshurnâ 'alal-qaumil-kâfirîn, bi rahmatika yâ arhamar-râhimîn",
+   "terjemahan": "Milik Allah apa yang ada di langit dan apa yang ada di bumi. Jika kamu menyatakan apa yang ada di dalam hatimu atau kamu menyembunyikannya, niscaya Allah memperhitungkannya bagimu. Dia mengampuni siapa yang Dia kehendaki dan mengazab siapa yang Dia kehendaki. Allah Maha Kuasa atas segala sesuatu.\nRasul telah beriman pada apa yang diturunkan kepadanya dari Tuhannya, demikian pula orang-orang mukmin. Semuanya beriman kepada Allah, malaikat-malaikat-Nya, kitab-kitab-Nya, dan rasul-rasul-Nya. Kami tidak membeda-bedakan seorang pun dari rasul-rasul-Nya. Mereka berkata, \"Kami dengar dan kami taat. Ampunilah kami, ya Tuhan kami, dan hanya kepada-Mu tempat kembali.\"\nAllah tidak membebani seseorang melainkan sesuai kesanggupannya. Dia mendapat pahala dari kebajikan yang dikerjakannya dan mendapat siksa dari kejahatan yang diperbuatnya. Ya Tuhan kami, janganlah Engkau hukum kami jika kami lupa atau bersalah. Ya Tuhan kami, janganlah Engkau bebani kami beban yang berat sebagaimana Engkau bebani orang-orang sebelum kami. Ya Tuhan kami, janganlah Engkau pikulkan kepada kami apa yang tidak sanggup kami memikulnya.\nMaafkanlah kami, ampunilah kami, dan rahmatilah kami. (×7)\nEngkaulah pelindung kami, maka tolonglah kami menghadapi kaum kafir, dengan rahmat-Mu wahai Zat Yang Paling Penyayang di antara para penyayang.",
+   "kategori": "quran",
+   "sumber": "Tahlil-App — Kitab Tahlil Lengkap (Malam Jumat) — QS Al-Baqarah: 284 QS Al-Baqarah: 285 QS Al-Baqarah: 286 (awal) Frasa penutup QS Al-Baqarah: 286 — dibaca 7× (sumber MUI); ayatnya sendiri dibaca sekali QS Al-Baqarah: 286 (penutup) — dibaca sekali setelah frasa 'Wa'fu 'annâ…' 7×"
+  },
+  {
+   "id": "ta_irhamna",
+   "judul": "Irhamna Ya Arhamar Rahimin",
+   "arab": "اِرْحَمْنَا يَا أَرْحَمَ الرَّاحِمِيْنَ",
+   "latin": "Irhamnâ yâ arhamar-râhimîn (×7)",
+   "terjemahan": "Rahmatilah kami, wahai Zat Yang Paling Penyayang di antara para penyayang. (×7)",
+   "kategori": "dzikir",
+   "sumber": "Tahlil-App — Kitab Tahlil Lengkap (Malam Jumat)",
+   "ulangi": 7
+  },
+  {
+   "id": "ta_ahlalbait",
+   "judul": "Rahmat Allah bagi Ahlul Bait",
+   "arab": "رَحْمَةُ اللّٰهِ وَبَرَكَاتُهُ عَلَيْكُمْ أَهْلَ الْبَيْتِ، إِنَّهُ حَمِيْدٌ مَجِيْدٌ\nإِنَّمَا يُرِيْدُ اللّٰهُ لِيُذْهِبَ عَنْكُمُ الرِّجْسَ أَهْلَ الْبَيْتِ وَيُطَهِّرَكُمْ تَطْهِيْرًا",
+   "latin": "Rahmatullâhi wa barakâtuhû 'alaikum ahlal-bait, innahû hamîdum majîd\nInnamâ yurîdullâhu liyudzhiba 'ankumur-rijsa ahlal-baiti wa yuthahhirakum tathhîrâ",
+   "terjemahan": "Rahmat Allah dan berkah-Nya semoga tercurah atas kamu, wahai ahlul bait. Sesungguhnya Dia Maha Terpuji lagi Maha Mulia.\nSesungguhnya Allah hendak menghilangkan dosa dari kamu, wahai ahlul bait, dan membersihkan kamu sebersih-bersihnya.",
+   "kategori": "quran",
+   "sumber": "Tahlil-App — Kitab Tahlil Lengkap (Malam Jumat) — QS Hud: 73 QS Al-Ahzab: 33"
+  },
+  {
+   "id": "ta_sholawat_ahzab",
+   "judul": "Perintah Bersholawat",
+   "arab": "إِنَّ اللّٰهَ وَمَلَائِكَتَهُ يُصَلُّوْنَ عَلَى النَّبِيِّ، يَا أَيُّهَا الَّذِيْنَ اٰمَنُوْا صَلُّوْا عَلَيْهِ وَسَلِّمُوْا تَسْلِيْمًا",
+   "latin": "Innallâha wa malâ'ikatahû yushallûna 'alan-nabiyy. Yâ ayyuhal-ladzîna âmanû shallû 'alaihi wa sallimû taslîmâ",
+   "terjemahan": "Sesungguhnya Allah dan para malaikat-Nya bersholawat untuk Nabi. Wahai orang-orang yang beriman, bersholawatlah kamu untuk Nabi dan ucapkanlah salam penghormatan kepadanya.",
+   "kategori": "quran",
+   "sumber": "Tahlil-App — Kitab Tahlil Lengkap (Malam Jumat) — QS Al-Ahzab: 56"
+  },
+  {
+   "id": "ta_sholawat_afdhal",
+   "judul": "Sholawat Afdhal",
+   "arab": "اَللّٰهُمَّ صَلِّ أَفْضَلَ الصَّلَاةِ عَلَى أَسْعَدِ مَخْلُوْقَاتِكَ نُوْرِ الْهُدَى سَيِّدِنَا مُحَمَّدٍ وَعَلَى اٰلِهِ وَصَحْبِهِ وَسَلِّمْ، عَدَدَ مَعْلُوْمَاتِكَ وَمِدَادَ كَلِمَاتِكَ كُلَّمَا ذَكَرَكَ الذَّاكِرُوْنَ وَغَفَلَ عَنْ ذِكْرِكَ الْغَافِلُوْنَ\nاَللّٰهُمَّ صَلِّ أَفْضَلَ الصَّلَاةِ عَلَى أَسْعَدِ مَخْلُوْقَاتِكَ شَمْسِ الضُّحَى سَيِّدِنَا مُحَمَّدٍ وَعَلَى اٰلِهِ وَصَحْبِهِ وَسَلِّمْ، عَدَدَ مَعْلُوْمَاتِكَ وَمِدَادَ كَلِمَاتِكَ كُلَّمَا ذَكَرَكَ الذَّاكِرُوْنَ وَغَفَلَ عَنْ ذِكْرِكَ الْغَافِلُوْنَ\nاَللّٰهُمَّ صَلِّ أَفْضَلَ الصَّلَاةِ عَلَى أَسْعَدِ مَخْلُوْقَاتِكَ بَدْرِ الدُّجَى سَيِّدِنَا مُحَمَّدٍ وَعَلَى اٰلِهِ وَصَحْبِهِ وَسَلِّمْ، عَدَدَ مَعْلُوْمَاتِكَ وَمِدَادَ كَلِمَاتِكَ كُلَّمَا ذَكَرَكَ الذَّاكِرُوْنَ وَغَفَلَ عَنْ ذِكْرِكَ الْغَافِلُوْنَ\nوَسَلِّمْ وَرَضِيَ اللّٰهُ تَبَارَكَ وَتَعَالَى عَنْ سَادَاتِنَا أَصْحَابِ رَسُوْلِ اللّٰهِ أَجْمَعِيْنَ",
+   "latin": "Allâhumma shalli afdhalash-shalâti 'alâ as'adi makhlûqâtika nûril-hudâ sayyidinâ Muhammadin wa 'alâ âlihi wa shahbihi wa sallim, 'adada ma'lûmâtika wa midâda kalimâtika kullamâ dzakarakadz-dzâkirûna wa ghafala 'an dzikrikal-ghâfilûn\nAllâhumma shalli afdhalash-shalâti 'alâ as'adi makhlûqâtika syamsidh-dhuhâ sayyidinâ Muhammadin wa 'alâ âlihi wa shahbihi wa sallim, 'adada ma'lûmâtika wa midâda kalimâtika kullamâ dzakarakadz-dzâkirûna wa ghafala 'an dzikrikal-ghâfilûn\nAllâhumma shalli afdhalash-shalâti 'alâ as'adi makhlûqâtika badrid-dujâ sayyidinâ Muhammadin wa 'alâ âlihi wa shahbihi wa sallim, 'adada ma'lûmâtika wa midâda kalimâtika kullamâ dzakarakadz-dzâkirûna wa ghafala 'an dzikrikal-ghâfilûn\nWa sallim wa radhiyallâhu tabâraka wa ta'âlâ 'an sâdâtinâ ashhâbi rasûlillâhi ajma'în",
+   "terjemahan": "Ya Allah, limpahkanlah sholawat yang paling utama kepada makhluk-Mu yang paling bahagia, cahaya petunjuk, junjungan kami Nabi Muhammad, serta kepada keluarga dan sahabatnya, sebanyak pengetahuan-Mu dan sebanyak tinta kalimat-kalimat-Mu, setiap kali orang-orang yang berdzikir mengingat-Mu dan setiap kali orang-orang yang lalai lupa mengingat-Mu.\nYa Allah, limpahkanlah sholawat yang paling utama kepada makhluk-Mu yang paling bahagia, matahari dhuha, junjungan kami Nabi Muhammad, serta kepada keluarga dan sahabatnya, sebanyak pengetahuan-Mu dan sebanyak tinta kalimat-kalimat-Mu, setiap kali orang-orang yang berdzikir mengingat-Mu dan setiap kali orang-orang yang lalai lupa mengingat-Mu.\nYa Allah, limpahkanlah sholawat yang paling utama kepada makhluk-Mu yang paling bahagia, purnama di kegelapan malam, junjungan kami Nabi Muhammad, serta kepada keluarga dan sahabatnya, sebanyak pengetahuan-Mu dan sebanyak tinta kalimat-kalimat-Mu, setiap kali orang-orang yang berdzikir mengingat-Mu dan setiap kali orang-orang yang lalai lupa mengingat-Mu.\nDan limpahkanlah keselamatan, dan semoga Allah Yang Maha Memberkahi lagi Maha Tinggi meridhai junjungan-junjungan kami, para sahabat Rasulullah seluruhnya.",
+   "kategori": "tradisi",
+   "sumber": "Tahlil-App — Kitab Tahlil Lengkap (Malam Jumat) — Sebutan ke-1: Nûrul-Hudâ (Cahaya Petunjuk) — dibaca sekali (sumber MUI tidak menandai pengulangan) Sebutan ke-2: Syamsidh-Dhuhâ (Matahari Dhuha) — dibaca sekali (sumber MUI tidak menandai pengulangan) Sebutan ke-3: Badrid-Dujâ (Purnama di Kegelapan Malam) — dibaca sekali (sumber MUI tidak menandai pengulangan)"
+  },
+  {
+   "id": "ta_hasbunallah",
+   "judul": "Hasbunallah dan La Hawla",
+   "arab": "حَسْبُنَا اللّٰهُ وَنِعْمَ الْوَكِيْلُ، نِعْمَ الْمَوْلَى وَنِعْمَ النَّصِيْرُ\nوَلَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللّٰهِ الْعَلِيِّ الْعَظِيْمِ",
+   "latin": "Hasbunallâhu wa ni'mal-wakîl, ni'mal-maulâ wa ni'man-nashîr\nWa lâ hawla wa lâ quwwata illâ billâhil-'aliyyil-'azhîm",
+   "terjemahan": "Cukuplah Allah bagi kami, dan Dia adalah sebaik-baik pelindung. Dia adalah sebaik-baik pemimpin dan sebaik-baik penolong.\nDan tidak ada daya dan kekuatan kecuali dengan pertolongan Allah Yang Maha Tinggi lagi Maha Agung.",
+   "kategori": "dzikir",
+   "sumber": "Tahlil-App — Kitab Tahlil Lengkap (Malam Jumat)"
+  },
+  {
+   "id": "ta_istighfar_sholawat",
+   "judul": "Istighfar dan Sholawat",
+   "arab": "أَسْتَغْفِرُ اللّٰهَ الْعَظِيْمَ\nاَللّٰهُمَّ صَلِّ عَلَى سَيِّدِنَا مُحَمَّدٍ، اَللّٰهُمَّ صَلِّ عَلَيْهِ وَسَلِّمْ",
+   "latin": "Astaghfirullâhal-'azhîm (×3)\nAllâhumma shalli 'alâ sayyidinâ Muhammad. Allâhumma shalli 'alaihi wa sallim",
+   "terjemahan": "Saya mohon ampun kepada Allah Yang Maha Agung. (×3)\nYa Allah, limpahkanlah rahmat kepada junjungan kami Nabi Muhammad. Ya Allah, limpahkanlah rahmat dan keselamatan kepadanya.",
+   "kategori": "tradisi",
+   "sumber": "Tahlil-App — Kitab Tahlil Lengkap (Malam Jumat) — Pengantar sebelum tahlil — dibaca sekali; penanda ×2 ada pada sholawat pendek SETELAH tahlil (sumber MUI)"
+  },
+  {
+   "id": "ta_afdaludz_dzikr",
+   "judul": "Afdhaludz Dzikr",
+   "arab": "أَفْضَلُ الذِّكْرِ فَاعْلَمْ أَنَّهُ لَا إِلٰهَ إِلَّا اللّٰهُ، حَيٌّ مَوْجُوْدٌ\nلَا إِلٰهَ إِلَّا اللّٰهُ، حَيٌّ مَعْبُوْدٌ\nلَا إِلٰهَ إِلَّا اللّٰهُ، حَيٌّ بَاقٍ\nمُحَمَّدٌ رَسُوْلُ اللّٰهِ صَلَّى اللّٰهُ عَلَيْهِ وَسَلَّمَ",
+   "latin": "Afdhaludz-dzikri fa'lam annahû lâ ilâha illallâh, hayyum maujûd\nLâ ilâha illallâh, hayyum ma'bûd\nLâ ilâha illallâh, hayyum bâq\nMuhammadur rasûlullâh shallallâhu 'alaihi wa sallam",
+   "terjemahan": "Sebaik-baik dzikir, ketahuilah, adalah \"Tiada Tuhan selain Allah\", Zat Yang Maha Hidup dan Wujud (ada).\nTiada Tuhan selain Allah, Zat Yang Maha Hidup dan disembah.\nTiada Tuhan selain Allah, Zat Yang Maha Hidup dan kekal.\nNabi Muhammad adalah utusan Allah, semoga rahmat dan keselamatan Allah tercurah kepadanya.",
+   "kategori": "dzikir",
+   "sumber": "Tahlil-App — Kitab Tahlil Lengkap (Malam Jumat)"
+  },
+  {
+   "id": "ta_tahlil",
+   "judul": "Tahlil — La Ilaha Illallah",
+   "arab": "لَا إِلٰهَ إِلَّا اللّٰهُ",
+   "latin": "Lâ ilâha illallâh (×100)",
+   "terjemahan": "Tiada Tuhan yang berhak disembah selain Allah. (×100)",
+   "kategori": "dzikir",
+   "sumber": "Tahlil-App — Kitab Tahlil Lengkap (Malam Jumat) — Pada beberapa bagian disambung: Muhammadur rasûlullâh shallallâhu 'alaihi wa sallam — Muhammad adalah utusan Allah, semoga rahmat dan keselamatan Allah tercurah kepadanya.",
+   "ulangi": 100
+  },
+  {
+   "id": "ta_sholawat_pendek",
+   "judul": "Sholawat Pendek",
+   "arab": "اَللّٰهُمَّ صَلِّ عَلَى سَيِّدِنَا مُحَمَّدٍ، اَللّٰهُمَّ صَلِّ عَلَيْهِ وَسَلِّمْ",
+   "latin": "Allâhumma shalli 'alâ sayyidinâ Muhammad. Allâhumma shalli 'alaihi wa sallim (×2)",
+   "terjemahan": "Ya Allah, limpahkanlah rahmat kepada junjungan kami Nabi Muhammad. Ya Allah, limpahkanlah rahmat dan keselamatan kepadanya. (×2)",
+   "kategori": "tradisi",
+   "sumber": "Tahlil-App — Kitab Tahlil Lengkap (Malam Jumat) — Dibaca 2× setelah tahlil 100× (sumber MUI).",
+   "ulangi": 2
+  },
+  {
+   "id": "ta_tasbih",
+   "judul": "Dua Kalimat yang Dicintai Ar-Rahman",
+   "arab": "قَالَ رَسُوْلُ اللّٰهِ صَلَّى اللّٰهُ عَلَيْهِ وَسَلَّمَ: كَلِمَتَانِ حَبِيْبَتَانِ إِلَى الرَّحْمٰنِ، خَفِيْفَتَانِ عَلَى اللِّسَانِ، ثَقِيْلَتَانِ فِي الْمِيْزَانِ: سُبْحٰنَ اللّٰهِ وَبِحَمْدِهِ، سُبْحٰنَ اللّٰهِ الْعَظِيْمِ\nسُبْحٰنَ اللّٰهِ عَدَدَ مَا خَلَقَ اللّٰهُ\nسُبْحٰنَ اللّٰهِ وَبِحَمْدِهِ، سُبْحٰنَ اللّٰهِ الْعَظِيْمِ",
+   "latin": "Qâla rasûlullâhi shallallâhu 'alaihi wa sallam: kalimatâni habîbatâni ilar-rahmân, khafîfatâni 'alal-lisân, tsaqîlatâni fil-mîzân: subhânallâhi wa bi hamdih, subhânallâhil-'azhîm\nSubhânallâhi 'adada mâ khalaqallâh (×7)\nSubhânallâhi wa bi hamdih, subhânallâhil-'azhîm (×33)",
+   "terjemahan": "Rasulullah ﷺ bersabda: \"Dua kalimat yang dicintai oleh Zat Yang Maha Pengasih, ringan diucapkan di lisan, dan berat dalam timbangan amal: Maha Suci Allah dan dengan memuji-Nya, Maha Suci Allah Yang Maha Agung.\"\nMaha Suci Allah sebanyak jumlah makhluk yang telah Allah ciptakan. (×7)\nMaha Suci Allah dan segala puji bagi-Nya, Maha Suci Allah Yang Maha Agung. (×33)",
+   "kategori": "dzikir",
+   "sumber": "Tahlil-App — Kitab Tahlil Lengkap (Malam Jumat) — Dilanjutkan tasbih: 'Subhânallâhi 'adada mâ khalaqallâh' 7×, lalu 'Subhânallâhi wa bi hamdih, subhânallâhil-'azhîm' 33× (sumber MUI)."
+  },
+  {
+   "id": "ta_sholawat_habib",
+   "judul": "Sholawat kepada Habib dan Rasul",
+   "arab": "اَللّٰهُمَّ صَلِّ عَلَى حَبِيْبِكَ سَيِّدِنَا مُحَمَّدٍ وَعَلَى اٰلِهِ وَصَحْبِهِ وَسَلِّمْ أَجْمَعِيْنَ\nاَللّٰهُمَّ صَلِّ عَلَى رَسُوْلِكَ وَحَبِيْبِكَ سَيِّدِنَا مُحَمَّدٍ وَعَلَى اٰلِهِ وَصَحْبِهِ وَسَلِّمْ أَجْمَعِيْنَ",
+   "latin": "Allâhumma shalli 'alâ habîbika sayyidinâ Muhammadin wa 'alâ âlihi wa shahbihi wa sallim ajma'în (×2)\nAllâhumma shalli 'alâ rasûlika wa habîbika sayyidinâ Muhammadin wa 'alâ âlihi wa shahbihi wa sallim ajma'în",
+   "terjemahan": "Ya Allah, limpahkanlah rahmat dan keselamatan kepada kekasih-Mu, junjungan kami Nabi Muhammad, serta kepada keluarga dan sahabatnya seluruhnya. (×2)\nYa Allah, limpahkanlah rahmat dan keselamatan kepada utusan-Mu dan kekasih-Mu, junjungan kami Nabi Muhammad, serta kepada keluarga dan sahabatnya seluruhnya.",
+   "kategori": "tradisi",
+   "sumber": "Tahlil-App — Kitab Tahlil Lengkap (Malam Jumat) — Dibaca 2× (sumber MUI)."
+  },
+  {
+   "id": "ta_fatihah_2",
+   "judul": "Al-Fatihah — Pengantar Doa Penutup",
+   "arab": "بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ ۝١ اَلْحَمْدُ لِلّٰهِ رَبِّ الْعٰلَمِيْنَ ۝٢ الرَّحْمٰنِ الرَّحِيْمِ ۝٣ مٰلِكِ يَوْمِ الدِّيْنِ ۝٤ إِيَّاكَ نَعْبُدُ وَإِيَّاكَ نَسْتَعِيْنُ ۝٥ اِهْدِنَا الصِّرَاطَ الْمُسْتَقِيْمَ ۝٦ صِرَاطَ الَّذِيْنَ أَنْعَمْتَ عَلَيْهِمْ غَيْرِ الْمَغْضُوْبِ عَلَيْهِمْ وَلَا الضَّاۤلِّيْنَ ۝٧ رَبِّ اغْفِرْ لِيْ وَلِوَالِدَيَّ وَلِلْمُؤْمِنِيْنَ اٰمِيْنَ",
+   "latin": "Bismillâhir-rahmânir-rahîm. Alhamdu lillâhi rabbil-'âlamîn. Ar-rahmânir-rahîm. Mâliki yaumid-dîn. Iyyâka na'budu wa iyyâka nasta'în. Ihdinash-shirâthal-mustaqîm. Shirâthal-ladzîna an'amta 'alaihim, ghairil-maghdhûbi 'alaihim wa ladh-dhâllîn. Rabbighfir lî wa liwâlidayya wa lil-mu'minîna, âmîn",
+   "terjemahan": "Dengan menyebut nama Allah Yang Maha Pengasih lagi Maha Penyayang. Segala puji bagi Allah, Tuhan semesta alam. Yang Maha Pengasih lagi Maha Penyayang. Yang menguasai hari pembalasan. Hanya kepada-Mu kami menyembah dan hanya kepada-Mu kami mohon pertolongan. Tunjukilah kami jalan yang lurus, yaitu jalan orang-orang yang telah Engkau beri nikmat, bukan jalan mereka yang dimurkai dan bukan pula jalan mereka yang sesat. Ya Tuhanku, ampunilah aku, kedua orang tuaku, dan orang-orang mukmin. Kabulkanlah.",
+   "kategori": "quran",
+   "sumber": "Tahlil-App — Kitab Tahlil Lengkap (Malam Jumat) — Lihat section 4 (Surah Al-Fatihah) untuk teks lengkap. Al-Fatihah (Surat ke-1)"
+  },
+  {
+   "id": "ta_doa_pembuka",
+   "judul": "Doa Tahlil — Pembuka Doa",
+   "arab": "أَعُوْذُ بِاللّٰهِ مِنَ الشَّيْطَانِ الرَّجِيْمِ، بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ، اَلْحَمْدُ لِلّٰهِ رَبِّ الْعٰلَمِيْنَ، حَمْدَ الشَّاكِرِيْنَ حَمْدَ النَّاعِمِيْنَ، حَمْدًا يُوَافِيْ نِعَمَهُ وَيُكَافِئُ مَزِيْدَهُ، يَا رَبَّنَا لَكَ الْحَمْدُ كَمَا يَنْبَغِيْ لِجَلَالِ وَجْهِكَ وَعَظِيْمِ سُلْطَانِكَ\nاَللّٰهُمَّ صَلِّ عَلَى سَيِّدِنَا مُحَمَّدٍ وَعَلَى اٰلِ سَيِّدِنَا مُحَمَّدٍ",
+   "latin": "A'ûdzu billâhi minasy-syaithânir-rajîm. Bismillâhir-rahmânir-rahîm. Alhamdu lillâhi rabbil-'âlamîn, hamdasy-syâkirîn hamdan-nâ'imîn, hamdan yuwâfî ni'amahû wa yukâfi'u mazîdah. Yâ rabbanâ lakal-hamdu kamâ yanbaghî li jalâli wajhika wa 'azhîmi sulthânik\nAllâhumma shalli 'alâ sayyidinâ Muhammadin wa 'alâ âli sayyidinâ Muhammadin",
+   "terjemahan": "Aku berlindung kepada Allah dari godaan setan yang terkutuk. Dengan menyebut nama Allah Yang Maha Pengasih lagi Maha Penyayang. Segala puji bagi Allah, Tuhan semesta alam, dengan pujian orang-orang yang bersyukur dan pujian orang-orang yang memperoleh nikmat, pujian yang sebanding dengan nikmat-nikmat-Nya dan menjamin tambahannya. Wahai Tuhan kami, hanya bagi-Mu segala puji, sebagaimana yang patut bagi keluhuran wajah-Mu dan keagungan kekuasaan-Mu.\nYa Allah, limpahkanlah rahmat kepada junjungan kami Nabi Muhammad dan kepada keluarga junjungan kami Nabi Muhammad.",
+   "kategori": "tradisi",
+   "sumber": "Tahlil-App — Kitab Tahlil Lengkap (Malam Jumat) — Penutup pembuka doa sebelum masuk doa tahlil."
+  },
+  {
+   "id": "ta_munjiyat",
+   "judul": "Sholawat Munjiyat",
+   "arab": "اَللّٰهُمَّ صَلِّ عَلَى سَيِّدِنَا مُحَمَّدٍ صَلَاةً تُنْجِيْنَا بِهَا مِنْ جَمِيْعِ الْأَهْوَالِ وَالْاٰفَاتِ، وَتَقْضِيْ لَنَا بِهَا جَمِيْعَ الْحَاجَاتِ، وَتُطَهِّرُنَا بِهَا مِنْ جَمِيْعِ السَّيِّئَاتِ، وَتَرْفَعُنَا بِهَا عِنْدَكَ أَعْلَى الدَّرَجَاتِ، وَتُبَلِّغُنَا بِهَا أَقْصَى الْغَايَاتِ مِنْ جَمِيْعِ الْخَيْرَاتِ فِي الْحَيَاةِ وَبَعْدَ الْمَمَاتِ، إِنَّكَ عَلَى كُلِّ شَيْءٍ قَدِيْرٌ",
+   "latin": "Allâhumma shalli 'alâ sayyidinâ Muhammadin shalâtan tunjînâ bihâ min jamî'il-ahwâli wal-âfât, wa taqdhî lanâ bihâ jamî'al-hâjât, wa tuthahhirunâ bihâ min jamî'is-sayyi'ât, wa tarfa'unâ bihâ 'indaka a'lad-darajât, wa tuballighunâ bihâ aqshal-ghâyâti min jamî'il-khairâti fil-hayâti wa ba'dal-mamât, innaka 'alâ kulli syai'in qadîr",
+   "terjemahan": "Ya Allah, limpahkanlah rahmat kepada junjungan kami Nabi Muhammad, dengan rahmat yang menyelamatkan kami dari segala ketakutan dan bencana, yang dengan rahmat itu Engkau kabulkan segala hajat kami, Engkau sucikan kami dari segala keburukan, Engkau angkat kami ke derajat tertinggi di sisi-Mu, dan Engkau sampaikan kami ke puncak segala kebaikan dalam hidup dan setelah mati. Sesungguhnya Engkau Maha Kuasa atas segala sesuatu.",
+   "kategori": "tradisi",
+   "sumber": "Tahlil-App — Kitab Tahlil Lengkap (Malam Jumat)"
+  },
+  {
+   "id": "ta_doa_pahala",
+   "judul": "Doa Tahlil — Menyampaikan Pahala Bacaan",
+   "arab": "اَللّٰهُمَّ تَقَبَّلْ وَأَوْصِلْ ثَوَابَ مَا قَرَأْنَاهُ مِنَ الْقُرْآنِ الْعَظِيْمِ وَمَا هَلَّلْنَا وَمَا سَبَّحْنَا وَمَا صَلَّيْنَا عَلَى سَيِّدِنَا مُحَمَّدٍ صَلَّى اللّٰهُ عَلَيْهِ وَسَلَّمَ هَدِيَّةً وَاصِلَةً وَرَحْمَةً نَازِلَةً وَبَرَكَةً شَامِلَةً إِلَى حَضْرَةِ حَبِيْبِنَا وَشَفِيْعِنَا وَقُرَّةِ أَعْيُنِنَا سَيِّدِنَا وَمَوْلَانَا مُحَمَّدٍ صَلَّى اللّٰهُ عَلَيْهِ وَسَلَّمَ، وَإِلَى جَمِيْعِ إِخْوَانِهِ مِنَ الْأَنْبِيَاءِ وَالْمُرْسَلِيْنَ وَالْأَوْلِيَاءِ وَالشُّهَدَاءِ وَالصَّالِحِيْنَ وَالصَّحَابَةِ وَالتَّابِعِيْنَ وَالْعُلَمَاءِ الْعَامِلِيْنَ وَالْمُصَنِّفِيْنَ الْمُخْلِصِيْنَ وَجَمِيْعِ الْمُجَاهِدِيْنَ فِيْ سَبِيْلِ اللّٰهِ رَبِّ الْعٰلَمِيْنَ وَالْمَلَائِكَةِ الْمُقَرَّبِيْنَ\nثُمَّ خُصُوْصًا إِلَى رُوْحِ ______، وَرُوْحِ ______، وَرُوْحِ ______، ثُمَّ إِلَى جَمِيْعِ أَهْلِ الْقُبُوْرِ مِنَ الْمُسْلِمِيْنَ وَالْمُسْلِمَاتِ وَالْمُؤْمِنِيْنَ وَالْمُؤْمِنَاتِ مِنْ مَشَارِقِ الْأَرْضِ إِلَى مَغَارِبِهَا بَرِّهَا وَبَحْرِهَا، خُصُوْصًا إِلَى اٰبَائِنَا وَأُمَّهَاتِنَا وَأَجْدَادِنَا وَجَدَّاتِنَا وَمَشَايِخِنَا وَلِمَنِ اجْتَمَعْنَا هٰهُنَا بِسَبَبِهِ وَلِأَجْلِهِ",
+   "latin": "Allâhumma taqabbal wa aushil tsawâba mâ qara'nâhu minal-qur'ânil-'azhîm, wa mâ hallalnâ, wa mâ sabbahnâ, wa mâ shallainâ 'alâ sayyidinâ Muhammadin shallallâhu 'alaihi wa sallam, hadiyyatan wâshilatan wa rahmatan nâzilatan wa barakatan syâmilatan ilâ hadhrati habîbinâ wa syafî'inâ wa qurrati a'yuninâ sayyidinâ wa maulânâ Muhammadin shallallâhu 'alaihi wa sallam, wa ilâ jamî'i ikhwânihi minal-anbiyâ'i wal-mursalîn, wal-auliyâ'i wasy-syuhadâ'i wash-shâlihîn, wash-shahâbati wat-tâbi'în, wal-'ulamâ'il-'âmilîn, wal-mushannifînal-mukhlishîn, wa jamî'il-mujâhidîna fî sabîlillâhi rabbil-'âlamîn, wal-malâ'ikatil-muqarrabîn\nTsumma khushûshan ilâ rûhi ______, wa rûhi ______, wa rûhi ______, tsumma ilâ jamî'i ahlil-qubûri minal-muslimîna wal-muslimâti wal-mu'minîna wal-mu'minâti min masyâriqil-ardhi ilâ maghâribihâ barrihâ wa bahrihâ, khushûshan ilâ âbâ'inâ wa ummahâtinâ wa ajdâdinâ wa jaddâtinâ wa masyâyikhinâ wa liman ijtama'nâ hâhunâ bisababihi wa li ajlih",
+   "terjemahan": "Ya Allah, terimalah dan sampaikanlah pahala Al-Qur'an yang agung yang telah kami baca, pahala tahlil kami, tasbih kami, dan sholawat kami kepada junjungan kami Nabi Muhammad ﷺ, sebagai hadiah yang sampai, rahmat yang turun, dan berkah yang menyeluruh, kepada kekasih kami, pemberi syafaat kami, dan penyejuk mata kami, junjungan dan pemimpin kami Muhammad ﷺ, dan kepada semua saudara beliau dari kalangan para nabi, rasul, wali, syuhada, orang-orang saleh, sahabat, tabi'in, ulama yang mengamalkan ilmunya, para pengarang yang ikhlas, semua pejuang di jalan Allah Tuhan semesta alam, dan para malaikat yang dekat dengan Allah.\nKemudian khususnya kepada roh ______, dan roh ______, dan roh ______ (sebutkan nama arwah yang dituju pada bagian ______). Kemudian kepada semua ahli kubur dari kaum Muslimin, Muslimat, Mukminin, dan Mukminat dari timur bumi sampai baratnya, di darat maupun di laut, khususnya kepada bapak-bapak kami, ibu-ibu kami, kakek-kakek kami, nenek-nenek kami, guru-guru kami, dan kepada orang yang menjadi sebab kami berkumpul di sini dan untuk keperluannya.",
+   "kategori": "tradisi",
+   "sumber": "Tahlil-App — Kitab Tahlil Lengkap (Malam Jumat) — Sebutkan nama arwah yang dituju pada bagian ______ (dapat diisi hingga tiga arwah)."
+  },
+  {
+   "id": "ta_doa_ahlulqubur",
+   "judul": "Doa Tahlil — Ampunan dan Rahmat untuk Ahli Kubur",
+   "arab": "اَللّٰهُمَّ اغْفِرْ لَهُمْ وَارْحَمْهُمْ وَعَافِهِمْ وَاعْفُ عَنْهُمْ، اَللّٰهُمَّ أَنْزِلِ الرَّحْمَةَ وَالْمَغْفِرَةَ عَلَى أَهْلِ الْقُبُوْرِ مِنْ أَهْلِ لَا إِلٰهَ إِلَّا اللّٰهُ مُحَمَّدٌ رَسُوْلُ اللّٰهِ\nيَا مُهَيْمِنُ يَا سَلَامُ، سَلِّمْنَا وَالْمُسْلِمِيْنَ فِي الدُّنْيَا وَالْاٰخِرَةِ بِرَحْمَتِكَ يَا أَرْحَمَ الرَّاحِمِيْنَ\nاَللّٰهُمَّ إِنَّا نَسْأَلُكَ رِضَاكَ وَالْجَنَّةَ وَنَعُوْذُ بِكَ مِنْ سَخَطِكَ وَالنَّارِ، رَبَّنَا اٰتِنَا فِي الدُّنْيَا حَسَنَةً وَفِي الْاٰخِرَةِ حَسَنَةً وَقِنَا عَذَابَ النَّارِ\nرَبَّنَا أَرِنَا الْحَقَّ حَقًّا وَارْزُقْنَا اتِّبَاعَهُ، وَأَرِنَا الْبَاطِلَ بَاطِلًا وَارْزُقْنَا اجْتِنَابَهُ\nسُبْحٰنَ رَبِّكَ رَبِّ الْعِزَّةِ عَمَّا يَصِفُوْنَ، وَسَلَامٌ عَلَى الْمُرْسَلِيْنَ، وَالْحَمْدُ لِلّٰهِ رَبِّ الْعٰلَمِيْنَ، اَلْفَاتِحَةُ",
+   "latin": "Allâhummaghfir lahum warhamhum wa 'âfihim wa'fu 'anhum. Allâhumma anzilir-rahmata wal-maghfirata 'alâ ahlil-qubûri min ahli lâ ilâha illallâhu Muhammadur rasûlullâh\nYâ muhaiminu yâ salâm, sallimnâ wal-muslimîna fid-dunyâ wal-âkhirah, bi rahmatika yâ arhamar-râhimîn\nAllâhumma innâ nas'aluka ridhâka wal-jannah, wa na'ûdzu bika min sakhatika wan-nâr. Rabbanâ âtinâ fid-dunyâ hasanatan wa fil-âkhirati hasanatan wa qinâ 'adzâban-nâr\nRabbanâ arinâl-haqqa haqqan warzuqnat-tibâ'ah, wa arinâl-bâthila bâthilan warzuqnaj-tinâbah\nSubhâna rabbika rabbil-'izzati 'ammâ yashifûn, wa salâmun 'alal-mursalîn, wal-hamdu lillâhi rabbil-'âlamîn. Al-Fâtihah",
+   "terjemahan": "Ya Allah, ampunilah mereka, rahmatilah mereka, sejahterakanlah mereka, dan maafkanlah mereka. Ya Allah, turunkanlah rahmat dan ampunan kepada para ahli kubur dari kalangan ahli kalimat \"Lâ ilâha illallâh, Muhammadur rasûlullâh\" (Tiada Tuhan selain Allah, Muhammad adalah utusan Allah).\nWahai Zat Yang Maha Memelihara, wahai Zat Yang Maha Memberi Keselamatan, selamatkanlah kami dan kaum Muslimin di dunia dan akhirat, dengan rahmat-Mu wahai Zat Yang Paling Penyayang di antara para penyayang.\nYa Allah, sesungguhnya kami memohon ridha-Mu dan surga, dan kami berlindung kepada-Mu dari murka-Mu dan api neraka. Ya Tuhan kami, berilah kami kebaikan di dunia dan kebaikan di akhirat, dan peliharalah kami dari siksa api neraka.\nYa Tuhan kami, tunjukkanlah kami kebenaran dengan jelas dan anugerahkanlah kemampuan untuk mengikutinya; tunjukkanlah kami yang batil dengan jelas dan anugerahkanlah kemampuan untuk menjauhinya.\nMaha Suci Tuhanmu, Tuhan Yang Maha Perkasa, dari apa yang mereka sifatkan. Dan kesejahteraan dilimpahkan kepada para rasul. Dan segala puji bagi Allah, Tuhan semesta alam. (dilanjutkan Al-Fatihah penutup — lihat section 4)",
+   "kategori": "tradisi",
+   "sumber": "Tahlil-App — Kitab Tahlil Lengkap (Malam Jumat) — Doa penutup tahlil, dilanjutkan Subhâna rabbika + Al-Fatihah."
+  },
+  {
+   "id": "ta_maulaya",
+   "judul": "Sholawat Penutup — Maulaya dan Syair Burdah",
+   "arab": "مَوْلَايَ صَلِّ وَسَلِّمْ دَائِمًا أَبَدًا عَلَى حَبِيْبِكَ خَيْرِ الْخَلْقِ كُلِّهِمِ\nهُوَ الْحَبِيْبُ الَّذِيْ تُرْجَى شَفَاعَتُهُ لِكُلِّ هَوْلٍ مِنَ الْأَهْوَالِ مُقْتَحَمِ\nيَا رَبِّ بِالْمُصْطَفَى بَلِّغْ مَقَاصِدَنَا وَاغْفِرْ لَنَا مَا مَضَى يَا وَاسِعَ الْكَرَمِ\nيَا أَرْحَمَ الرَّاحِمِيْنَ يَا أَرْحَمَ الرَّاحِمِيْنَ يَا أَرْحَمَ الرَّاحِمِيْنَ، فَرِّجْ عَلَى الْمُسْلِمِيْنَ",
+   "latin": "Maulâya shalli wa sallim dâ'iman abadan 'alâ habîbika khairil-khalqi kullihimi\nHuwal-habîbul-ladzî turjâ syafâ'atuhû likulli haulin minal-ahwâli muqtahami\nYâ rabbi bil-musthafâ balligh maqâshidanâ, waghfir lanâ mâ madhâ yâ wâsi'al-karami\nYâ arhamar-râhimîn, yâ arhamar-râhimîn, yâ arhamar-râhimîn, farrij 'alal-muslimîn",
+   "terjemahan": "Wahai Tuhanku, limpahkanlah rahmat dan keselamatan selamanya kepada kekasih-Mu, sebaik-baik makhluk seluruhnya.\nDialah kekasih yang diharapkan syafaatnya pada setiap kejadian yang mengerikan dari semua kejadian yang menakutkan.\nWahai Tuhanku, dengan perantara Nabi terpilih, sampaikanlah kami kepada tujuan-tujuan kami, dan ampunilah dosa kami yang telah lalu, wahai Zat Yang Maha Luas kedermawanan-Nya.\nWahai Zat Yang Paling Penyayang di antara para penyayang (3 kali), lapangkanlah / berilah jalan keluar bagi kaum Muslimin.",
+   "kategori": "tradisi",
+   "sumber": "Tahlil-App — Kitab Tahlil Lengkap (Malam Jumat)"
+  },
+  {
+   "id": "ta_salam_penutup",
+   "judul": "Salam Penutup",
+   "arab": "تَقَبَّلَ اللّٰهُ مِنَّا وَمِنْكُمْ تَقَبَّلْ يَا كَرِيْمُ، اَلْحَمْدُ لِلّٰهِ رَبِّ الْعٰلَمِيْنَ، وَلَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللّٰهِ الْعَلِيِّ الْعَظِيْمِ، وَالسَّلَامُ عَلَيْكُمْ وَرَحْمَةُ اللّٰهِ وَبَرَكَاتُهُ",
+   "latin": "Taqabbalallâhu minnâ wa minkum, taqabbal yâ karîm. Alhamdu lillâhi rabbil-'âlamîn. Wa lâ hawla wa lâ quwwata illâ billâhil-'aliyyil-'azhîm. Wassalâmu 'alaikum wa rahmatullâhi wa barakâtuh",
+   "terjemahan": "Semoga Allah menerima amal dari kami dan dari kalian, terimalah wahai Zat Yang Maha Mulia. Segala puji bagi Allah, Tuhan semesta alam. Dan tidak ada daya dan kekuatan kecuali dengan pertolongan Allah Yang Maha Tinggi lagi Maha Agung. Dan semoga keselamatan, rahmat Allah, dan berkah-Nya tercurah atas kalian.",
+   "kategori": "tradisi",
+   "sumber": "Tahlil-App — Kitab Tahlil Lengkap (Malam Jumat)"
+  },
+  {
+   "id": "ta_rk_ikhlas",
+   "judul": "Surah Al-Ikhlas (versi Ringkas)",
+   "arab": "بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ.\nقُلْ هُوَ اللّٰهُ أَحَدٌ ۝١ اَللّٰهُ الصَّمَدُ ۝٢ لَمْ يَلِدْ وَلَمْ يُوْلَدْ ۝٣ وَلَمْ يَكُنْ لَهُ كُفُوًا أَحَدٌ ۝٤\nلَا إِلٰهَ إِلَّا اللّٰهُ وَاللّٰهُ أَكْبَرُ",
+   "latin": "Bismillâhir-rahmânir-rahîm. Qul huwallâhu ahad. Allâhush-shamad. Lam yalid wa lam yûlad. Wa lam yakul lahû kufuwan ahad (×3)\nLâ ilâha illallâhu wallâhu akbar",
+   "terjemahan": "Dengan menyebut nama Allah Yang Maha Pengasih lagi Maha Penyayang. Katakanlah (Muhammad), \"Dialah Allah, Yang Maha Esa. Allah tempat meminta segala sesuatu. Dia tidak beranak dan tidak pula diperanakkan. Dan tidak ada sesuatu yang setara dengan Dia.\" (×3)\nTiada Tuhan yang berhak disembah selain Allah, Allah Maha Besar.",
+   "kategori": "quran",
+   "sumber": "Tahlil-App — Kitab Tahlil Lengkap (Malam Jumat) — Al-Ikhlas (Surat ke-112) Dibaca setelah selesai Surah Al-Ikhlas, Al-Falaq, dan An-Nas."
+  },
+  {
+   "id": "ta_rk_falaq",
+   "judul": "Surah Al-Falaq (versi Ringkas)",
+   "arab": "بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ.\nقُلْ أَعُوْذُ بِرَبِّ الْفَلَقِ ۝١ مِنْ شَرِّ مَا خَلَقَ ۝٢ وَمِنْ شَرِّ غَاسِقٍ إِذَا وَقَبَ ۝٣ وَمِنْ شَرِّ النَّفّٰثٰتِ فِي الْعُقَدِ ۝٤ وَمِنْ شَرِّ حَاسِدٍ إِذَا حَسَدَ ۝٥\nلَا إِلٰهَ إِلَّا اللّٰهُ وَاللّٰهُ أَكْبَرُ",
+   "latin": "Bismillâhir-rahmânir-rahîm. Qul a'ûdzu bi rabbil-falaq. Min syarri mâ khalaq. Wa min syarri ghâsiqin idzâ waqab. Wa min syarrin-naffâtsâti fil-'uqad. Wa min syarri hâsidin idzâ hasad\nLâ ilâha illallâhu wallâhu akbar",
+   "terjemahan": "Dengan menyebut nama Allah Yang Maha Pengasih lagi Maha Penyayang. Katakanlah, \"Aku berlindung kepada Tuhan yang menguasai subuh, dari kejahatan makhluk yang Dia ciptakan, dan dari kejahatan malam apabila telah gelap gulita, dan dari kejahatan perempuan-perempuan penyihir yang meniup pada buhul-buhul, dan dari kejahatan orang yang dengki apabila dia dengki.\"\nTiada Tuhan yang berhak disembah selain Allah, Allah Maha Besar.",
+   "kategori": "quran",
+   "sumber": "Tahlil-App — Kitab Tahlil Lengkap (Malam Jumat) — Al-Falaq (Surat ke-113)"
+  },
+  {
+   "id": "ta_rk_nas",
+   "judul": "Surah An-Nas (versi Ringkas)",
+   "arab": "بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ.\nقُلْ أَعُوْذُ بِرَبِّ النَّاسِ ۝١ مَلِكِ النَّاسِ ۝٢ إِلٰهِ النَّاسِ ۝٣ مِنْ شَرِّ الْوَسْوَاسِ الْخَنَّاسِ ۝٤ الَّذِيْ يُوَسْوِسُ فِيْ صُدُوْرِ النَّاسِ ۝٥ مِنَ الْجِنَّةِ وَالنَّاسِ ۝٦\nلَا إِلٰهَ إِلَّا اللّٰهُ وَاللّٰهُ أَكْبَرُ",
+   "latin": "Bismillâhir-rahmânir-rahîm. Qul a'ûdzu bi rabbin-nâs. Malikin-nâs. Ilâhin-nâs. Min syarril-waswâsil-khannâs. Alladzî yuwaswisu fî shudûrin-nâs. Minal-jinnati wan-nâs\nLâ ilâha illallâhu wallâhu akbar",
+   "terjemahan": "Dengan menyebut nama Allah Yang Maha Pengasih lagi Maha Penyayang. Katakanlah, \"Aku berlindung kepada Tuhan manusia, Raja manusia, Sembahan manusia, dari kejahatan bisikan setan yang bersembunyi, yang membisikkan kejahatan ke dalam dada manusia, dari golongan jin dan manusia.\"\nTiada Tuhan yang berhak disembah selain Allah, Allah Maha Besar.",
+   "kategori": "quran",
+   "sumber": "Tahlil-App — Kitab Tahlil Lengkap (Malam Jumat) — An-Nas (Surat ke-114)"
+  },
+  {
+   "id": "ta_rk_wirid",
+   "judul": "Tahlil dan Wirid",
+   "arab": "أَسْتَغْفِرُ اللّٰهَ الْعَظِيْمَ\nأَفْضَلُ الذِّكْرِ فَاعْلَمْ أَنَّهُ لَا إِلٰهَ إِلَّا اللّٰهُ، حَيٌّ مَوْجُوْدٌ\nلَا إِلٰهَ إِلَّا اللّٰهُ، حَيٌّ مَعْبُوْدٌ\nلَا إِلٰهَ إِلَّا اللّٰهُ، حَيٌّ بَاقٍ\nلَا إِلٰهَ إِلَّا اللّٰهُ\nاَللّٰهُمَّ صَلِّ عَلَى سَيِّدِنَا مُحَمَّدٍ، اَللّٰهُمَّ صَلِّ عَلَيْهِ وَسَلِّمْ\nسُبْحٰنَ اللّٰهِ عَدَدَ مَا خَلَقَ اللّٰهُ\nسُبْحٰنَ اللّٰهِ وَبِحَمْدِهِ، سُبْحٰنَ اللّٰهِ الْعَظِيْمِ\nاَللّٰهُمَّ صَلِّ عَلَى حَبِيْبِكَ سَيِّدِنَا مُحَمَّدٍ وَعَلَى اٰلِهِ وَصَحْبِهِ وَسَلِّمْ\nاَللّٰهُمَّ صَلِّ عَلَى حَبِيْبِكَ سَيِّدِنَا مُحَمَّدٍ وَعَلَى اٰلِهِ وَصَحْبِهِ وَبَارِكْ وَسَلِّمْ أَجْمَعِيْنَ",
+   "latin": "Astaghfirullâhal-'azhîm (×3)\nAfdhaludz-dzikri fa'lam annahû lâ ilâha illallâh, hayyum maujûd\nLâ ilâha illallâh, hayyum ma'bûd\nLâ ilâha illallâh, hayyum bâq\nLâ ilâha illallâh (×100)\nAllâhumma shalli 'alâ sayyidinâ Muhammad. Allâhumma shalli 'alaihi wa sallim (×2)\nSubhânallâhi 'adada mâ khalaqallâh (×7)\nSubhânallâhi wa bi hamdih, subhânallâhil-'azhîm (×33)\nAllâhumma shalli 'alâ habîbika sayyidinâ Muhammadin wa 'alâ âlihi wa shahbihi wa sallim (×2)\nAllâhumma shalli 'alâ habîbika sayyidinâ Muhammadin wa 'alâ âlihi wa shahbihi wa bârik wa sallim ajma'în",
+   "terjemahan": "Saya mohon ampun kepada Allah Yang Maha Agung. (×3)\nSebaik-baik dzikir, ketahuilah, adalah \"Tiada Tuhan selain Allah\", Zat Yang Maha Hidup dan Wujud (ada).\nTiada Tuhan selain Allah, Zat Yang Maha Hidup dan disembah.\nTiada Tuhan selain Allah, Zat Yang Maha Hidup dan kekal.\nTiada Tuhan yang berhak disembah selain Allah. (×100)\nYa Allah, limpahkanlah rahmat kepada junjungan kami Nabi Muhammad. Ya Allah, limpahkanlah rahmat dan keselamatan kepadanya. (×2)\nMaha Suci Allah sebanyak jumlah makhluk yang telah Allah ciptakan. (×7)\nMaha Suci Allah dan segala puji bagi-Nya, Maha Suci Allah Yang Maha Agung. (×33)\nYa Allah, limpahkanlah rahmat kepada kekasih-Mu, junjungan kami Nabi Muhammad, serta keluarga dan sahabatnya. (×2)\nYa Allah, limpahkanlah rahmat kepada kekasih-Mu, junjungan kami Nabi Muhammad, serta keluarga dan sahabatnya; limpahkanlah pula berkah dan keselamatan kepada mereka seluruhnya.",
+   "kategori": "dzikir",
+   "sumber": "Tahlil-App — Kitab Tahlil Lengkap (Malam Jumat) — Pada beberapa bagian disambung: Muhammadur rasûlullâh shallallâhu 'alaihi wa sallam — Muhammad adalah utusan Allah, semoga rahmat dan keselamatan Allah tercurah kepadanya. Dibaca 2× setelah tahlil 100× (sumber MUI)."
+  },
+  {
+   "id": "ta_rk_doa",
+   "judul": "Doa Tahlil",
+   "arab": "أَعُوْذُ بِاللّٰهِ مِنَ الشَّيْطَانِ الرَّجِيْمِ، بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ، اَلْحَمْدُ لِلّٰهِ رَبِّ الْعٰلَمِيْنَ، حَمْدَ الشَّاكِرِيْنَ حَمْدَ النَّاعِمِيْنَ، حَمْدًا يُوَافِيْ نِعَمَهُ وَيُكَافِئُ مَزِيْدَهُ، يَا رَبَّنَا لَكَ الْحَمْدُ كَمَا يَنْبَغِيْ لِجَلَالِ وَجْهِكَ وَعَظِيْمِ سُلْطَانِكَ\nاَللّٰهُمَّ صَلِّ عَلَى سَيِّدِنَا مُحَمَّدٍ وَعَلَى اٰلِ سَيِّدِنَا مُحَمَّدٍ\nاَللّٰهُمَّ تَقَبَّلْ وَأَوْصِلْ ثَوَابَ مَا قَرَأْنَاهُ مِنَ الْقُرْآنِ الْعَظِيْمِ وَمَا هَلَّلْنَا وَمَا سَبَّحْنَا وَمَا اسْتَغْفَرْنَا وَمَا صَلَّيْنَا عَلَى سَيِّدِنَا مُحَمَّدٍ صَلَّى اللّٰهُ عَلَيْهِ وَسَلَّمَ هَدِيَّةً وَاصِلَةً وَرَحْمَةً نَازِلَةً وَبَرَكَةً شَامِلَةً إِلَى حَضْرَةِ حَبِيْبِنَا وَشَفِيْعِنَا وَقُرَّةِ أَعْيُنِنَا سَيِّدِنَا وَمَوْلَانَا مُحَمَّدٍ صَلَّى اللّٰهُ عَلَيْهِ وَسَلَّمَ، وَإِلَى جَمِيْعِ إِخْوَانِهِ مِنَ الْأَنْبِيَاءِ وَالْمُرْسَلِيْنَ وَالْأَوْلِيَاءِ وَالشُّهَدَاءِ وَالصَّالِحِيْنَ وَالصَّحَابَةِ وَالتَّابِعِيْنَ وَالْعُلَمَاءِ الْعَامِلِيْنَ وَالْمُصَنِّفِيْنَ الْمُخْلِصِيْنَ وَجَمِيْعِ الْمُجَاهِدِيْنَ فِيْ سَبِيْلِ اللّٰهِ رَبِّ الْعٰلَمِيْنَ وَالْمَلَائِكَةِ الْمُقَرَّبِيْنَ، خُصُوْصًا إِلَى سَيِّدِنَا الشَّيْخِ عَبْدِ الْقَادِرِ الْجِيْلَانِيْ رَضِيَ اللّٰهُ عَنْهُ\nثُمَّ خُصُوْصًا إِلَى رُوْحِ ______، وَرُوْحِ ______، وَرُوْحِ ______، وَإِلَى أَرْوَاحِ جَمِيْعِ أَهْلِ الْقُبُوْرِ مِنَ الْمُسْلِمِيْنَ وَالْمُسْلِمَاتِ وَالْمُؤْمِنِيْنَ وَالْمُؤْمِنَاتِ مِنْ مَشَارِقِ الْأَرْضِ إِلَى مَغَارِبِهَا بَرِّهَا وَبَحْرِهَا، خُصُوْصًا إِلَى اٰبَائِنَا وَأُمَّهَاتِنَا وَأَجْدَادِنَا وَجَدَّاتِنَا، وَخُصُوْصًا إِلَى مَنِ اجْتَمَعْنَا هٰهُنَا بِسَبَبِهِ وَلِأَجْلِهِ\nاَللّٰهُمَّ اغْفِرْ لَهُمْ وَارْحَمْهُمْ وَعَافِهِمْ وَاعْفُ عَنْهُمْ، اَللّٰهُمَّ أَنْزِلِ الرَّحْمَةَ وَالْمَغْفِرَةَ عَلَى أَهْلِ الْقُبُوْرِ مِنْ أَهْلِ لَا إِلٰهَ إِلَّا اللّٰهُ مُحَمَّدٌ رَسُوْلُ اللّٰهِ\nرَبَّنَا أَرِنَا الْحَقَّ حَقًّا وَارْزُقْنَا اتِّبَاعَهُ، وَأَرِنَا الْبَاطِلَ بَاطِلًا وَارْزُقْنَا اجْتِنَابَهُ، رَبَّنَا اٰتِنَا فِي الدُّنْيَا حَسَنَةً وَفِي الْاٰخِرَةِ حَسَنَةً وَقِنَا عَذَابَ النَّارِ\nسُبْحٰنَ رَبِّكَ رَبِّ الْعِزَّةِ عَمَّا يَصِفُوْنَ، وَسَلَامٌ عَلَى الْمُرْسَلِيْنَ، وَالْحَمْدُ لِلّٰهِ رَبِّ الْعٰلَمِيْنَ، اَلْفَاتِحَةُ",
+   "latin": "A'ûdzu billâhi minasy-syaithânir-rajîm. Bismillâhir-rahmânir-rahîm. Alhamdu lillâhi rabbil-'âlamîn, hamdasy-syâkirîn hamdan-nâ'imîn, hamdan yuwâfî ni'amahû wa yukâfi'u mazîdah. Yâ rabbanâ lakal-hamdu kamâ yanbaghî li jalâli wajhika wa 'azhîmi sulthânik\nAllâhumma shalli 'alâ sayyidinâ Muhammadin wa 'alâ âli sayyidinâ Muhammadin\nAllâhumma taqabbal wa aushil tsawâba mâ qara'nâhu minal-qur'ânil-'azhîm, wa mâ hallalnâ, wa mâ sabbahnâ, wa mastaghfarnâ, wa mâ shallainâ 'alâ sayyidinâ Muhammadin shallallâhu 'alaihi wa sallam, hadiyyatan wâshilatan, wa rahmatan nâzilatan, wa barakatan syâmilatan, ilâ hadhrati habîbinâ wa syafî'inâ wa qurrati a'yuninâ, sayyidinâ wa maulânâ Muhammadin shallallâhu 'alaihi wa sallam, wa ilâ jamî'i ikhwânihi minal-anbiyâ'i wal-mursalîn, wal-auliyâ'i wasy-syuhadâ'i wash-shâlihîn, wash-shahâbati wat-tâbi'în, wal-'ulamâ'il-'âmilîn, wal-mushannifînal-mukhlishîn, wa jamî'il-mujâhidîna fî sabîlillâhi rabbil-'âlamîn, wal-malâ'ikatil-muqarrabîn, khusûshan ilâ sayyidinâsy-syaikh 'Abdil-Qâdir al-Jîlânî radhiyallâhu 'anhu\nTsumma khusûshan ilâ rûhi ______, wa rûhi ______, wa rûhi ______, wa ilâ arwâhi jamî'i ahlil-qubûri minal-muslimîna wal-muslimâti wal-mu'minîna wal-mu'minâti min masyâriqil-ardhi ilâ maghâribihâ barrihâ wa bahrihâ, khusûshan ilâ âbâ'inâ wa ummahâtinâ wa ajdâdinâ wa jaddâtinâ, wa khusûshan ilâ man ijtama'nâ hâhunâ bisababihi wa li ajlih\nAllâhummaghfir lahum warhamhum wa 'âfihim wa'fu 'anhum. Allâhumma anzilir-rahmata wal-maghfirata 'alâ ahlil-qubûri min ahli lâ ilâha illallâhu Muhammadur rasûlullâh\nRabbanâ arinâl-haqqa haqqan warzuqnat-tibâ'ah, wa arinâl-bâthila bâthilan warzuqnaj-tinâbah. Rabbanâ âtinâ fid-dunyâ hasanatan wa fil-âkhirati hasanatan wa qinâ 'adzâban-nâr\nSubhâna rabbika rabbil-'izzati 'ammâ yashifûn, wa salâmun 'alal-mursalîn, wal-hamdu lillâhi rabbil-'âlamîn. Al-Fâtihah",
+   "terjemahan": "Aku berlindung kepada Allah dari godaan setan yang terkutuk. Dengan menyebut nama Allah Yang Maha Pengasih lagi Maha Penyayang. Segala puji bagi Allah, Tuhan semesta alam, dengan pujian orang-orang yang bersyukur dan pujian orang-orang yang memperoleh nikmat, pujian yang sebanding dengan nikmat-nikmat-Nya dan menjamin tambahannya. Wahai Tuhan kami, hanya bagi-Mu segala puji, sebagaimana yang patut bagi keluhuran wajah-Mu dan keagungan kekuasaan-Mu.\nYa Allah, limpahkanlah rahmat kepada junjungan kami Nabi Muhammad dan kepada keluarga junjungan kami Nabi Muhammad.\nYa Allah, terimalah dan sampaikanlah pahala Al-Qur'an yang agung yang telah kami baca, tahlil kami, tasbih kami, istighfar kami, dan sholawat kami kepada junjungan kami Nabi Muhammad ﷺ, sebagai hadiah yang tersambung, rahmat yang turun, dan berkah yang menyeluruh, kepada kekasih kami, pemberi syafaat kami, dan penyejuk mata kami, junjungan dan pemimpin kami Nabi Muhammad ﷺ, kepada semua saudara beliau dari kalangan para nabi dan rasul, para wali, para syuhada, orang-orang saleh, para sahabat, para tabi'in, para ulama yang mengamalkan ilmunya, para pengarang yang ikhlas, semua pejuang di jalan Allah Tuhan semesta alam, dan para malaikat yang dekat kepada Allah, khususnya kepada junjungan kami Syekh Abdul Qadir Al-Jailani — semoga Allah meridhainya.\nKemudian khususnya kepada roh ______, dan roh ______, dan roh ______ (sebutkan nama arwah yang dituju pada bagian ______), dan kepada arwah semua ahli kubur dari kaum Muslimin dan Muslimat, Mukminin dan Mukminat, dari timur bumi sampai baratnya, di darat maupun di laut, khususnya bapak-bapak kami, ibu-ibu kami, kakek-kakek dan nenek-nenek kami, dan khususnya kepada orang yang menjadi sebab kami berkumpul di sini dan untuk keperluannya.\nYa Allah, ampunilah mereka, rahmatilah mereka, sejahterakanlah mereka, dan maafkanlah mereka. Ya Allah, turunkanlah rahmat dan ampunan kepada para ahli kubur dari kalangan ahli kalimat \"Lâ ilâha illallâh, Muhammadur rasûlullâh\" (Tiada Tuhan selain Allah, Muhammad adalah utusan Allah).\nYa Tuhan kami, tunjukkanlah kami kebenaran dengan jelas dan anugerahkanlah kemampuan untuk mengikutinya; tunjukkanlah kami yang batil dengan jelas dan anugerahkanlah kemampuan untuk menjauhinya. Ya Tuhan kami, berilah kami kebaikan di dunia dan kebaikan di akhirat, dan peliharalah kami dari siksa api neraka.\nMaha Suci Tuhanmu, Tuhan Yang Maha Perkasa, dari apa yang mereka sifatkan. Dan kesejahteraan dilimpahkan kepada para rasul. Dan segala puji bagi Allah, Tuhan semesta alam. Dilanjutkan membaca Surah Al-Fatihah.",
+   "kategori": "tradisi",
+   "sumber": "Tahlil-App — Kitab Tahlil Lengkap (Malam Jumat) — Penutup pembuka doa sebelum masuk doa tahlil. Sebutkan nama arwah yang dituju pada bagian ______ (dapat diisi hingga tiga arwah). Nama arwah juga disebut pada Tawassul Arwah Khusus."
+  },
+  {
+   "id": "bi_01",
+   "judul": "Hadiah Al-Fatihah untuk Nabi Muhammad SAW",
+   "arab": "إِلَى حَضْرَةِ النَّبِيِّ الْمُصْطَفَى سَيِّدِنَا مُحَمَّدٍ صَلَّى اللّٰهُ عَلْيْهِ وَسَلَّمَ وَاٰلِهِ وَأَزْوَاجِهِ وَأَوْلَادِهِ وَذُرِّيَّاتِهِ الْفَــاتِحَةُ",
+   "latin": "Ila hadhratin-nabiyyil-musthafa sayyidina Muhammadin shallallahu 'alaihi wa sallama wa alihi wa azwajihi wa awladihi wa dzurriyyatihi, al-fatihah",
+   "ulangi": 1,
+   "sumber": "Dokumen jamaah \"Tahlil dan doa IMAM\" (2026-10-18) — teks dokumen dengan harakat Arab dilengkapi dan transliterasi Latin disederhanakan polos (permintaan pengguna 2026-10-19)",
+   "ragam_dokumen": true
+  },
+  {
+   "id": "bi_02",
+   "judul": "Hadiah Al-Fatihah untuk Para Nabi, Rasul, Wali, dan Ulama",
+   "arab": "ثُمَّ إِلَى حَضْرَةِ إِخْوَانِهِ مِنَ الْأَنْبِيَاءِ وَالْمُرْسَلِيْنَ وَالْأَوْلِيَاءِ وَالشُّهَدَاءِ وَالصَّالِحِيْنَ وَالصَّحَابَةِ وَالتَّابِعِيْنَ وَالْعُلَمَاءِ الْعَامِلِيْنَ وَالْمُصَنِّفِيْنَ الْمُخْلِصِيْنَ وَجَمِيْعِ الْمَلَائِكَةِ الْمُقَرَّبِيْنَ، خُصُوْصًا إِلَى سَيِّدِنَا الشَّيْخِ عَبْدِ الْقَادِرِ الْجِيْلَانِي، شَيْءٌ لِلّٰهِ لَهُمُ الْفَــاتِحَةُ",
+   "latin": "Tsumma ila hadhrati ikhwanihi minal-anbiya'i wal-mursalin wal-auliya'i wasy-syuhada'i wash-shalihin wash-shahabati wat-tabi'in wal-'ulama'il-'amilin wal-mushannifinal-mukhlishin wa jami'il-mala'ikatil-muqarrabin, khusushan ila sayyidinasy-syaikh 'Abdil Qadir al-Jilani, syai'un lillahi lahumul-fatihah",
+   "ulangi": 1,
+   "sumber": "Dokumen jamaah \"Tahlil dan doa IMAM\" (2026-10-18) — teks dokumen dengan harakat Arab dilengkapi dan transliterasi Latin disederhanakan polos (permintaan pengguna 2026-10-19)",
+   "ragam_dokumen": true
+  },
+  {
+   "id": "bi_03",
+   "judul": "Hadiah Al-Fatihah untuk Seluruh Ahli Kubur Muslimin & Muslimat",
+   "arab": "ثُمَّ إِلَى جَمِيْعِ أَهْلِ الْقُبُوْرِ مِنَ الْمُسْلِمِيْنَ وَالْمُسْلِمَاتِ وَالْمُؤْمِنِيْنَ وَالْمُؤْمِنَاتِ مِنْ مَشَارِقِ الْأَرْضِ إِلَى مَغَارِبِهَا بَرِّهَا وَبَحْرِهَا خُصُوْصًا إِلَى اٰبَائِنَا وَأُمَّهَاتِنَا وَأَجْدَادِنَا وَجَدَّاتِنَا وَمَشَايِخِنَا وَمَشَايِخِ مَشَايِخِنَا وَأَسَاتِذَةِ أَسَاتِذَتِنَا وَلِمَنْ أَحْسَنَ إِلَيْنَا وَلِمَنِ اجْتَمَعْنَا هٰهُنَا بِسَبَبِهِ الْفَاتِحَةُ",
+   "latin": "Tsumma ila jami'i ahlil-quburi minal-muslimina wal-muslimati wal-mu'minina wal-mu'minati min masyariqil-ardli ila magharibiha barriha wa bahriha khushushan ila aba'ina wa ummahatina wa ajdadina wa jaddatina wa masyakhina wa masyaykhi masyayikhina wa asatidzati asatidzatina wa liman ahsana ilaina wa liman ijtama'na hahuna bisababihi, al-fatihah",
+   "ulangi": 1,
+   "sumber": "Dokumen jamaah \"Tahlil dan doa IMAM\" (2026-10-18) — teks dokumen dengan harakat Arab dilengkapi dan transliterasi Latin disederhanakan polos (permintaan pengguna 2026-10-19)",
+   "ragam_dokumen": true
+  },
+  {
+   "id": "bi_04",
+   "judul": "Hadiah Al-Fatihah untuk Arwah yang Dituju",
+   "arab": "ثُمَّ إِلَى جَمِيْعِ أَهْلِ الْقُبُوْرِ مِمَّنْ ذُكِرَتْ أَسْمَاؤُهُ فِيْ هٰذِهِ الرِّسَالَةِ حَضْرَةِ رُوْحِ … وَحَضْرَةِ رُوْحِ … وَحَضْرَةِ رُوْحِ … رَحِمَهُمُ اللّٰهُ وَغَفَرَهُمْ، الْفَاتِحَةُ",
+   "latin": "Tsumma ila jami'i ahlil-quburi mimman dzukirat asma'uhu fi hadzihir risalati, hadhrati ruhi..., wa hadhrati ruhi..., wa hadhrati ruhi..., rahimahumullahu wa ghafarahum, al-fatihah",
+   "ulangi": 1,
+   "sumber": "Dokumen jamaah \"Tahlil dan doa IMAM\" (2026-10-18) — teks dokumen dengan harakat Arab dilengkapi dan transliterasi Latin disederhanakan polos (permintaan pengguna 2026-10-19)",
+   "ragam_dokumen": true
+  },
+  {
+   "id": "bi_05",
+   "judul": "Surat Al-Ikhlas (3x)",
+   "arab": "بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ قُلْ هُوَ اللّٰهُ اَحَدٌۚ، اَللّٰهُ الصَّمَدُۚ، لَمْ يَلِدْ وَلَمْ يُوْلَدْۙ، وَلَمْ يَكُنْ لَّهٗ كُفُوًا اَحَـــــدٌ\n\nلَا إِلٰهَ إِلَّا اللّٰهُ وَاللّٰهُ أَكْبَرُ",
+   "latin": "Bismillahir-rahmanir-rahim(i), qul huwallahu ahad, Allahush-shamad, lam yalid wa lam yulad, wa lam yakul lahu kufuwan ahad (3x)\n\nLa ilaha illallahu wallahu akbar",
+   "ulangi": 3,
+   "sumber": "Dokumen jamaah \"Tahlil dan doa IMAM\" (2026-10-18) — teks dokumen dengan harakat Arab dilengkapi dan transliterasi Latin disederhanakan polos (permintaan pengguna 2026-10-19)",
+   "ragam_dokumen": true
+  },
+  {
+   "id": "bi_06",
+   "judul": "Surat Al-Falaq",
+   "arab": "بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ قُلْ اَعُوْذُ بِرَبِّ الْفَلَقِۙ، مِنْ شَرِّ مَـــا خَلَقَۙ، وَمِنْ شَرِّ غَاسِقٍ اِذَا وَقَبَۙ، وَمِنْ شَرِّ النَّفّٰثٰتِ فِى الْعُقَدِۙ، وَمِنْ شَرِّ حَاسِدٍ اِذَا حَسَدَ\n\nلَا إِلٰهَ إِلَّا اللّٰهُ وَاللّٰهُ أَكْبَرُ",
+   "latin": "Bismillahir-rahmanir-rahim(i), qul a'udzu bi rabbil-falaq, min syarri ma khalaq, wa min syarri ghasiqin idza waqab, wa min syarrin-naffatsati fil-'uqad, wa min syarri hasidin idza hasad\n\nLa ilaha illallahu wallahu akbar",
+   "ulangi": 1,
+   "sumber": "Dokumen jamaah \"Tahlil dan doa IMAM\" (2026-10-18) — teks dokumen dengan harakat Arab dilengkapi dan transliterasi Latin disederhanakan polos (permintaan pengguna 2026-10-19)",
+   "ragam_dokumen": true
+  },
+  {
+   "id": "bi_07",
+   "judul": "Surat An-Nas",
+   "arab": "بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ قُلْ اَعُوْذُ بِرَبِّ النَّاسِۙ، مَلِكِ النَّـــاسِۙ، اِلٰهِ النَّاسِۙ، مِنْ شَرِّ الْوَسْوَاسِ ەۙ الْخَنَّاسِۖ، الَّذِيْ يُوَسْوِسُ فِيْ صُدُوْرِ النَّاسِۙ، مِنَ الْجِنَّةِ وَالنَّــاسِ\n\nلَا إِلٰهَ إِلَّا اللّٰهُ وَاللّٰهُ أَكْبَرُ",
+   "latin": "Bismillahir-rahmanir-rahim(i), qul a'udzu bi rabbin-nas, malikin-nas, ilahin-nas, min syarril-waswasil khannas, alladzi yuwaswisu fi shudurin-nas, minal-jinnati wan-nas\n\nLa ilaha illallahu wallahu akbar",
+   "ulangi": 1,
+   "sumber": "Dokumen jamaah \"Tahlil dan doa IMAM\" (2026-10-18) — teks dokumen dengan harakat Arab dilengkapi dan transliterasi Latin disederhanakan polos (permintaan pengguna 2026-10-19)",
+   "ragam_dokumen": true
+  },
+  {
+   "id": "bi_08",
+   "judul": "Surat Al-Fatihah",
+   "arab": "بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ، اَلْحَمْدُ لِلّٰهِ رَبِّ الْعٰلَمِيْنَۙ، الرَّحْمٰنِ الرَّحِيْمِۙ، مٰلِكِ يَوْمِ الدِّيْنِۗ، اِيَّاكَ نَعْبُدُ وَاِيَّاكَ نَسْتَعِيْنُۗ، اِهْدِنَا الصِّرَاطَ الْمُسْتَقِيْمَۙ، صِرَاطَ الَّذِيْنَ اَنْعَمْتَ عَلَيْهِمْ ەۙ غَيْرِ الْمَغْضُوْبِ عَلَيْهِمْ وَلَا الضَّاۤلِّيْنَ",
+   "latin": "Bismillahir-rahmanir-rahim(i), al-hamdu lillahi rabbil-'alamin, ar-rahmanir-rahim, maliki yaumid-din, iyyaka na'budu wa iyyaka nasta'in, ihdinash-shirathal-mustaqim, shirathal-ladzina an'amta 'alaihim ghairil-maghdhubi 'alaihim wa ladh-dhallin. Amin",
+   "ulangi": 1,
+   "sumber": "Dokumen jamaah \"Tahlil dan doa IMAM\" (2026-10-18) — teks dokumen dengan harakat Arab dilengkapi dan transliterasi Latin disederhanakan polos (permintaan pengguna 2026-10-19)",
+   "ragam_dokumen": true
+  },
+  {
+   "id": "bi_09",
+   "judul": "Awal Surat Al-Baqarah",
+   "arab": "بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ، الۤمۤۚ، ذٰلِكَ الْكِتٰبُ لَا رَيْبَۛ فِيْهِۛ هُدًى لِّلْمُتَّقِيْنَۙ، الَّذِيْنَ يُؤْمِنُوْنَ بِالْغَيْبِ وَيُقِيْمُوْنَ الصّٰلٰوةَ وَمِمَّا رَزَقْنٰهُمْ يُنْفِقُوْنَۙ، وَالَّذِيْنَ يُؤْمِنُوْنَ بِمَآ اُنْزِلَ اِلَيْكَ وَمَآ اُنْزِلَ مِنْ قَبْلِكَ ۚ وَبِالْاٰخِرَةِ هُمْ يُوْقِنُوْنَۗ، اُولٰۤىِٕكَ عَلٰى هُدًى مِّنْ رَّبِّهِمْۙ وَاُولٰۤىِٕكَ هُمُ الْمُفْلِحُوْنَ",
+   "latin": "Bismillahir-rahmanir-rahim(i), alif lam mim, dzalikal-kitabu la raiba fih, hudal-lilmuttaqin, alladzina yu'minuna bil-ghaibi wa yuqimunash-shalata wa mimma razaqnahum yunfiqun, wal-ladzina yu'minuna bima unzila ilaika wa ma unzila min qablika, wa bil-akhirati hum yuqinun, ula'ika 'ala hudam-mir-rabbihim wa ula'ika humul-muflihun",
+   "ulangi": 1,
+   "sumber": "Dokumen jamaah \"Tahlil dan doa IMAM\" (2026-10-18) — teks dokumen dengan harakat Arab dilengkapi dan transliterasi Latin disederhanakan polos (permintaan pengguna 2026-10-19)",
+   "ragam_dokumen": true
+  },
+  {
+   "id": "bi_10",
+   "judul": "QS Al-Baqarah Ayat 163",
+   "arab": "وَإِلٰهُكُمْ إِلٰهٌ وَّاحِدٌ لَا إِلٰهَ إِلَّا هُوَ الرَّحْمٰنُ الرَّحِيْمُ",
+   "latin": "Wa ilahukum ilahun wahid, la ilaha illa huwar-rahmanur-rahim",
+   "ulangi": 1,
+   "sumber": "Dokumen jamaah \"Tahlil dan doa IMAM\" (2026-10-18) — teks dokumen dengan harakat Arab dilengkapi dan transliterasi Latin disederhanakan polos (permintaan pengguna 2026-10-19)",
+   "ragam_dokumen": true
+  },
+  {
+   "id": "bi_11",
+   "judul": "Ayat Kursi (QS Al-Baqarah Ayat 255)",
+   "arab": "اَللّٰهُ لَآ اِلٰهَ اِلَّا هُوَۚ اَلْحَيُّ الْقَيُّوْمُ ەۚ لَا تَأْخُذُهٗ سِنَةٌ وَّلَا نَوْمٌۗ لَهٗ مَا فِى السَّمٰوٰتِ وَمَا فِى الْاَرْضِۗ مَنْ ذَا الَّذِيْ يَشْفَعُ عِنْدَهٗٓ اِلَّا بِاِذْنِهٖۗ يَعْلَمُ مَا بَيْنَ اَيْدِيْهِمْ وَمَا خَلْفَهُمْۚ وَلَا يُحِيْطُوْنَ بِشَيْءٍ مِّنْ عِلْمِهٖٓ اِلَّا بِمَا شَاۤءَۚ وَسِعَ كُرْسِيُّهُ السَّمٰوٰتِ وَالْاَرْضَۚ وَلَا يَـُٔوْدُهٗ حِفْظُهُمَاۚ وَهُوَ الْعَلِيُّ الْعَظِيْمُ",
+   "latin": "Allahu la ilaha illa huwal-hayyul-qayyum, la ta'khudzuhu sinatuw wa la naum, lahu ma fis-samawati wa ma fil-ardh, man dzalladzi yasyfa'u 'indahu illa bi idznih, ya'lamu ma baina aidihim wa ma khalfahum, wa la yuhithuna bi syai'im-min 'ilmihi illa bima sya', wasi'a kursiyyuhus-samawati wal-ardh, wa la ya'uduhu hifzhuhuma, wa huwal-'aliyyul-'azhim",
+   "ulangi": 1,
+   "sumber": "Dokumen jamaah \"Tahlil dan doa IMAM\" (2026-10-18) — teks dokumen dengan harakat Arab dilengkapi dan transliterasi Latin disederhanakan polos (permintaan pengguna 2026-10-19)",
+   "ragam_dokumen": true
+  },
+  {
+   "id": "bi_12",
+   "judul": "Istighfar (3x)",
+   "arab": "أَسْتَغْفِرُ اللّٰهَ الْعَـــظِيْمَ",
+   "latin": "Astaghfirullahal-'azhim (3x)",
+   "ulangi": 3,
+   "sumber": "Dokumen jamaah \"Tahlil dan doa IMAM\" (2026-10-18) — teks dokumen dengan harakat Arab dilengkapi dan transliterasi Latin disederhanakan polos (permintaan pengguna 2026-10-19)",
+   "ragam_dokumen": true
+  },
+  {
+   "id": "bi_13",
+   "judul": "Afdhaludz-Dzikr dan Lafaz Tahlil",
+   "arab": "أَفْضَلُ الذِّكْرِ فَاعْلَمْ أَنَّهُ لَا إِلٰهَ إِلَّا اللّٰهُ، حَيٌّ مَوْجُوْدٌ\n\nلَا إِلٰهَ إِلَّا اللّٰهُ، حَيٌّ مَعْبُوْدٌ\n\nلَاَ إِلٰهَ إِلَّا اللّٰهُ، حَيٌّ بَاقٍ",
+   "latin": "Afdhaludz-dzikri fa'lam annahu la ilaha illallahu, hayyun maujud\n\nLa ilaha illallahu, hayyun ma'bud\n\nLa ilaha illallahu, hayyun baqin",
+   "ulangi": 1,
+   "sumber": "Dokumen jamaah \"Tahlil dan doa IMAM\" (2026-10-18) — teks dokumen dengan harakat Arab dilengkapi dan transliterasi Latin disederhanakan polos (permintaan pengguna 2026-10-19)",
+   "ragam_dokumen": true
+  },
+  {
+   "id": "bi_14",
+   "judul": "Tahlil (100x)",
+   "arab": "لَا إِلٰهَ إِلَّا اللّٰهُ",
+   "latin": "La ilaha illallah (100x)",
+   "ulangi": 100,
+   "sumber": "Dokumen jamaah \"Tahlil dan doa IMAM\" (2026-10-18) — teks dokumen dengan harakat Arab dilengkapi dan transliterasi Latin disederhanakan polos (permintaan pengguna 2026-10-19)",
+   "ragam_dokumen": true
+  },
+  {
+   "id": "bi_15",
+   "judul": "Shalawat Nabi (2x)",
+   "arab": "اَللّٰهُمَّ صَلِّ عَلَى سَيِّدِنَا مُحَمَّدٍ، اَللّٰهُمَّ صَلِّ عَلَيْهِ وَسَلِّمْ",
+   "latin": "Allahumma shalli 'ala sayyidina Muhammadin, Allahumma shalli 'alaihi wa sallim (2x)",
+   "ulangi": 2,
+   "sumber": "Dokumen jamaah \"Tahlil dan doa IMAM\" (2026-10-18) — teks dokumen dengan harakat Arab dilengkapi dan transliterasi Latin disederhanakan polos (permintaan pengguna 2026-10-19)",
+   "ragam_dokumen": true
+  },
+  {
+   "id": "bi_16",
+   "judul": "Tasbih (7x)",
+   "arab": "سُبْحَــانَ اللّٰهِ عَدَدَ مَـــا خَلَقَ اللّٰهُ",
+   "latin": "Subhanallahi 'adada ma khalaqallahu (7x)",
+   "ulangi": 7,
+   "sumber": "Dokumen jamaah \"Tahlil dan doa IMAM\" (2026-10-18) — teks dokumen dengan harakat Arab dilengkapi dan transliterasi Latin disederhanakan polos (permintaan pengguna 2026-10-19)",
+   "ragam_dokumen": true
+  },
+  {
+   "id": "bi_17",
+   "judul": "Tasbih (33x)",
+   "arab": "سُبْحَانَ اللّٰهِ وَبِحَمْدِهِ سُبْحَانَ اللّٰهِ الْعَظِيْمِ",
+   "latin": "Subhanallahi wa bihamdihi, subhanallahil-'azhim (33x)",
+   "ulangi": 33,
+   "sumber": "Dokumen jamaah \"Tahlil dan doa IMAM\" (2026-10-18) — teks dokumen dengan harakat Arab dilengkapi dan transliterasi Latin disederhanakan polos (permintaan pengguna 2026-10-19)",
+   "ragam_dokumen": true
+  },
+  {
+   "id": "bi_18",
+   "judul": "Shalawat Penutup",
+   "arab": "اَللّٰهُمَّ صَلِّ عَلَى حَبِيْبِكَ سَيِّدِنَا مُحَمَّدٍ وَعَلَى اٰلِهِ وَصَحْبِهِ وَسَلِّمْ\n\nاَللّٰهُمَّ صَلِّ عَلَى حَبِيْبِكَ سَيِّدِنَا مُحَمَّدٍ وَعَلَى اٰلِهِ وَصَحْبِهِ وَبَارِكْ وَسَلِّمْ أَجْمَعِيْنَ",
+   "latin": "Allahumma shalli 'ala habibika sayyidina Muhammadin wa 'ala alihi wa shahbihi wa sallim (2x)\n\nAllahumma shalli 'ala habibika sayyidina Muhammadin wa 'ala alihi wa shahbihi wa barik wa sallim ajma'in",
+   "ulangi": 2,
+   "sumber": "Dokumen jamaah \"Tahlil dan doa IMAM\" (2026-10-18) — teks dokumen dengan harakat Arab dilengkapi dan transliterasi Latin disederhanakan polos (permintaan pengguna 2026-10-19)",
+   "ragam_dokumen": true
+  },
+  {
+   "id": "bi_19",
+   "judul": "Pembuka Doa",
+   "arab": "أَعُوْذُ بِاللّٰهِ مِنَ الشَّيْطَانِ الرَّجِيْمِ، بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ، الْحَمْدُ لِلّٰهِ رَبِّ الْعٰلَمِيْنَ، حَمْدَ الشَّاكِرِيْنَ حَمْدَ النَّاعِمِيْنَ، حَمْدًا يُّوَافِي نِعَمَهُ وَيُكَافِئُ مَزِيْدَهُ، يَا رَبَّنَا لَكَ الْحَمْدُ كَمَا يَنْبَغِي لِجَلَالِ وَجْهِكَ وَعَظِيْمِ سُلْطَانِكَ، اللّٰهُمَّ صَلِّ عَلَى سَيِّدِنَا مُحَمَّدٍ وَّعَلَى اٰلِ سَيِّدِنَا مُحَمَّدٍ",
+   "latin": "A'udzubillahi minasy-syaitanir-rajim, bismillahir-rahmanir-rahim, al-hamdulillahi rabbil-'alamin, hamdasy-syakirin, hamdan na'imin, hamdan yuwafi ni'amahu wa yukafi'u mazidah, ya rabbana lakal-hamdu kama yanbaghi lijalali wajhika wa 'azhimi sulthanika, Allahumma shalli 'ala sayyidina Muhammadin wa 'ala ali sayyidina Muhammadin",
+   "ulangi": 1,
+   "sumber": "Dokumen jamaah \"Tahlil dan doa IMAM\" (2026-10-18) — teks dokumen dengan harakat Arab dilengkapi dan transliterasi Latin disederhanakan polos (permintaan pengguna 2026-10-19)",
+   "ragam_dokumen": true
+  },
+  {
+   "id": "bi_20",
+   "judul": "Doa Hadiah Pahala Bacaan",
+   "arab": "اَللّٰهُمَّ تَقَبَّلْ وَأَوْصِلْ ثَوَابَ مَا قَرَاْنَاهُ مِنَ الْقُرْآنِ الْعَظِيْمِ وَمَا هَلَّلْنَا وَمَا سَبَّحْنَا وَمَا اسْتَغْفَرْنَا وَمَا صَلَّيْنَا عَلَى سَيِّدِنَا مُحَمَّدٍ صَلَّى اللّٰهُ عَلَيْهِ وَسَلَّمَ هَدِيَّةً وَاصِلَةً وَرَحْمَةً نَازِلَةً وَبَرَكَةً شَامِلَةً إِلَى حَضَرَةِ حَبِيْبِنَا وَشَفِيْعِنَا وَقُرَّةِ أَعْيُنِنَا سَيِّدِنَا وَمَوْلَانَا مُحَمَّدٍ صَلَّى اللّٰهُ عَلَيْهِ وَسَلَّمَ، وَإِلَى جَمِيْعِ إِخْوَانِهِ مِنَ الْأَنْبِيَاءِ وَالْمُرْسَلِيْنَ وَالْأَوْلِيَاءِ وَالشُّهَدَاءِ وَالصَّالِحِيْنَ وَالصَّحَابَةِ وَالتَّابِعِيْنَ وَالْعُلَمَاءِ الْعَامِلِيْنَ وَالْمُصَنِّفِيْنَ الْمُخْلِصِيْنَ وَجَمِيْعِ الْمُجَاهِدِيْنَ فِيْ سَبِيْلِ اللّٰهِ رَبِّ الْعٰلَمِيْنَ وَالْمَلَائِكَةِ الْمُقَرَّبِيْنَ، خُصُوْصًا إِلَى سَيِّدِنَا الشَّيْخِ عَبْدِ الْقَادِرِ الْجِيْلَانِيّ، ثُمَّ إِلَى أَرْوَاحِ جَمِيْعِ أَهْلِ الْقُبُوْرِ مِنَ الْمُسْلِمِيْنَ وَالْمُسْلِمَاتِ وَالْمُؤْمِنِيْنَ وَالْمُؤْمِنَاتِ مِنْ مَشَارِقِ الْأَرْضِ وَمَغَارِبِهَا بَرِّهَا وَبَحْرِهَا خُصُوْصًا إِلَى آبَائِنَا وَأُمَّهَاتِنَا وَأَجْدَادِنَا وَجَدَّاتِنَا، وَنَخُصُّ خَصُوْصًا إِلَى مَنِ اجْتَمَعْنَا هٰهُنَا بِسَبَبِهِ وَلِأَجْلِهِ",
+   "latin": "Allahumma taqabbal wa-aushil tsawaba ma qara'nahu minal-qur'anil-'azhimi wa ma hallalna wa ma sabbahna wa ma-staghfarna wa ma shallaina 'ala sayyidina Muhammadin shallallahu 'alaihi wa sallama hadiyyatan washilatan wa rahmatan nazilatan wa barakatan syamilatan ila hadhrati habibina wa syafi'ina wa qurrati a'yunina sayyidina wa maulana Muhammadin shallallahu 'alaihi wa sallama, wa ila jami'i ikhwanihi minal-anbiya'i wal-mursalin wal-auliya'i wasy-syuhada'i wash-shalihin wash-shahabati wat-tabi'in wal-'ulama'il-'amilina wal-mushannifinal-mukhlishina wa jami'il-mujahidina fi sabilillahi rabbil-'alamina wal-mala'ikatil-muqarrabin, khusushan ila sayyidinasy-Syaikh 'Abdil Qadir al-Jilani, tsumma ila arwahi jami'i ahlil-quburi minal-muslimina wal-muslimati wal-mu'minina wal-mu'minati min masyariqil-ardli wa magharibiha barriha wa bahriha khusushan ila aba'ina wa ummahatina wa ajdadina wa jaddatina, wa nakhushshu khusushan ila man ijtama'na hahuna bisababihi wa li-ajlihi",
+   "ulangi": 1,
+   "sumber": "Dokumen jamaah \"Tahlil dan doa IMAM\" (2026-10-18) — teks dokumen dengan harakat Arab dilengkapi dan transliterasi Latin disederhanakan polos (permintaan pengguna 2026-10-19)",
+   "ragam_dokumen": true
+  },
+  {
+   "id": "bi_21",
+   "judul": "Doa Ampunan untuk Ahli Kubur",
+   "arab": "اَللّٰهُمَّ اِغْفِرْ لَهُمْ وَارْحَمْهُمْ وَعَافِهِمْ وَاعْفُ عَنْهُمْ، اَللّٰهُمَّ أَنْزِلِ الرَّحْمَةَ وَالْمَغْفِرَةَ عَلَى أَهْلِ الْقُبُوْرِ مِنْ أَهْلِ لَا إِلٰهَ إِلَّا اللّٰهُ مُحَمَّدٌ رَّسُوْلُ اللّٰهِ",
+   "latin": "Allahummaghfir lahum warhamhum wa 'afihim wa'fu 'anhum, Allahumma anzilir-rahmata wal-maghfirata 'ala ahlil-quburi min ahli la ilaha illallahu Muhammadur-rasulullah",
+   "ulangi": 1,
+   "sumber": "Dokumen jamaah \"Tahlil dan doa IMAM\" (2026-10-18) — teks dokumen dengan harakat Arab dilengkapi dan transliterasi Latin disederhanakan polos (permintaan pengguna 2026-10-19)",
+   "ragam_dokumen": true
+  },
+  {
+   "id": "bi_22",
+   "judul": "Doa Penutup dan Al-Fatihah",
+   "arab": "رَبَّنَا أَرِنَا الْحَقَّ حَقًّا وَّارْزُقْنَا اتِّبَاعَهُ، وَأَرِنَا الْبَاطِلَ بَاطِلًا وَّارْزُقْنَا اجْتِنَابَهُ، رَبَّنَا اٰتِنَا فِي الدُّنْيَا حَسَنَةً وَّفِي الْآخِرَةِ حَسَنَةً وَّقِنَا عَذَابَ النَّارِ، سُبْحَانَ رَبِّكَ رَبِّ الْعِزَّةِ عَمَّا يَصِفُوْنَ وَسَلَامٌ عَلَى الْمُرْسَلِيْنَ وَالْحَمْدُ لِلّٰهِ رَبِّ الْعٰلَمِيْنَ، اَلْفَاتِحَة",
+   "latin": "Rabbana arinal-haqqa haqqan warzuqnat-tiba'ah, wa arinal-bathila bathilan warzuqnaj-tinabah, Rabbana atina fid-dunya hasanatan wa fil-akhirati hasanatan wa qina 'adzaban-nar, Subhana rabbika rabbil-'izzati 'amma yashifun, wa salamun 'alal-mursalin, wal-hamdulillahi rabbil-'alamin. Al-fatihah",
+   "ulangi": 1,
+   "sumber": "Dokumen jamaah \"Tahlil dan doa IMAM\" (2026-10-18) — teks dokumen dengan harakat Arab dilengkapi dan transliterasi Latin disederhanakan polos (permintaan pengguna 2026-10-19)",
+   "ragam_dokumen": true
+  },
+  {
+   "id": "istighfar",
+   "judul": "Istighfar",
+   "arab": "أَسْتَغْفِرُ اللهَ الْعَظِيْمَ الَّذِيْ لَا إِلٰهَ إِلَّا هُوَ الْحَيُّ الْقَيُّوْمُ وَأَتُوْبُ إِلَيْهِ",
+   "latin": "Astaghfirullahal 'adzim, alladzi la ilaha illa huwal hayyul qayyumu wa atubu ilaih.",
+   "terjemahan": "Aku memohon ampun kepada Allah Yang Maha Agung, yang tidak ada tuhan selain Dia Yang Maha Hidup lagi Maha Berdiri Sendiri, dan aku bertaubat kepada-Nya.",
+   "ulangi": 3,
+   "sumber": "HR Muslim 591 — sunnah.com; versi umum membaca bentuk ringkas lafaz ini"
+  }
+ ],
+ "catatan_verifikasi": "Teks Tahlil & doa diambil apa adanya dari bundel web Tahlil-App (SecretArrow/Tahlil-App, web/src/data/tahlil-content*.ts) dan divalidasi gate konten CI. Susunan tahlil dapat berbeda menurut tradisi; susunan ini bukan satu-satunya yang benar."
 }

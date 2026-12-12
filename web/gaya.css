@@ -1,4 +1,11 @@
-/* MIHRAB Web — Tahlil & Doa Arwah. Tema terang sederhana, Arab RTL berharakat. */
+@import url("fonts.css");
+/* MIHRAB Web — Tahlil & Doa Arwah. Tema terang/gelap, Arab RTL berharakat.
+ *
+ * Sistem pengaturan (2026-12-12) diporting dari Tahlil-App: tipografi Arab lewat CSS
+ * variabel yang diatur web/pengaturan.js, warna tajwid/waqaf/hamza-wasal dan warna kata
+ * (terang & gelap), panel pengaturan, dan FAB gulir otomatis. Nilai bawaan variabel di
+ * bawah hanya cadangan — web/pengaturan.js selalu menimpanya saat halaman dibuka.
+ */
 :root {
   --hijau: #1b5e46;
   --hijau-tua: #0f3d2d;
@@ -8,6 +15,22 @@
   --teks-lembut: #5a6b57;
   --garis: #d8d4c8;
   --emas: #b58a2e;
+  --kotak-lembut: #f0ede2;
+  --latin-teks: #3d4a3a;
+  --pratinjau: linear-gradient(135deg, rgba(16, 94, 70, 0.08), rgba(181, 138, 46, 0.10));
+}
+/* Tema gelap — alih variabel, gaya komponen tetap satu tempat. */
+body.gelap {
+  --hijau: #35805f;
+  --hijau-tua: #8fd0ab;
+  --krem: #101b16;
+  --kartu: #1a2b24;
+  --teks: #e6efe4;
+  --teks-lembut: #a2b3a0;
+  --garis: #31463c;
+  --emas: #d3a945;
+  --kotak-lembut: #22352c;
+  --latin-teks: #c3d1c0;
 }
 * { box-sizing: border-box; }
 body {
@@ -46,24 +69,77 @@ article {
 .lencana {
   margin-left: auto;
   background: var(--hijau-tua);
-  color: #fff;
+  color: var(--krem);
   border-radius: 999px;
   padding: 2px 10px;
   font-size: 0.72rem;
 }
 .ulangi { color: var(--teks-lembut); font-size: 0.8rem; }
+
+/* ---- Bacaan Arab — tipografi diatur Pengaturan (Tahlil-App) ---- */
 .arab {
   direction: rtl;
   text-align: right;
-  font-size: 1.55rem;
-  line-height: 2.2;
+  font-family: var(--arab-font, "Noto Naskh Arabic", "Amiri", "Traditional Arabic", serif);
+  font-size: var(--arab-ukuran, 1.55rem);
+  line-height: var(--arab-tinggi, 2.2);
+  word-spacing: var(--arab-jarak-kata, 0em);
+  letter-spacing: var(--arab-jarak-huruf, 0em);
   margin: 10px 0 4px;
-  font-family: "Noto Naskh Arabic", "Amiri", "Traditional Arabic", serif;
 }
-.latin { font-style: italic; color: #3d4a3a; margin: 6px 0; }
-.terjemahan { color: var(--teks-lembut); margin: 6px 0 0; }
+body.arab-tebal .arab { font-weight: 700; }
+.arab.rata-kanan { text-align: right; }
+.arab.rata-justifikasi { text-align: justify; }
+.arab.rata-tengah { text-align: center; }
+.baris-arab { display: block; margin-bottom: var(--arab-jarak-kalimat, 0.8em); }
+.baris-arab:last-child { margin-bottom: 0; }
+/* Tanda ayat mushaf ۝X — lingkaran kecil dengan angka di dalamnya (menempel akhir ayat). */
+.tanda-ayat {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 0.7em;
+  height: 0.7em;
+  padding: 0 0.14em;
+  margin: 0 0.18em;
+  border: 1px solid var(--emas);
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--emas) 16%, transparent);
+  font-size: 0.28em;
+  font-weight: 700;
+  font-family: system-ui, sans-serif;
+  direction: rtl;
+}
+.latin { font-style: italic; color: var(--latin-teks); margin: 6px 0; white-space: pre-line; }
+.terjemahan { color: var(--teks-lembut); margin: 6px 0 0; white-space: pre-line; }
+
+/* ---- Warna teks Arab: kata, tajwid, waqaf, hamza (terang & gelap, nilai Tahlil-App) ---- */
+.kata-a { color: #000000; }
+.kata-b { color: #011b45; }
+body.gelap .kata-a { color: #ffffff; }
+body.gelap .kata-b { color: #d9dadb; }
+.tajwid-izhar { color: #B45309; }
+.tajwid-ikhfa { color: #047857; }
+.tajwid-idgham_ghunnah { color: #7C3AED; }
+.tajwid-idgham_laghunnah { color: #64748B; }
+.tajwid-iqlab { color: #2563EB; }
+.tajwid-ghunnah { color: #BE123C; }
+.tajwid-qalqalah { color: #EA580C; }
+body.gelap .tajwid-izhar { color: #FBBF24; }
+body.gelap .tajwid-ikhfa { color: #34D399; }
+body.gelap .tajwid-idgham_ghunnah { color: #A78BFA; }
+body.gelap .tajwid-idgham_laghunnah { color: #94A3B8; }
+body.gelap .tajwid-iqlab { color: #60A5FA; }
+body.gelap .tajwid-ghunnah { color: #FB7185; }
+body.gelap .tajwid-qalqalah { color: #FB923C; }
+.waqaf-tanda { color: #1B51D0; }
+body.gelap .waqaf-tanda { color: #7B9DFF; }
+.hamza-wasal { color: #7893B0; }
+body.gelap .hamza-wasal { color: #A8BED4; }
+
+/* ---- Daftar Arwah ---- */
 .arwah-kotak {
-  background: #f0ede2;
+  background: var(--kotak-lembut);
   border: 1px solid var(--garis);
   border-radius: 12px;
   padding: 10px 12px;
@@ -76,10 +152,11 @@ article {
 .arwah-baris button {
   border: none; background: none; color: #a33; cursor: pointer; font-size: 0.9rem;
 }
+body.gelap .arwah-baris button { color: #e08a80; }
 .arwah-tambah { display: flex; gap: 8px; margin-top: 8px; }
 .arwah-tambah input {
   flex: 1; padding: 7px 10px; border: 1px solid var(--garis); border-radius: 8px;
-  font-size: 0.95rem;
+  font-size: 0.95rem; background: var(--kartu); color: var(--teks);
 }
 .arwah-tambah button {
   border: none; background: var(--hijau); color: #fff; border-radius: 8px;
@@ -90,4 +167,165 @@ article {
 .arwah-panel .daftar { color: var(--hijau-tua); font-weight: 600; }
 details.sumber { margin-top: 8px; font-size: 0.75rem; color: var(--teks-lembut); }
 .galat { background: #fdecea; color: #8c2b1d; border-radius: 10px; padding: 10px 14px; }
+body.gelap .galat { background: #3a1d18; color: #f2b3a9; }
 a { color: var(--hijau); }
+
+/* ---- FAB gulir otomatis (oranye, bisa digeser — ala Tahlil-App) ---- */
+.fab-gulir {
+  position: fixed;
+  right: 26px;
+  bottom: 88px;
+  width: 36px;
+  height: 36px;
+  border: none;
+  border-radius: 999px;
+  background: #f97316;
+  color: #fff;
+  font-size: 0.95rem;
+  cursor: pointer;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.35);
+  z-index: 60;
+  touch-action: none;
+}
+body.gelap .fab-gulir { background: #ea580c; }
+.fab-gulir .fab-ikon { display: inline-block; line-height: 1; }
+.fab-gulir[hidden] { display: none; }
+
+/* ---- Panel Pengaturan ---- */
+.pg-latar {
+  position: fixed; inset: 0; background: rgba(0, 0, 0, 0.35);
+  backdrop-filter: blur(2px); z-index: 80;
+}
+.pg-latar[hidden] { display: none; }
+.pg-panel {
+  position: fixed;
+  left: 50%; top: 16px;
+  transform: translateX(-50%);
+  width: min(92vw, 560px);
+  max-height: calc(100dvh - 32px);
+  display: flex; flex-direction: column;
+  background: var(--kartu);
+  color: var(--teks);
+  border: 1px solid var(--garis);
+  border-radius: 18px;
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.3);
+  z-index: 81;
+}
+.pg-panel[hidden] { display: none; }
+.pg-kepala {
+  display: flex; align-items: center; gap: 10px;
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--garis);
+}
+.pg-kepala h2 { margin: 0; font-size: 1.05rem; color: var(--hijau-tua); }
+.pg-kepala .pg-ket { flex: 1; }
+.pg-tutup {
+  border: none; background: none; cursor: pointer;
+  font-size: 1rem; color: var(--teks-lembut); padding: 4px 8px;
+}
+.pg-isi { overflow-y: auto; padding: 12px 16px 16px; display: flex; flex-direction: column; gap: 14px; }
+.pg-bagian { display: flex; flex-direction: column; gap: 8px; }
+.pg-bagian-judul {
+  margin: 4px 0 0; font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.06em;
+  color: var(--teks-lembut);
+}
+.pg-sub { margin: 4px 0; font-size: 0.85rem; font-weight: 600; }
+.pg-sub-kecil {
+  margin: 4px 0; font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.05em;
+  color: var(--teks-lembut);
+}
+.pg-ket { margin: 2px 0 0; font-size: 0.75rem; color: var(--teks-lembut); line-height: 1.45; }
+
+/* Saklar ala Tahlil-App */
+.pg-saklar {
+  display: flex; align-items: center; gap: 10px; width: 100%;
+  text-align: left;
+  border: 1px solid var(--garis);
+  background: var(--kartu);
+  border-radius: 14px;
+  padding: 10px 12px;
+  cursor: pointer;
+  color: var(--teks);
+  font: inherit;
+}
+.pg-saklar.nyala { border-color: var(--hijau); background: color-mix(in srgb, var(--hijau) 7%, var(--kartu)); }
+.pg-ikon {
+  flex: none; width: 34px; height: 34px; display: inline-flex; align-items: center; justify-content: center;
+  border-radius: 10px; background: var(--kotak-lembut); color: var(--teks-lembut);
+  font-size: 0.9rem; font-weight: 700;
+}
+.pg-saklar.nyala .pg-ikon { background: var(--hijau); color: #fff; }
+.pg-badan { flex: 1; min-width: 0; }
+.pg-judul { display: flex; align-items: center; gap: 8px; font-size: 0.88rem; font-weight: 600; }
+.pg-lencana {
+  font-size: 0.62rem; text-transform: uppercase; letter-spacing: 0.05em;
+  background: var(--kotak-lembut); color: var(--teks-lembut);
+  border-radius: 999px; padding: 1px 7px;
+}
+.pg-saklar.nyala .pg-lencana { background: color-mix(in srgb, var(--hijau) 16%, var(--kartu)); color: var(--hijau-tua); }
+.pg-sulak {
+  flex: none; width: 40px; height: 22px; border-radius: 999px;
+  background: color-mix(in srgb, var(--teks-lembut) 35%, transparent);
+  position: relative; transition: background 0.15s ease;
+}
+.pg-sulak-bola {
+  position: absolute; top: 2px; left: 2px; width: 18px; height: 18px;
+  border-radius: 999px; background: #fff; box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+  transition: left 0.15s ease;
+}
+.pg-sulak.nyala { background: var(--hijau); }
+.pg-sulak.nyala .pg-sulak-bola { left: 20px; }
+
+/* Slider & pilihan */
+.pg-slider-atas { display: flex; justify-content: space-between; font-size: 0.82rem; }
+.pg-nilai { color: var(--hijau-tua); font-weight: 600; }
+.pg-slider input[type="range"] { width: 100%; accent-color: var(--hijau); }
+.pg-pilihan { display: flex; flex-wrap: wrap; gap: 6px; }
+.pg-chip {
+  border: 1px solid var(--garis); background: var(--kartu); color: var(--teks);
+  border-radius: 999px; padding: 5px 12px; font-size: 0.8rem; cursor: pointer;
+}
+.pg-chip.aktif { background: var(--hijau); border-color: var(--hijau); color: #fff; }
+
+/* Kartu pilihan font */
+.pg-kisi-font { display: grid; grid-template-columns: 1fr; gap: 8px; }
+@media (min-width: 560px) { .pg-kisi-font { grid-template-columns: 1fr 1fr; } }
+.pg-kartu-font {
+  position: relative; text-align: left;
+  border: 1px solid var(--garis); border-radius: 14px;
+  background: var(--kartu); color: var(--teks);
+  padding: 10px 12px; cursor: pointer; font: inherit;
+}
+.pg-kartu-font.aktif { border-color: var(--hijau); box-shadow: 0 0 0 2px color-mix(in srgb, var(--hijau) 30%, transparent); }
+.pg-contoh-arab { font-size: 1.3rem; line-height: 1.9; direction: rtl; text-align: right; }
+.pg-kartu-font .pg-contoh-arab { font-size: 1.05rem; }
+.pg-font-label { margin: 6px 0 0; font-size: 0.82rem; font-weight: 700; }
+.pg-font-aktif {
+  position: absolute; right: 10px; top: 10px;
+  width: 20px; height: 20px; border-radius: 999px;
+  background: var(--hijau); color: #fff;
+  display: inline-flex; align-items: center; justify-content: center;
+  font-size: 0.72rem;
+}
+
+/* Legenda & pratinjau */
+.pg-legenda {
+  border: 1px solid var(--garis); border-radius: 12px;
+  background: var(--kotak-lembut); padding: 10px 12px;
+}
+.pg-legenda-baris { display: flex; align-items: baseline; gap: 8px; font-size: 0.78rem; padding: 2px 0; }
+.pg-swatch { width: 12px; height: 12px; border-radius: 4px; flex: none; align-self: center; }
+.pg-legenda-nama { font-weight: 700; min-width: 9em; }
+.pg-legenda-ket { color: var(--teks-lembut); }
+.pg-pratinjau {
+  border: 1px solid var(--garis); border-radius: 14px;
+  background: var(--pratinjau); padding: 12px 14px;
+}
+.pg-pratinjau-latin { font-size: 0.8rem; font-style: italic; color: var(--hijau-tua); margin: 8px 0 0; }
+.pg-pratinjau-terjemahan { font-size: 0.8rem; color: var(--teks-lembut); margin: 4px 0 0; }
+.pg-kaki { border-top: 1px solid var(--garis); padding-top: 10px; display: flex; justify-content: flex-end; }
+.pg-reset {
+  border: 1px solid var(--garis); background: var(--kartu); color: var(--teks-lembut);
+  border-radius: 999px; padding: 6px 14px; font-size: 0.8rem; cursor: pointer;
+}
+.pg-reset:hover { color: var(--teks); }

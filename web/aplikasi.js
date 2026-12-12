@@ -13,12 +13,14 @@ const KUNCI_SUSUNAN = "tahlil_susunan";
 const KUNCI_IMAM = "tahlil_imam";
 const KUNCI_ARWAH = "daftar_arwah";
 
-/** Id kartu Buku Imam tempat fitur menempel — sama dengan aplikasi Android (bi_04, bi_20, bi_21). */
-const ID_ARWAH_UTAMA = "bi_04";
-const ID_ARWAH_DOA = ["bi_20", "bi_21"];
+/** Kartu tempat Daftar Arwah menempel — Buku Imam (bi_04, bi_20, bi_21) sama dengan
+ *  aplikasi Android, ditambah kartu tawassul/doa arwah susunan Tahlil-App yang juga memuat
+ *  slot "rûhi ______" (permintaan pengguna 2026-12-12: konten Tahlil-App masuk MIHRAB). */
+const ID_ARWAH_UTAMA = ["bi_04", "ta_tawassul_arwah"];
+const ID_ARWAH_DOA = ["bi_20", "bi_21", "ta_doa_pahala", "ta_rk_doa"];
 
 const keadaan = {
-  susunanId: localStorage.getItem(KUNCI_SUSUNAN) || "nu_online_ringkas",
+  susunanId: localStorage.getItem(KUNCI_SUSUNAN) || "ta_ringkas",
   modeImam: localStorage.getItem(KUNCI_IMAM) === "1",
   arwah: JSON.parse(localStorage.getItem(KUNCI_ARWAH) || "[]"),
   susunan: [],
@@ -132,9 +134,19 @@ function render() {
       atas.appendChild(el("span", "lencana", keadaan.lencana[it.id]));
     }
     kartu.appendChild(atas);
-    if (it.arab) kartu.appendChild(el("p", "arab", it.arab));
-    if (it.latin) kartu.appendChild(el("p", "latin", it.latin));
-    if (it.terjemahan) kartu.appendChild(el("p", "terjemahan", it.terjemahan));
+    // Tampilan bacaan mengikuti Pengaturan (Tahlil-App): Arab dirender mesin Tahlil-App
+    // (tanda ayat, koma = baris, warna kata/tajwid/waqaf), Latin & terjemahan bisa
+    // disembunyikan. Pengaturan tersimpan di peramban — data pengguna, bukan teks bundel.
+    if (it.arab) {
+      const p = el("p", "arab");
+      RenderArab.render(p, it.arab);
+      p.hidden = !PENGATURAN.arab;
+      kartu.appendChild(p);
+    }
+    if (it.latin) kartu.appendChild(el("p", "latin", it.latin)).hidden = !PENGATURAN.latin;
+    if (it.terjemahan) {
+      kartu.appendChild(el("p", "terjemahan", it.terjemahan)).hidden = !PENGATURAN.terjemahan;
+    }
     if (it.sumber) {
       const det = el("details", "sumber");
       det.appendChild(el("summary", null, "Sumber"));
@@ -142,7 +154,7 @@ function render() {
       kartu.appendChild(det);
     }
     // Daftar Arwah — data pengguna; lafaz di atas tidak pernah diubah untuk mengisinya.
-    if (it.id === ID_ARWAH_UTAMA) kartu.appendChild(kartuArwahUtama());
+    if (ID_ARWAH_UTAMA.includes(it.id)) kartu.appendChild(kartuArwahUtama());
     if (ID_ARWAH_DOA.includes(it.id) && keadaan.arwah.length > 0) {
       kartu.appendChild(panelArwah());
     }

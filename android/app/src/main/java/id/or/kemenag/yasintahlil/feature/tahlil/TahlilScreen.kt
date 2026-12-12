@@ -43,8 +43,10 @@ import id.or.kemenag.yasintahlil.navigation.Routes
  * dan penandaan bagian lewat aksi pada kartunya. Kepala layar kini hanya satu baris — judul,
  * lalu ikon Atur susunan dan layar penuh di kiri ikon Info.
  *
- * Tiga susunan dapat langsung dipilih dari baris chip di kepala layar ini: dua versi NU —
- * Ringkas dan Lengkap — persis dua tab di quran.nu.or.id/tahlil, ditambah "Buku Imam" —
+ * Tiga susunan dapat langsung dipilih dari baris chip di kepala layar ini: dua versi Tahlil
+ * & Doa dari Kitab Tahlil Lengkap Malam Jumat via Tahlil-App — Ringkas (16 bagian) dan
+ * Lengkap (32 bagian), diambil apa adanya dari bundel web Tahlil-App (permintaan pengguna,
+ * 2026-12-12), ditambah "Buku Imam" —
  * rangkaian buku panduan imam milik jamaah (22 bagian) yang teksnya dari dokumen
  * "Tahlil dan doa IMAM": semula id bagian-lah yang disamakan dengan Lengkap,
  * tetapi Latin gaya NU dan takbir antar surat yang berdiri sendiri membuat bacaannya tidak
@@ -129,12 +131,13 @@ fun TahlilScreen(go: (String) -> Unit = {}, vm: TahlilViewModel = hiltViewModel(
             }
             BarisChip {
                 // Pemilih versi tahlil — tiga id susunan dari berkas konten (`tahlil.json`):
-                // dua versi NU Online dan "Buku Imam" (22 bagian khusus `bi_*` yang teksnya
+                // dua versi Tahlil-App (Kitab Tahlil Lengkap Malam Jumat; permintaan pengguna
+                // 2026-12-12) dan "Buku Imam" (22 bagian khusus `bi_*` yang teksnya
                 // dokumen jamaah — harakat dilengkapi, Latin polos), bukan susunan karangan:
                 // bila bundelnya diganti, chip
                 // yang tak dikenal tidak digambar dan pilihan tinggal yang sah. Bila "Susunan
                 // saya" yang aktif, chip ini libur terpilih — penyusunnya tetap lewat ikon Tune.
-                listOf("nu_online_ringkas" to "Ringkas", "nu_online_lengkap" to "Lengkap",
+                listOf("ta_ringkas" to "Ringkas", "ta_lengkap" to "Lengkap",
                     "buku_imam" to "Buku Imam")
                     .forEach { (id, label) ->
                         if (s.susunan.any { it.id == id }) {
