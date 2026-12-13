@@ -179,7 +179,7 @@ fun TahlilScreen(
                 }
                 BacaanCard(
                         JenisBacaan.id(JenisBacaan.TAHLIL, it.id),
-                        "Bagian ${i + 1} — ${it.judul}", arab, latin, trans,
+                        "${i + 1} — ${it.judul}", arab, latin, trans,
                         s.showLatin, s.showTrans, UkuranBacaan.arabBacaJauh(s.arabSize, bacaJauh),
                         ulangi = it.ulangi, sumber = it.sumber,
                         showArab = s.showArab, kategori = it.kategori,

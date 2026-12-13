@@ -59,6 +59,7 @@ import id.or.kemenag.yasintahlil.feature.sholat.JenazahScreen
 import id.or.kemenag.yasintahlil.feature.sholat.SholatDetailScreen
 import id.or.kemenag.yasintahlil.feature.sholat.SholatScreen
 import id.or.kemenag.yasintahlil.feature.sholat.WudhuScreen
+import id.or.kemenag.yasintahlil.feature.tahlil.TahlilPilihScreen
 import id.or.kemenag.yasintahlil.feature.tahlil.TahlilScreen
 import id.or.kemenag.yasintahlil.feature.tasbih.TasbihInfoScreen
 import id.or.kemenag.yasintahlil.feature.tasbih.TasbihRiwayatScreen
@@ -127,8 +128,10 @@ fun AppNav(pendingRoute: String? = null, onRouteConsumed: () -> Unit = {}) {
                 composable(Routes.SETTINGS) { SettingsScreen { nav.navigate(it) } }
                 composable(Routes.YASIN) { YasinScreen(go = { nav.navigate(it) }) }
                 composable(Routes.TAHLIL) { TahlilScreen(go = { nav.navigate(it) }) }
-                // Menu Ringkas/Lengkap dari Beranda (2026-12-13): rute berargumen memilih
-                // susunannya; nilai kosong berarti "pakai tersimpan" (menu lama tanpa pilihan).
+                // Layar pilihan susunan (permintaan pengguna 2026-12-13: tanpa popup) dan
+                // rute berargumen yang memilih susunannya; nilai kosong berarti "pakai
+                // tersimpan" (tempat lain yang menunjuk `tahlil` polos tetap sah).
+                composable(Routes.TAHLIL_PILIH) { TahlilPilihScreen(go = { nav.navigate(it) }) }
                 composable("${Routes.TAHLIL}/{susunan}",
                     arguments = listOf(navArgument("susunan") { type = NavType.StringType })) {
                     TahlilScreen(go = { nav.navigate(it) },

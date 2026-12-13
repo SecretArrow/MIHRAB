@@ -5,8 +5,8 @@ import org.junit.Test
 
 /**
  * Aturan Daftar Arwah ([DaftarArwah]) — nama arwah adalah **data pengguna**, bukan teks
- * bundel: buku "Tahlil dan doa IMAM" menulis titik-titik pada Bagian 4 sebagai tempat imam
- * menyebut nama arwah yang dituju, dan aplikasi hanya menyediakan tempatnya tanpa pernah
+ * bundel: teks tahlil menulis titik-titik pada tawassul khusus sebagai tempat
+ * penyebutan nama arwah yang dituju, dan aplikasi hanya menyediakan tempatnya tanpa pernah
  * mengubah lafaz bacaan. Aturan pembersihannya karena itu wajib bisa diandalkan di JVM:
  * baris baru di dalam nama akan merusak format simpanan satu-nama-per-baris, duplikat
  * membingungkan pembacaan, dan daftar tak berbatas membanjiri kartu.

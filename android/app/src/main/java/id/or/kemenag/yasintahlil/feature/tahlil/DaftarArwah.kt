@@ -5,12 +5,12 @@ package id.or.kemenag.yasintahlil.feature.tahlil
  * pengguna, 2026-10-20: *"saya lihat imam disini membaca daftar nama nama orang yang sudah
  * wafat di tahlil dan juga doa"*).
  *
- * Buku "Tahlil dan doa IMAM" sengaja menulis **titik-titik** pada Bagian 4 — "hadhrati ruhi…,
- * wa hadhrati ruhi…, wa hadhrati ruhi…" — tempat imam menyebut nama arwah yang dituju, dan
- * pada doa Bagian IV frasa *"man ijtama'na hahuna bisababihi"* menunjuk orang tertentu tanpa
+ * Teks tahlil sengaja menulis **titik-titik** pada tawassul khusus — "rûhi…, wa rûhi…,
+ * wa rûhi…" — tempat penyebutan nama arwah yang dituju, dan pada doa penutup frasa
+ * *"man ijtama'na hahuna bisababihi"* menunjuk orang tertentu tanpa
  * menulis namanya. Nama-namanya memang **bukan lafaz baku**: tiap majelis/keluarga membawa
  * daftarnya sendiri dan adatnya berbeda antar daerah. Karena itu aplikasi tidak mengarang
- * nama (dan tidak menyisipkan apa pun ke lafaz buku) — ia hanya menyediakan tempat yang layak:
+ * nama (dan tidak menyisipkan apa pun ke lafaz bacaan) — ia hanya menyediakan tempat yang layak:
  * daftar milik pengguna, disimpan lokal di perangkat (`Store.ARWAH`), tampil jelas terpisah
  * dari teks bacaan.
  *

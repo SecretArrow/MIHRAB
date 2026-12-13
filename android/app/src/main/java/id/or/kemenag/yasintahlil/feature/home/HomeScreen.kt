@@ -57,7 +57,6 @@ import id.or.kemenag.yasintahlil.core.util.HijriCalc
 import id.or.kemenag.yasintahlil.core.util.JadwalHariIni
 import id.or.kemenag.yasintahlil.core.util.NamaLayar
 import id.or.kemenag.yasintahlil.core.util.PrayerCalc
-import id.or.kemenag.yasintahlil.feature.tahlil.UbinTahlilBeranda
 import id.or.kemenag.yasintahlil.navigation.Routes
 import id.or.kemenag.yasintahlil.navigation.RuteKonten
 import java.text.SimpleDateFormat
@@ -118,13 +117,13 @@ fun HomeScreen(go: (String) -> Unit, vm: HomeViewModel = hiltViewModel()) {
     // tinggal di menu Ibadah/Alat, Pencarian punya ikonnya sendiri di kepala, dan jadwal dibuka
     // dengan mengetuk kartu waktu sholat.
     //
-    // Tahlil tidak langsung membuka layarnya: ubinnya memanggil `UbinTahlilBeranda` yang
-    // memunculkan menu Ringkas/Lengkap (permintaan pengguna, 2026-12-13), baru pilihan itu
-    // membuka layar dengan susunannya. Rute `tahlil` tanpa argumen tetap sah untuk tempat lain
-    // (RuteKonten) — membuka susunan tersimpan.
+    // Tahlil tidak langsung membuka layar bacaan: ubinnya menuju layar pilihan susunan
+    // (Ringkas/Lengkap) — permintaan pengguna 2026-12-13; tanpa popup atas permintaan
+    // lanjutan hari yang sama. Rute `tahlil` polos tetap sah untuk tempat lain (RuteKonten)
+    // — membuka susunan tersimpan.
     val aksiCepat = listOf(
         Triple(NamaLayar.YASIN, Routes.YASIN, Icons.AutoMirrored.Filled.MenuBook),
-        Triple(NamaLayar.TAHLIL, Routes.TAHLIL, Icons.Filled.VolunteerActivism),
+        Triple(NamaLayar.TAHLIL, Routes.TAHLIL_PILIH, Icons.Filled.VolunteerActivism),
         Triple(NamaLayar.DZIKIR, Routes.DZIKIR, Icons.Filled.AutoAwesome),
         Triple(NamaLayar.SHOLAT, Routes.SHOLAT, Icons.Filled.SelfImprovement),
         Triple(NamaLayar.KIBLAT, Routes.KIBLAT, Icons.Filled.Explore),
@@ -297,14 +296,7 @@ fun HomeScreen(go: (String) -> Unit, vm: HomeViewModel = hiltViewModel()) {
                     horizontalArrangement = Arrangement.spacedBy(10.dp),
                 ) {
                     baris.forEach { (label, rute, ikon) ->
-                        // Tahlil tidak langsung melompat: ubinnya adalah MenuTahlilBeranda
-                        // yang membuka menu Ringkas/Lengkap dulu (permintaan pengguna,
-                        // 2026-12-13). Rute lain langsung membuka layarnya.
-                        if (rute == Routes.TAHLIL) {
-                            UbinTahlilBeranda(ikon, go, Modifier.weight(1f))
-                        } else {
-                            MenuTile(label, ikon, { go(rute) }, Modifier.weight(1f))
-                        }
+                        MenuTile(label, ikon, { go(rute) }, Modifier.weight(1f))
                     }
                     if (baris.size < 3) Spacer(Modifier.weight(1f))
                 }

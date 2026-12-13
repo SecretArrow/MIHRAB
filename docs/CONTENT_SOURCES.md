@@ -81,8 +81,15 @@ buatkan versi Ringkas dan Lengkapnya masing-masing sesuai UI/UX MIHRAB."*
   bagian yang sama (Tahlil-App sendiri memakai ulang lewat `reuse()`/`blockOf()`).
 - Susunan **Buku Imam dihapus** beserta `tahlil_imam.json` dan Mode Imam-nya (permintaan
   pengguna 2026-12-13): "hapus imam dan buku imam, setelah tahlil di klik maka muncul menu
-  Ringkas, Lengkap". Ketukan Tahlil di Beranda (Android) kini membuka menu Ringkas/Lengkap;
-  versi web menyimpan pilihannya pada chip di kepala halaman.
+  Ringkas, Lengkap". Ketukan Tahlil di Beranda (Android) kini membuka **layar pilihan**
+  `TahlilPilihScreen` (rute `tahlil/pilih`, kisi ubin ala Aksi cepat — tanpa popup, atas
+  permintaan lanjutan 2026-12-13); versi web menyimpan pilihannya pada chip di kepala
+  halaman.
+- **Judul bagian dirapikan** (permintaan pengguna 2026-12-13): awalan kategori dibuang
+  ("Pembuka — Basmalah dan Syahadat" → "Basmalah dan Syahadat"), "Surah" pada nama surah
+  dibuang ("Surah Al-Ikhlas" → "Al-Ikhlas"), jembatan em-dash dibuang, dan judul kartu
+  bacaan kini "N — judul". Daftar lengkapnya pada `scripts/bangun_tahlil_app_mihrab.py`
+  (peta `JUDUL`).
 - Entri `istighfar` lama (HR Muslim 591) dipertahankan **tanpa susunan** semata sebagai target
   rujukan `dzikir.json#istighfar` — kelompok "Doa memohon ampunan" tidak berubah lafaznya.
   Entri `doa_mayit` lama juga tersisa dengan alasan yang sama: penjaga

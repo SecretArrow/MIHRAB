@@ -123,7 +123,7 @@ function render() {
   items.forEach((it, i) => {
     const kartu = el("article");
     const atas = el("div", "kartu-atas");
-    atas.appendChild(el("h2", null, `Bagian ${i + 1} — ${it.judul}`));
+    atas.appendChild(el("h2", null, `${i + 1} — ${it.judul}`));
     if (it.ulangi > 1) atas.appendChild(el("span", "ulangi", `(${it.ulangi}x)`));
     kartu.appendChild(atas);
     // Tampilan bacaan mengikuti Pengaturan (Tahlil-App): Arab dirender mesin Tahlil-App

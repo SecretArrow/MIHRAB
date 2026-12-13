@@ -8,10 +8,17 @@ object Routes {
     const val YASIN = "yasin"
     const val TAHLIL = "tahlil"
     /**
-     * Rute layar Tahlil dengan susunan terpilih, mis. `tahlil/ta_ringkas` — tujuan menu
-     * Ringkas/Lengkap di Beranda (permintaan pengguna, 2026-12-13). Id kosong/null tetap
-     * memakai susunan tersimpan; nilai yang tak dikenal bundel jatuh ke susunan pertama
-     * oleh `PreferensiSusunan.idAktif`.
+     * Layar pilihan susunan Tahlil — tujuan ketukan ubin Tahlil di Beranda (permintaan
+     * pengguna 2026-12-13: *"setelah tahlil di klik maka muncul menu Ringkas, Lengkap"*;
+     * semula dialog popup, menjadi layar sendiri atas permintaan lanjutan hari yang sama:
+     * tanpa popup, opsi banyak ditampilkan sebagai kisi ubin seperti Aksi cepat).
+     */
+    const val TAHLIL_PILIH = "tahlil/pilih"
+    /**
+     * Rute layar Tahlil dengan susunan terpilih, mis. `tahlil/ta_ringkas` — tujuan opsi
+     * Ringkas/Lengkap di layar pilihan (permintaan pengguna, 2026-12-13). Id kosong/null
+     * tetap memakai susunan tersimpan; nilai yang tak dikenal bundel jatuh ke susunan
+     * pertama oleh `PreferensiSusunan.idAktif`.
      */
     fun tahlil(susunan: String): String = if (susunan.isBlank()) TAHLIL else "$TAHLIL/$susunan"
     const val SHOLAT = "sholat"

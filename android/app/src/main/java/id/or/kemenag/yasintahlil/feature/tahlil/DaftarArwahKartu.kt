@@ -26,9 +26,9 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 
 /**
- * Kartu Daftar Arwah — menempel di bawah kartu Bagian 4 Buku Imam ("Hadiah Al-Fatihah untuk
- * Arwah yang Dituju"). Buku menulis titik-titik ("hadhrati ruhi…, wa hadhrati ruhi…") sebagai
- * tempat imam menyebut nama arwah yang dituju; kartu ini menyediakan daftarnya.
+ * Kartu Daftar Arwah — menempel di bawah kartu Tawassul Khusus (ta_tawassul_arwah).
+ * Teks menulis titik-titik ("rûhi…, wa rûhi…") sebagai tempat penyebutan nama arwah
+ * yang dituju; kartu ini menyediakan daftarnya.
  *
  * Prinsipnya (permintaan pengguna, 2026-10-20): nama-nama adalah **data pengguna sendiri** —
  * bukan teks dari bundel dan bukan karangan aplikasi — disimpan lokal di perangkat

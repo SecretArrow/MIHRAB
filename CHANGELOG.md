@@ -5,6 +5,28 @@ Versi mengikuti [Semantic Versioning](https://semver.org/lang/id/).
 
 ## [Unreleased]
 
+### Diubah
+- **Menu pilihan Tahlil kini layar, bukan popup dialog** (permintaan pengguna,
+  2026-12-13 lanjutan: *"hindari / jangan pakai popup dialog dan ganti saja pakai new
+  activity; kalau opsinya banyak, tampilkan seperti gridview Aksi cepat"*). Ubin Tahlil di
+  Beranda kini membuka `TahlilPilihScreen` (rute baru `tahlil/pilih`) berisi kisi ubin
+  `MenuTile` — satu ubin per susunan, label + jumlah bagian dibaca dari bundel — dan
+  `TahlilMenuDialog.kt` dihapus. Tidak ada lagi `AlertDialog` pada alur Tahlil.
+- **Judul bagian tahlil dirapikan** (permintaan pengguna, 2026-12-13: *"Bagian 1 -
+  pembuka - Basmalah dan syahadat ubah saja menjadi 1 - Basmalah dan Syahadat dan juga
+  lainnya perbaiki semuanya"*): awalan kategori dibuang ("Pembuka — Basmalah dan
+  Syahadat" → "Basmalah dan Syahadat"), kata "Surah" pada nama surah dibuang ("Surah
+  Al-Ikhlas" → "Al-Ikhlas"), jembatan/em-dash hilang ("Tahlil — La Ilaha Illallah" →
+  "Tahlil La Ilaha Illallah"; "Sholawat Penutup — Maulaya…" → "Sholawat Maulaya dan
+  Syair Burdah"), dan "(versi Ringkas)" pada bagian khas Ringkas dibuang. Judul kartu
+  bacaan kini "N — judul" (sebelumnya "Bagian N — judul") di Android dan web.
+- **44 kartun gerakan sholat digambar ulang** (permintaan pengguna, 2026-12-13; pesan
+  terpotong "menjadi gambar yang" — diinterpretasikan sebagai permintaan gambar yang
+  lebih bagus): jubah zamrud identitas MIHRAB dengan lipatan krem, sarung kepala krem,
+  garis tepi membulat lebih tebal, dan bayangan lantai lembut — tetap 11 posisi × 4
+  tampak tanpa teks, digenerate `scripts/gambar_postur_sholat.py` dan diverifikasi
+  render (tinta 16–21%, wajah depan terdeteksi > belakang).
+
 ## [1.21.0] - 2026-12-13
 
 ### Dihapus

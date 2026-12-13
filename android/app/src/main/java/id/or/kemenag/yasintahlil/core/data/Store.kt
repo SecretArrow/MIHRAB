@@ -123,10 +123,10 @@ class Store(private val ctx: Context) {
          * tahlil — satu nama per baris (lihat [id.or.kemenag.yasintahlil.feature.tahlil.DaftarArwah]).
          *
          * Terpisah dari segala kunci konten karena ini **data pengguna sendiri**, bukan teks dari
-         * bundel: buku "Tahlil dan doa IMAM" menulis titik-titik pada Bagian 4 ("hadhrati
-         * ruhi…") — tempat imam menyebut nama arwah yang dituju — dan bukunya sengaja tidak
-         * membakukan namanya karena tiap majelis berbeda. Aplikasi hanya menyediakan tempatnya;
-         * lafaz bacaan tetap persis buku. Disimpan lokal di perangkat, tidak ikut bundel.
+         * bundel: teks tahlil menulis titik-titik pada tawassul khusus ("rûhi…") — tempat
+         * penyebutan nama arwah yang dituju — dan teksnya sengaja tidak membakukan namanya
+         * karena tiap majelis berbeda. Aplikasi hanya menyediakan tempatnya; lafaz bacaan
+         * tetap persis sumbernya. Disimpan lokal di perangkat, tidak ikut bundel.
          */
         val ARWAH = stringPreferencesKey("daftar_arwah")
     }
