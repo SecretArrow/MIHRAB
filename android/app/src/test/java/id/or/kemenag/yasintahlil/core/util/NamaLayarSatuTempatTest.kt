@@ -48,6 +48,9 @@ class NamaLayarSatuTempatTest {
     private val tujuan: Map<String, Pair<String, String>> = mapOf(
         "YASIN" to ("feature/yasin/YasinScreen.kt" to "YASIN"),
         "TAHLIL" to ("feature/tahlil/TahlilScreen.kt" to "TAHLIL"),
+        // Layar pilihan susunan Tahlil (2026-12-13) — tujuan ubin Tahlil di Beranda;
+        // namanya tetap TAHLIL: bagi pengguna, ubin itu masih bernama "Tahlil".
+        "TAHLIL_PILIH" to ("feature/tahlil/TahlilPilihScreen.kt" to "TAHLIL"),
         "SHOLAT" to ("feature/sholat/SholatScreen.kt" to "SHOLAT"),
         "WUDHU" to ("feature/sholat/WudhuScreen.kt" to "WUDHU"),
         "GHAIB" to ("feature/sholat/GhaibScreen.kt" to "GHAIB"),
