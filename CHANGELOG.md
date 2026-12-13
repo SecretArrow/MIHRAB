@@ -5,6 +5,8 @@ Versi mengikuti [Semantic Versioning](https://semver.org/lang/id/).
 
 ## [Unreleased]
 
+## [1.21.0] - 2026-12-13
+
 ### Dihapus
 - **Buku Imam, Mode Imam, dan `tahlil_imam.json`** (permintaan pengguna, 2026-12-13:
   *"hapus imam dan buku imam, setelah tahlil di klik maka muncul menu Ringkas, Lengkap"*).
@@ -27,6 +29,8 @@ Versi mengikuti [Semantic Versioning](https://semver.org/lang/id/).
   lewat `TahlilViewModel.pilihAwal`. Daftar Arwah berpindah jangkar ke kartu
   `ta_tawassul_arwah` (panel pengingat di `ta_doa_pahala`/`ta_rk_doa`/`ta_doa_ahlulqubur`)
   di kedua platform, menggantikan `bi_04`/`bi_20`/`bi_21` yang telah dihapus.
+
+**Rilis otomatis** dari commit `f2e373d1958e4cf70630ad830bd24a00e16f6668`: seluruh pipeline push `main` (CI lint+unit+build, E2E emulator, workflow-lint) telah lulus sebelum versi dinaikkan. Versi dan changelog ditulis oleh `tools/naik_versi.py` melalui `.github/workflows/auto-release.yml`; catatan lengkap perubahan dihasilkan otomatis pada GitHub Release tag `v1.21.0`.
 
 ## [1.20.0] - 2026-12-12
 
