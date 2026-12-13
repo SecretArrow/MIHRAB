@@ -5,6 +5,8 @@ Versi mengikuti [Semantic Versioning](https://semver.org/lang/id/).
 
 ## [Unreleased]
 
+## [1.22.0] - 2026-12-13
+
 ### Diubah
 - **Menu pilihan Tahlil kini layar, bukan popup dialog** (permintaan pengguna,
   2026-12-13 lanjutan: *"hindari / jangan pakai popup dialog dan ganti saja pakai new
@@ -26,6 +28,8 @@ Versi mengikuti [Semantic Versioning](https://semver.org/lang/id/).
   garis tepi membulat lebih tebal, dan bayangan lantai lembut — tetap 11 posisi × 4
   tampak tanpa teks, digenerate `scripts/gambar_postur_sholat.py` dan diverifikasi
   render (tinta 16–21%, wajah depan terdeteksi > belakang).
+
+**Rilis otomatis** dari commit `e36e7027302a5d2c2bd59dad9b3d4c7e4ac583ea`: seluruh pipeline push `main` (CI lint+unit+build, E2E emulator, workflow-lint) telah lulus sebelum versi dinaikkan. Versi dan changelog ditulis oleh `tools/naik_versi.py` melalui `.github/workflows/auto-release.yml`; catatan lengkap perubahan dihasilkan otomatis pada GitHub Release tag `v1.22.0`.
 
 ## [1.21.0] - 2026-12-13
 
