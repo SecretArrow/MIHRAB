@@ -5,11 +5,15 @@ Versi mengikuti [Semantic Versioning](https://semver.org/lang/id/).
 
 ## [Unreleased]
 
+## [1.23.0] - 2026-12-13
+
 ### Ditambah
 - **Tombol Tasbih melayang pada bacaan berulang** (permintaan pengguna, 2026-12-13: *"tambah fitur tasbih tombol yang muncul untuk bacaan yang dibaca 7x 11x 100x … bisa di enable disable di pengaturan. tombol ini selalu muncul dan mengambang … jika di tap/klik akan nilainya bertambah dari 1 sampai angka tersebut tercapai, jika di tap hold lebih 3 detik maka reset dari 0, jika di tap hold lebih 5 detik maka tombol tersebut menghilang"*). Tombol bundar mengambang di pojok kanan-bawah tiap kartu bacaan berulang (7x/100x/2x dst): tap = +1 sampai target (jenuh, tak melewati); tahan >3 dtk = reset ke 0; tahan >5 dtk = tombol menghilang. Per-kartu di Android (logika murni `TasbihMelayang` + `TombolTasbih`, uji JVM `TasbihMelayangTest`), sama di web (`buatTasbih` di aplikasi.js). Saklarnya di Pengaturan → Tasbih ("Tombol Tasbih melayang"), bawaan nyala; menyalakan kembalinya juga menghidupkan tombol yang pernah dihilangkan. Hitungan web tidak dipersistenkan (menutup laman = majelis selesai).
 
 ### Diubah
 - **Logo aplikasi baru** dari gambar yang dilampirkan pengguna (2026-12-13: *"jadikan logo app ini"*): medali mihrab emas — lengkung ogee dua tingkat, bulan sabit di langit rongganya, buku terbuka di dasar, di atas teal tua (palet mengikuti gambar: emas `#C9A55C`/`#EEDC9A`, ivory, teal). Ikon adaptif Android (`ic_launcher_foreground/background/monochrome` — layer monochrome kini berkas siluet sendiri), ikon web `icons/ikon.svg` (geometri diturunkan langsung dari foreground Android). Sebelumnya bulan sabit + bintang putih polos.
+
+**Rilis otomatis** dari commit `9305c5678e32fe35b1e38ae34a791d30e22218c4`: seluruh pipeline push `main` (CI lint+unit+build, E2E emulator, workflow-lint) telah lulus sebelum versi dinaikkan. Versi dan changelog ditulis oleh `tools/naik_versi.py` melalui `.github/workflows/auto-release.yml`; catatan lengkap perubahan dihasilkan otomatis pada GitHub Release tag `v1.23.0`.
 
 ## [1.22.1] - 2026-12-13
 
