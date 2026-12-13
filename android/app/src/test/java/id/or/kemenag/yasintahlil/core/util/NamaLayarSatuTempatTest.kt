@@ -256,11 +256,14 @@ class NamaLayarSatuTempatTest {
      */
     @Test
     fun kartuBerandaMemakaiNamaLayarYangBenar() {
+        // Ubin Tahlil menunjuk Routes.TAHLIL_PILIH sejak 2026-12-13 — layar pilihan susunan,
+        // bukan popup: ketukannya membuka menu Ringkas/Lengkap sebelum layar bacaan. Namanya
+        // tetap TAHLIL — ubin itu memang bernama "Tahlil" bagi pengguna.
         periksa(
             "HomeScreen.kt",
             pasangan("feature/home/HomeScreen.kt", """NamaLayar\.(\w+),\s*Routes\.(\w+),""")
                 .entries.associate { (konstanta, rute) -> rute to konstanta },
-            setOf("YASIN", "TAHLIL", "DZIKIR", "SHOLAT", "KIBLAT", "FAVORIT"),
+            setOf("YASIN", "TAHLIL_PILIH", "DZIKIR", "SHOLAT", "KIBLAT", "FAVORIT"),
         )
     }
 

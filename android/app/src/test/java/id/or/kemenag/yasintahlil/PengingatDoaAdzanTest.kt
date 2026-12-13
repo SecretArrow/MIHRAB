@@ -40,7 +40,12 @@ class PengingatDoaAdzanTest {
         // (riwayat & keterangan), dan Sumber Konten terbuka dari Pengaturan/Tentang. Ketiganya
         // sengaja tidak terdaftar LANGSUNG dengan alasan yang sama dengan ONBOARDING.
         val tanpaNotifikasi = setOf("ONBOARDING", "TASBIH_RIWAYAT", "TASBIH_INFO", "SUMBER")
-        val kurang = semua.filterNot { it in berargumen || it in tanpaNotifikasi || blok.contains(it) }
+        // Layar pilihan susunan Tahlil (2026-12-13) hanya dituju dari ubin Beranda — bukan
+        // tujuan notifikasi; tidak terdaftar LANGSUNG dengan alasan yang sama.
+        val tanpaNotifikasiLagi = setOf("TAHLIL_PILIH")
+        val kurang = semua.filterNot {
+            it in berargumen || it in tanpaNotifikasi || it in tanpaNotifikasiLagi || blok.contains(it)
+        }
         assertTrue("rute tidak boleh dibuka dari notifikasi: $kurang", kurang.isEmpty())
         berargumen.forEach {
             assertFalse("rute berargumen tidak boleh ikut: $it", blok.contains(it))
