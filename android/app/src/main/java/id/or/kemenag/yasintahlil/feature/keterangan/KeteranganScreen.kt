@@ -168,33 +168,18 @@ private fun bagian(repo: ContentRepo, asal: String): List<BagianKeterangan> = wh
                     },
                 ),
             )
-            // Mode Imam — dijelaskan dari bundel yang sama (`tahlil_imam.json`): bacaannya
-            // kini susunan Buku Imam (dokumen jamaah); yang bertambah hanya lencana siapa
-            // membaca per bagian, dan adat aba-abanya sengaja tidak dibakukan karena
-            // berbeda antar daerah.
-            val imam = repo.tahlilImam()
-            if (imam.isNotEmpty()) add(
-                BagianKeterangan(
-                    "Mode Imam",
-                    "Mode \"Imam\" memakai susunan Buku Imam — rangkaian dokumen jamaah " +
-                        "Tahlil dan doa IMAM (permintaan pengguna, 2026-10-19). Dokumen tidak " +
-                        "mencantumkan penanda siapa membaca, " +
-                        "maka lencana tiap bagian diturunkan dari padanan tahapannya pada panduan " +
-                        "umum tradisi tahlil: " + imam.values.distinctBy { it.siapa }.joinToString("; ") { s ->
-                            "${s.siapa} (${s.ket})"
-                        } + ". Adat aba-aba imam berbeda-beda antar daerah — ikuti imam setempat.",
-                ),
-            )
+            // Mode Imam & Buku Imam dihapus (permintaan pengguna, 2026-12-13) — tidak ada
+            // lagi kartu keterangannya; keterangan susunan di atas kini hanya dua versi.
             add(
                 BagianKeterangan(
                     "Daftar arwah",
-                    "Buku menulis titik-titik pada Bagian 4 (\"hadhrati ruhi…\") — tempat imam " +
-                        "menyebut nama arwah yang dituju — dan frasa \"orang karena dia kita " +
-                        "berkumpul\" pada doa menunjuk orang tertentu tanpa menulis namanya. " +
+                    "Teks menulis titik-titik pada tawassul arwah (\"rûhi…\") — tempat penyebutan " +
+                        "nama arwah yang dituju — dan frasa \"orang karena dia kita berkumpul\" " +
+                        "pada doa menunjuk orang tertentu tanpa menulis namanya. " +
                         "Nama-namanya memang bukan lafaz baku: tiap majelis membawa daftarnya " +
                         "sendiri. Karena itu Daftar Arwah adalah data Anda sendiri — diisi dan " +
-                        "dihapus dari kartu Bagian 4, disimpan hanya di perangkat, tidak pernah " +
-                        "disisipkan ke lafaz bacaan; kartu doa 20/21 sekadar mengingatkannya.",
+                        "dihapus dari kartu tawassul arwah, disimpan hanya di perangkat, tidak pernah " +
+                        "disisipkan ke lafaz bacaan; kartu doa sekadar mengingatkannya.",
                 ),
             )
             add(

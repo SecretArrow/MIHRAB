@@ -10,28 +10,24 @@
 "use strict";
 
 const KUNCI_SUSUNAN = "tahlil_susunan";
-const KUNCI_IMAM = "tahlil_imam";
 const KUNCI_ARWAH = "daftar_arwah";
 
-/** Kartu tempat Daftar Arwah menempel — Buku Imam (bi_04, bi_20, bi_21) sama dengan
- *  aplikasi Android, ditambah kartu tawassul/doa arwah susunan Tahlil-App yang juga memuat
- *  slot "rûhi ______" (permintaan pengguna 2026-12-12: konten Tahlil-App masuk MIHRAB). */
-const ID_ARWAH_UTAMA = ["bi_04", "ta_tawassul_arwah"];
-const ID_ARWAH_DOA = ["bi_20", "bi_21", "ta_doa_pahala", "ta_rk_doa"];
+/** Kartu tempat Daftar Arwah menempel — tawassul arwah Tahlil-App yang memuat slot
+ *  "rûhi ______" (tempat menyebut nama), ditambah panel pengingat pada kartu doa.
+ *  Buku Imam (bi_*) dihapus atas permintaan pengguna (2026-12-13). */
+const ID_ARWAH_UTAMA = ["ta_tawassul_arwah"];
+const ID_ARWAH_DOA = ["ta_doa_pahala", "ta_rk_doa", "ta_doa_ahlulqubur"];
 
 const keadaan = {
   susunanId: localStorage.getItem(KUNCI_SUSUNAN) || "ta_ringkas",
-  modeImam: localStorage.getItem(KUNCI_IMAM) === "1",
   arwah: JSON.parse(localStorage.getItem(KUNCI_ARWAH) || "[]"),
   susunan: [],
   bagian: [],
-  lencana: {},
   rujukan: {},
 };
 
 function simpan() {
   localStorage.setItem(KUNCI_SUSUNAN, keadaan.susunanId);
-  localStorage.setItem(KUNCI_IMAM, keadaan.modeImam ? "1" : "0");
   localStorage.setItem(KUNCI_ARWAH, JSON.stringify(keadaan.arwah));
 }
 
@@ -122,17 +118,13 @@ function render() {
   const wadah = document.getElementById("daftar-bacaan");
   wadah.textContent = "";
   const items = itemsAktif();
-  document.getElementById("jumlah-bagian").textContent =
-    `${items.length} bagian` + (keadaan.modeImam ? " — Mode Imam (lencana: siapa yang membaca)" : "");
+  document.getElementById("jumlah-bagian").textContent = `${items.length} bagian`;
 
   items.forEach((it, i) => {
     const kartu = el("article");
     const atas = el("div", "kartu-atas");
     atas.appendChild(el("h2", null, `Bagian ${i + 1} — ${it.judul}`));
     if (it.ulangi > 1) atas.appendChild(el("span", "ulangi", `(${it.ulangi}x)`));
-    if (keadaan.modeImam && keadaan.lencana[it.id]) {
-      atas.appendChild(el("span", "lencana", keadaan.lencana[it.id]));
-    }
     kartu.appendChild(atas);
     // Tampilan bacaan mengikuti Pengaturan (Tahlil-App): Arab dirender mesin Tahlil-App
     // (tanda ayat, koma = baris, warna kata/tajwid/waqaf), Latin & terjemahan bisa
@@ -176,45 +168,23 @@ function renderChip() {
     const b = el("button", keadaan.susunanId === s.id ? "aktif" : "", s.nama);
     b.addEventListener("click", () => {
       keadaan.susunanId = s.id;
-      keadaan.modeImam = false;
       simpan();
       renderChip();
       render();
     });
     baris.appendChild(b);
   });
-  const barisImam = document.getElementById("chip-imam");
-  barisImam.textContent = "";
-  const imam = el("button",
-    keadaan.modeImam ? "imam-aktif" : "", "Imam");
-  imam.title = "Mode Imam — lencana siapa yang membaca tiap bagian";
-  imam.addEventListener("click", () => {
-    keadaan.modeImam = !keadaan.modeImam;
-    if (keadaan.modeImam) {
-      const buku = keadaan.susunan.find((s) => s.id === "buku_imam");
-      if (buku) keadaan.susunanId = buku.id; // Mode Imam membaca susunan Buku Imam (sama dengan Android)
-    }
-    simpan();
-    renderChip();
-    render();
-  });
-  barisImam.appendChild(imam);
 }
 
 async function mulai() {
   try {
-    const [tahlil, full, imam] = await Promise.all([
+    const [tahlil, full] = await Promise.all([
       fetch("content/tahlil.json").then((r) => r.json()),
       fetch("content/tahlil_full.json").then((r) => r.json()),
-      fetch("content/tahlil_imam.json").then((r) => r.json()),
     ]);
     keadaan.susunan = tahlil.susunan || [];
     keadaan.bagian = full.bagian || [];
     await selesaikanRujukan();
-    const aba = (imam && imam.aba) || {};
-    keadaan.lencana = Object.fromEntries(
-      Object.entries(aba).map(([id, a]) => [id, a.siapa || ""]),
-    );
     renderChip();
     render();
   } catch (e) {

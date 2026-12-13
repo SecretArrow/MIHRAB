@@ -42,16 +42,9 @@ data class TahlilUiState(
     val showTrans: Boolean = BawaanPreferensi.TAMPIL_TERJEMAHAN,
     val showArab: Boolean = BawaanPreferensi.TAMPIL_ARAB,
     /**
-     * Mode Imam aktif: bacaan memakai susunan Buku Imam — dokumen jamaah "Tahlil dan doa
-     * IMAM" (permintaan pengguna 2026-10-19: imam membaca persis buku, bukan susunan NU
-     * Online; semula dipaksa ke Lengkap) — dan tiap kartu diberi lencana siapa yang
-     * membaca (Bersama/Imam/Sendiri-sendiri). Terpisah dari [susunanId] — lihat [Store.TAHLIL_IMAM].
-     */
-    val modeImam: Boolean = false,
-    /**
      * Daftar Arwah milik pengguna — nama orang yang telah wafat yang dituju tahlil. Tampil
-     * di kartu Bagian 4 Buku Imam (pengisi titik-titik "hadhrati ruhi…") dan sebagai panel
-     * pengingat di kartu doa 20/21; lafaz bacaan TETAP persis buku. Datanya milik pengguna
+     * di kartu tawassul arwah (pengisi titik-titik "rûhi…") dan sebagai panel pengingat di
+     * kartu doa; lafaz bacaan TETAP persis sumbernya. Datanya milik pengguna
      * (lokal di perangkat, `Store.ARWAH`) — bukan teks bundel; lihat [DaftarArwah].
      */
     val arwah: List<String> = emptyList(),
@@ -103,17 +96,14 @@ class TahlilViewModel @Inject constructor(
             val susunan = PreferensiSusunan.tersedia(repo.tahlilSusunan(), SusunanSaya.susunan(pilihan))
             val id = PreferensiSusunan.idAktif(
                 store.get(Store.TAHLIL_SUSUNAN, BawaanPreferensi.SUSUNAN_TAHLIL_DIPILIH), susunan)
-            val modeImam = store.get(Store.TAHLIL_IMAM, BawaanPreferensi.MODE_IMAM)
-            // Mode Imam selalu membaca susunan Buku Imam — bacaan imam persis buku jamaah
-            // (permintaan pengguna, 2026-10-19; semula dipaksa ke Lengkap). Bila bundelnya
-            // tak menyediakan susunan itu, susunan terpilih yang dipakai apa adanya.
-            val idEfektif = if (modeImam && susunan.any { it.id == SUSUNAN_BUKU_IMAM }) SUSUNAN_BUKU_IMAM else id
-            val items = itemsUntuk(idEfektif, semua, pilihan)
+            // Nilai tersimpan yang tak lagi ada di bundel (mis. "buku_imam" dari versi lama)
+            // jatuh ke susunan pertama oleh idAktif — sama seperti sebelumnya.
+            val items = itemsUntuk(id, semua, pilihan)
             val idx = userData.progress(KIND, KunciProgres.TAHLIL_POSISI).first()?.value ?: 0
             val count = userData.progress(KIND, KunciProgres.TAHLIL_HITUNGAN).first()?.value ?: 0
             _state.value = TahlilUiState(
                 susunan = susunan,
-                susunanId = idEfektif,
+                susunanId = id,
                 items = items,
                 semuaBagian = semua,
                 pilihan = pilihan,
@@ -123,7 +113,6 @@ class TahlilViewModel @Inject constructor(
                 showLatin = store.get(Store.SHOW_LATIN, BawaanPreferensi.TAMPIL_LATIN),
                 showTrans = store.get(Store.SHOW_TRANS, BawaanPreferensi.TAMPIL_TERJEMAHAN),
                 showArab = store.get(Store.SHOW_ARAB, BawaanPreferensi.TAMPIL_ARAB),
-                modeImam = modeImam,
                 arwah = DaftarArwah.parse(store.get(Store.ARWAH, BawaanPreferensi.DAFTAR_ARWAH)),
             )
         }
@@ -136,33 +125,24 @@ class TahlilViewModel @Inject constructor(
     fun setSusunan(id: String) {
         val s = _state.value
         val items = itemsUntuk(id, s.semuaBagian, s.pilihan)
-        _state.update { it.copy(susunanId = id, items = items, idx = 0, count = 0, modeImam = false) }
+        _state.update { it.copy(susunanId = id, items = items, idx = 0, count = 0) }
         viewModelScope.launch {
             store.set(Store.TAHLIL_SUSUNAN, id)
-            store.set(Store.TAHLIL_IMAM, false)
             userData.setProgress(KIND, KunciProgres.TAHLIL_POSISI, 0)
             userData.setProgress(KIND, KunciProgres.TAHLIL_HITUNGAN, 0)
         }
     }
 
     /**
-     * Nyalakan/matikan Mode Imam. Menyalakannya membawa susunan dasar ke Buku Imam — bacaan
-     * imam persis buku jamaah "Tahlil dan doa IMAM" (permintaan pengguna, 2026-10-19; semula
-     * Lengkap); lencananya saja yang ditambahkan. Mematikannya kembali ke susunan dasar yang
-     * tercatat tanpa mengubah pilihan pengguna yang lain.
+     * Pilihan susunan dari menu Beranda (Ringkas/Lengkap) — dipanggil sekali sebelum render
+     * pertama layar. Hanya berlaku bila id dikenal daftar susunan; nilai asing diabaikan
+     * begitu saja (tetap susunan tersimpan), tidak pernah jatuh ke layar kosong.
      */
-    fun setModeImam(aktif: Boolean) {
+    fun pilihAwal(id: String) {
         val s = _state.value
-        if (aktif) {
-            val punyaBuku = s.susunan.any { it.id == SUSUNAN_BUKU_IMAM }
-            val id = if (punyaBuku) SUSUNAN_BUKU_IMAM else s.susunanId
-            val items = itemsUntuk(id, s.semuaBagian, s.pilihan)
-            _state.update { it.copy(susunanId = id, items = items, idx = 0, count = 0, modeImam = true) }
-            viewModelScope.launch { store.set(Store.TAHLIL_SUSUNAN, id) }
-        } else {
-            _state.update { it.copy(modeImam = false, idx = 0, count = 0) }
-        }
-        viewModelScope.launch { store.set(Store.TAHLIL_IMAM, aktif) }
+        if (id.isBlank() || id == s.susunanId) return
+        if (s.susunan.none { it.id == id }) return
+        setSusunan(id)
     }
 
     /**
@@ -184,13 +164,11 @@ class TahlilViewModel @Inject constructor(
                 items = items,
                 idx = 0,
                 count = 0,
-                modeImam = false,
             )
         }
         viewModelScope.launch {
             store.set(Store.TAHLIL_CUSTOM, SusunanSaya.serialize(bersih))
             store.set(Store.TAHLIL_SUSUNAN, SusunanSaya.ID)
-            store.set(Store.TAHLIL_IMAM, false)
             userData.setProgress(KIND, KunciProgres.TAHLIL_POSISI, 0)
             userData.setProgress(KIND, KunciProgres.TAHLIL_HITUNGAN, 0)
         }
@@ -277,8 +255,5 @@ class TahlilViewModel @Inject constructor(
     // progresnya dari `KunciProgres`, sama dengan yang dipakai Pengaturan saat mengosongkannya.
     companion object {
         const val KIND = JenisBacaan.TAHLIL
-
-        /** Id susunan Buku Imam pada `tahlil.json` — dasar bacaan Mode Imam (dokumen jamaah). */
-        const val SUSUNAN_BUKU_IMAM = "buku_imam"
     }
 }

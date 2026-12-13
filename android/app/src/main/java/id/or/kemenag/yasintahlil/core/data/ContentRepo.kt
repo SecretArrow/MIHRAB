@@ -176,25 +176,6 @@ class ContentRepo(private val ctx: Context) {
     }
 
     /**
-     * Peta id bagian Tahlil → pembaginya pada Mode Imam (`tahlil_imam.json`): siapa yang membaca
-     * (Bersama/Imam/Sendiri-sendiri) beserta aba singkat dan keterangannya. Mode Imam menampilkan
-     * susunan Lengkap dengan lencana pembagi ini — berkasnya tidak memuat lafaz apa pun, sehingga
-     * peta kosong (berkas tak terbaca) hanya berarti lencana tidak tampil, bukan bacaan hilang.
-     */
-    fun tahlilImam(): Map<String, TahlilImamAba> {
-        val d = docAtauNull(BerkasKonten.TAHLIL_IMAM) ?: return emptyMap()
-        val aba = d.optJSONObject("aba") ?: return emptyMap()
-        val out = mutableMapOf<String, TahlilImamAba>()
-        aba.keys().forEach { id ->
-            val o = aba.optJSONObject(id) ?: return@forEach
-            out[id] = TahlilImamAba(
-                o.optString("aba"), o.optString("siapa"), o.optString("ket"),
-            )
-        }
-        return out
-    }
-
-    /**
      * Daftar susunan tahlil yang tersedia (mis. "lazim Indonesia").
      *
      * Setiap susunan menyebut sumbernya sendiri bila berkasnya mencantumkan `sumber`; bila tidak,

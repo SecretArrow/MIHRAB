@@ -29,10 +29,10 @@ object ContentValidator {
     val SITUS_HADIS: String get() = INDUK_HADIS
 
     /**
-     * Situs Tahlil NU Online — asal susunan Tahlil Ringkas/Lengkap beserta label Mode Imam
-     * (`tahlil_imam.json`). Polanya sama dengan [SITUS_SIHAT] dan [SITUS_HADIS]: layar yang
-     * menunjuknya menurunkan dari konstanta ini, bukan mengeja hostnya sendiri, sehingga
-     * alamat yang ditunjuk selalu dinilai gerbang konten yang sama.
+     * Situs Tahlil NU Online — asal susunan Tahlil Ringkas/Lengkap. Polanya sama dengan
+     * [SITUS_SIHAT] dan [SITUS_HADIS]: layar yang menunjuknya menurunkan dari konstanta ini,
+     * bukan mengeja hostnya sendiri, sehingga alamat yang ditunjuk selalu dinilai gerbang
+     * konten yang sama.
      */
     val SITUS_NU: String get() = INDUK_NU
 

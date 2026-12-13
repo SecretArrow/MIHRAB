@@ -9,7 +9,8 @@ hanya terjadi di salah satu versi. Dipanggil:
   python3 tools/sinkron_web.py          # salin ulang
   python3 tools/sinkron_web.py --check  # gagal bila salinan basi (dipakai workflow Pages)
 
-Selain tiga berkas inti (tahlil.json, tahlil_full.json, tahlil_imam.json), skrip ini juga
+Selain dua berkas inti (tahlil.json, tahlil_full.json — tahlil_imam.json dihapus 2026-12-13),
+skrip ini juga
 menyalin **berkas rujukan**: bagian surat pada Ringkas/Lengkap tidak menyimpan teksnya,
 melainkan menunjuk `rujukan_file` (surah_001/112/113/114.json, ayat_kursi.json) — di Android
 teks itu diselesaikan `ContentRepo.resolveArabLatinTerjemah`. Daftar salinannya dipindai dari
@@ -29,7 +30,9 @@ ROOT = Path(__file__).resolve().parents[1]
 ASAL = ROOT / "android" / "app" / "src" / "main" / "assets" / "content"
 TUJUAN = ROOT / "web" / "content"
 
-BERKAS_INTI = ["tahlil.json", "tahlil_full.json", "tahlil_imam.json"]
+# tahlil_imam.json dihapus (permintaan pengguna 2026-12-13: "hapus imam dan buku imam") —
+# Mode Imam & Buku Imam tak lagi ada; versi web hanya dua susunan Ringkas/Lengkap.
+BERKAS_INTI = ["tahlil.json", "tahlil_full.json"]
 KUNCI_RUJUKAN = ("rujukan_file", "rujukanFile")
 
 

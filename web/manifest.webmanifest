@@ -1,7 +1,7 @@
 {
   "name": "MIHRAB Web — Tahlil & Doa Arwah",
   "short_name": "MIHRAB Web",
-  "description": "Bacaan Tahlil tiga susunan dengan Mode Imam dan Daftar Arwah — versi web dari aplikasi MIHRAB.",
+  "description": "Bacaan Tahlil dua susunan (Ringkas dan Lengkap) dengan Daftar Arwah — versi web dari aplikasi MIHRAB.",
   "lang": "id",
   "start_url": ".",
   "scope": ".",

@@ -5,6 +5,29 @@ Versi mengikuti [Semantic Versioning](https://semver.org/lang/id/).
 
 ## [Unreleased]
 
+### Dihapus
+- **Buku Imam, Mode Imam, dan `tahlil_imam.json`** (permintaan pengguna, 2026-12-13:
+  *"hapus imam dan buku imam, setelah tahlil di klik maka muncul menu Ringkas, Lengkap"*).
+  - Susunan `buku_imam` dihapus dari `tahlil.json`; 22 bagian `bi_*` dihapus dari
+    `tahlil_full.json` (total kini 45 bagian: 37 `ta_*` + 8 warisan); berkas
+    `tahlil_imam.json` dihapus dari bundel Android dan salinan web; `tools/sinkron_web.py`
+    dan `web-pages.yml` tidak lagi menyebutnya.
+  - Android: chip "Imam", `modeImam` di ViewModel/state, `Store.TAHLIL_IMAM`,
+    `BawaanPreferensi.MODE_IMAM`, `TahlilImamAba` + `ContentRepo.tahlilImam()`,
+    `BerkasKonten.TAHLIL_IMAM`, lencana "siapa membaca", dan keterangan Mode Imam di layar
+    keterangan — semuanya dihapus. Preferensi lama `tahlil_imam`/`buku_imam` tersimpan jatuh
+    ke susunan pertama secara aman (`PreferensiSusunan.idAktif`).
+  - Web: chip "Imam", `KUNCI_IMAM`, pemuatan `tahlil_imam.json`, dan lencana dihapus dari
+    `aplikasi.js`; deskripsi `index.html` & manifest kini dua susunan.
+
+### Ditambah
+- **Menu Tahlil di Beranda (Android)**: ketukan ubin Tahlil kini memunculkan dialog pilihan
+  **Ringkas (16 bagian) / Lengkap (32 bagian)** (permintaan pengguna, 2026-12-13) — rute
+  baru `tahlil/{susunan}` (`Routes.tahlil`) membuka layar bacaan dengan susunan terpilih
+  lewat `TahlilViewModel.pilihAwal`. Daftar Arwah berpindah jangkar ke kartu
+  `ta_tawassul_arwah` (panel pengingat di `ta_doa_pahala`/`ta_rk_doa`/`ta_doa_ahlulqubur`)
+  di kedua platform, menggantikan `bi_04`/`bi_20`/`bi_21` yang telah dihapus.
+
 ## [1.20.0] - 2026-12-12
 
 ### Ditambah

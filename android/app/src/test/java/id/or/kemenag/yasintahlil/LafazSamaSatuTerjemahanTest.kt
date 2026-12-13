@@ -25,18 +25,15 @@ import java.io.File
  * menyimpang karena itu tertangkap tanpa perlu didaftar di sini — persis seperti penjaga layar pada
  * `UkuranBacaanModeBacaTest` yang menemukan layarnya dari sumber.
  *
- * Pengecualian tunggal: entri berpenanda `ragam_dokumen: true` (kini: 22 bagian `bi_*` susunan
- * "Buku Imam"). Penanda itu BUKAN izin untuk salinan yang menyimpang dari satu sumber yang sama —
+ * Pengecualian tunggal: entri berpenanda `ragam_dokumen: true` (dulunya 22 bagian `bi_*`
+ * susunan "Buku Imam" — susunan itu dihapus atas permintaan pengguna 2026-12-13, kini
+ * bundel tidak lagi memuat satu pun). Mekanisme penandanya TETAP dipertahankan: bila kelak
+ * ada lagi entri dari dokumen sumber lain yang harakat/transliterasinya memang berbeda
+ * dari salinan satu sumber, penanda itu tetap satu-satunya jalurnya. Penanda itu BUKAN
+ * izin untuk salinan yang menyimpang dari satu sumber yang sama —
  * ia menyatakan bahwa lafaz itu tercatat di **dokumen sumber lain** dengan harakat dan
- * transliterasinya sendiri (dokumen jamaah "Tahlil dan doa IMAM": takbir menyatu di
- * bagian surat, tanpa terjemahan; sejak 2026-10-19 harakatnya dilengkapi dan transliterasinya
- * disederhanakan polos atas permintaan pengguna — tetap bacaan dokumen, bukan salinan NU Online).
- * Bedanya dengan ejaan NU Online memang disengaja dan justru inti
- * permintaan pengguna (2026-10-19): bacaan harus mengikuti dokumen. Tanpa penanda, lafaz tahlil dan
- * dua tasbih ditolak sebagai "dibaca/diterjemahkan berbeda" — padahal yang diperbandingkan bukan
- * dua salinan satu sumber, melainkan dua dokumen sumber. Penanda hanya sah untuk dokumen yang
- * sumbernya berbeda; pasangan adzan×iqomah dan doa mayit TETAP dipindai karena salinannya satu
- * sumber.
+ * transliterasinya sendiri. Pasangan adzan×iqomah dan doa mayit TETAP dipindai karena
+ * salinannya satu sumber.
  */
 class LafazSamaSatuTerjemahanTest {
 
@@ -144,11 +141,13 @@ class LafazSamaSatuTerjemahanTest {
     /**
      * Pengecualian `ragam_dokumen` benar-benar menggigit — dua arah.
      *
-     * Tanpa pengecualian yang berjalan, lafaz Buku Imam ikut terpidakan dan CI merah (sudah
-     * terjadi). Tanpa penanda di bundel, pengecualian jadi tak teruji: pemindaiannya hijau karena
-     * tidak menemukan apa pun yang dikecualikan, dan salinan yang menyimpang suatu saat dapat
-     * lolos dengan penanda yang sama. Karena itu keduanya dipaku: tidak ada entri `bi_*` di
-     * pemindaian, dan penandanya masih ada 22 di bundel.
+     * Tanpa pengecualian yang berjalan, lafaz dokumen lain ikut terpidana dan CI merah. Tanpa
+     * penanda di bundel, pengecualian jadi tak teruji: pemindaiannya hijau karena tidak
+     * menemukan apa pun yang dikecualikan, dan salinan yang menyimpang suatu saat dapat
+     * lolos dengan penanda yang sama. Karena itu dua arahnya tetap dipaku, kini pada kenyataan
+     * bundel terkini: susunan Buku Imam dihapus (permintaan pengguna 2026-12-13) sehingga
+     * penandanya memang kosong — nol penanda yang tidak disengaja harus tetap terdeteksi,
+     * dan begitu kelak ada lagi entri `ragam_dokumen`, pengecualiannya tetap teruji.
      */
     @Test
     fun ragamDokumenDikecualikanDanPenandanyaMasihDipakai() {
@@ -160,7 +159,7 @@ class LafazSamaSatuTerjemahanTest {
         assertEquals(
             "penanda ragam_dokumen berubah jumlahnya di bundel — pengecualian ini menjadi " +
                 "tak teruji tanpa pengguna yang tercatat",
-            22, penanda,
+            0, penanda,
         )
     }
 

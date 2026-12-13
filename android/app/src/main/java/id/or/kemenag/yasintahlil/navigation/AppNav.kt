@@ -127,6 +127,13 @@ fun AppNav(pendingRoute: String? = null, onRouteConsumed: () -> Unit = {}) {
                 composable(Routes.SETTINGS) { SettingsScreen { nav.navigate(it) } }
                 composable(Routes.YASIN) { YasinScreen(go = { nav.navigate(it) }) }
                 composable(Routes.TAHLIL) { TahlilScreen(go = { nav.navigate(it) }) }
+                // Menu Ringkas/Lengkap dari Beranda (2026-12-13): rute berargumen memilih
+                // susunannya; nilai kosong berarti "pakai tersimpan" (menu lama tanpa pilihan).
+                composable("${Routes.TAHLIL}/{susunan}",
+                    arguments = listOf(navArgument("susunan") { type = NavType.StringType })) {
+                    TahlilScreen(go = { nav.navigate(it) },
+                        susunanAwal = it.arguments?.getString("susunan").orEmpty())
+                }
                 composable(Routes.SHOLAT) { SholatScreen { nav.navigate(it) } }
                 composable("${Routes.SHOLAT_DETAIL}/{id}",
                     arguments = listOf(navArgument("id") { type = NavType.StringType })) {

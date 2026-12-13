@@ -79,14 +79,6 @@ data class DzikirItem(
     val kategori: String = "",
 )
 
-/**
- * Satu entri Mode Imam Tahlil (`tahlil_imam.json`): aba singkat, **siapa yang membaca**, dan
- * keterangannya — untuk lencana pada kartu bagian ketika mode Imam dipilih. Bacaannya tetap
- * susunan Lengkap; berkas ini tidak memuat lafaz apa pun.
- */
-data class TahlilImamAba(
-    val aba: String, val siapa: String, val ket: String,
-)
 data class DzikirGroup(val id: String, val judul: String, val items: List<DzikirItem>)
 
 data class AdzanLafaz(

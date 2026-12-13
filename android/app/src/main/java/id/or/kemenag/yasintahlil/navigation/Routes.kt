@@ -7,6 +7,13 @@ object Routes {
     const val SETTINGS = "settings"
     const val YASIN = "yasin"
     const val TAHLIL = "tahlil"
+    /**
+     * Rute layar Tahlil dengan susunan terpilih, mis. `tahlil/ta_ringkas` — tujuan menu
+     * Ringkas/Lengkap di Beranda (permintaan pengguna, 2026-12-13). Id kosong/null tetap
+     * memakai susunan tersimpan; nilai yang tak dikenal bundel jatuh ke susunan pertama
+     * oleh `PreferensiSusunan.idAktif`.
+     */
+    fun tahlil(susunan: String): String = if (susunan.isBlank()) TAHLIL else "$TAHLIL/$susunan"
     const val SHOLAT = "sholat"
     const val SHOLAT_DETAIL = "sholat_detail"
     const val WUDHU = "sholat/wudhu"

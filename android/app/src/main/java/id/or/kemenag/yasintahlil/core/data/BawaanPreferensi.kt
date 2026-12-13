@@ -112,13 +112,10 @@ object BawaanPreferensi {
     const val SUSUNAN_SAYA = ""
     const val SUSUNAN_TAHLIL_DIPILIH = ""
 
-    /** Mode Imam Tahlil mati selama pengguna belum memilih chip "Imam" di layar Tahlil. */
-    const val MODE_IMAM = false
-
     /**
      * Daftar Arwah kosong selama pengguna belum menambahkan nama (lihat `Store.ARWAH`). Nama
      * arwah adalah data pengguna sendiri — bukan teks bundel — sehingga bawaannya memang kosong:
-     * kartu Bagian 4 Buku Imam menampilkan petunjuknya, bukan nama karangan aplikasi.
+     * kartu tawassul arwah menampilkan petunjuknya, bukan nama karangan aplikasi.
      */
     const val DAFTAR_ARWAH = ""
 

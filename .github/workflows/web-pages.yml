@@ -12,7 +12,6 @@ on:
       - "web/**"
       - "android/app/src/main/assets/content/tahlil.json"
       - "android/app/src/main/assets/content/tahlil_full.json"
-      - "android/app/src/main/assets/content/tahlil_imam.json"
       - "tools/sinkron_web.py"
       - ".github/workflows/web-pages.yml"
   workflow_dispatch:

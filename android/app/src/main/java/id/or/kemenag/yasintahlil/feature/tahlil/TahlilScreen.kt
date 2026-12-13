@@ -43,31 +43,27 @@ import id.or.kemenag.yasintahlil.navigation.Routes
  * dan penandaan bagian lewat aksi pada kartunya. Kepala layar kini hanya satu baris — judul,
  * lalu ikon Atur susunan dan layar penuh di kiri ikon Info.
  *
- * Tiga susunan dapat langsung dipilih dari baris chip di kepala layar ini: dua versi Tahlil
+ * Dua susunan dapat langsung dipilih dari baris chip di kepala layar ini: versi Tahlil
  * & Doa dari Kitab Tahlil Lengkap Malam Jumat via Tahlil-App — Ringkas (16 bagian) dan
  * Lengkap (32 bagian), diambil apa adanya dari bundel web Tahlil-App (permintaan pengguna,
- * 2026-12-12), ditambah "Buku Imam" —
- * rangkaian buku panduan imam milik jamaah (22 bagian) yang teksnya dari dokumen
- * "Tahlil dan doa IMAM": semula id bagian-lah yang disamakan dengan Lengkap,
- * tetapi Latin gaya NU dan takbir antar surat yang berdiri sendiri membuat bacaannya tidak
- * sesuai buku (keluhan pengguna, 2026-10-19) — kini 22 bagian khusus `bi_*` dengan teks
- * dokumen yang harakatnya dilengkapi dan transliterasi Latinnya disederhanakan polos,
- * tanpa gaya ilmiah NU (permintaan pengguna, 2026-10-19), tanpa terjemahan sebab dokumen
- * tak menyertakannya. Seluruh
+ * 2026-12-12). Susunan "Buku Imam" beserta Mode Imam-nya dihapus atas permintaan pengguna
+ * (2026-12-13); beranda kini menampilkan menu Ringkas/Lengkap saat Tahlil diketuk.
+ * Seluruh
  * susunan (termasuk "Susunan saya") tetap dapat dilihat dari Pengaturan dan penyusunnya lewat
  * ikon Tune. Keterangan susunan — nama susunan, catatan tradisi, sumber sampai sunnah.com —
  * tinggal di layar keterangan lewat ikon Info.
- *
- * Mode Imam (chip "Imam") kini membaca susunan Buku Imam — bukan lagi susunan Lengkap NU
- * (permintaan pengguna, 2026-10-19): bacaan imam persis buku jamaah itu, lencana siapa yang
- * membaca (Bersama/Imam/Sendiri-sendiri) ditambahkan per kartu dari `tahlil_imam.json`.
- * Chip "Teks besar" di baris yang sama dihapus lebih dahulu (permintaan pengguna, 2026-10-16):
- * ukuran bacaan cukup diatur dari Pengaturan dan mode layar penuh, bukan pilihan ketiga yang
- * menumpuk di sini.
  */
 @Composable
-fun TahlilScreen(go: (String) -> Unit = {}, vm: TahlilViewModel = hiltViewModel()) {
+fun TahlilScreen(
+    go: (String) -> Unit = {},
+    vm: TahlilViewModel = hiltViewModel(),
+    /** Susunan yang dipilih menu Beranda (Ringkas/Lengkap); kosong = pakai tersimpan. */
+    susunanAwal: String = "",
+) {
     val s by vm.state.collectAsStateWithLifecycle()
+    // Terapkan pilihan menu Beranda SEKALI sebelum render pertama: dipanggil di sini (bukan
+    // LaunchedEffect) supaya tidak ada satu frame pun sempat memakai susunan lama.
+    if (susunanAwal.isNotBlank()) vm.pilihAwal(susunanAwal)
     val repo = rememberRepo()
     val store = rememberStore()
     // rememberSaveable: pilihan tampilan (layar penuh, panel susunan) tidak hilang saat layar
@@ -130,29 +126,19 @@ fun TahlilScreen(go: (String) -> Unit = {}, vm: TahlilViewModel = hiltViewModel(
                 TombolInfo { go(Routes.keterangan("tahlil")) }
             }
             BarisChip {
-                // Pemilih versi tahlil — tiga id susunan dari berkas konten (`tahlil.json`):
-                // dua versi Tahlil-App (Kitab Tahlil Lengkap Malam Jumat; permintaan pengguna
-                // 2026-12-12) dan "Buku Imam" (22 bagian khusus `bi_*` yang teksnya
-                // dokumen jamaah — harakat dilengkapi, Latin polos), bukan susunan karangan:
-                // bila bundelnya diganti, chip
+                // Pemilih versi tahlil — dua id susunan dari berkas konten (`tahlil.json`):
+                // versi Tahlil-App (Kitab Tahlil Lengkap Malam Jumat; permintaan pengguna
+                // 2026-12-12), bukan susunan karangan: bila bundelnya diganti, chip
                 // yang tak dikenal tidak digambar dan pilihan tinggal yang sah. Bila "Susunan
                 // saya" yang aktif, chip ini libur terpilih — penyusunnya tetap lewat ikon Tune.
-                listOf("ta_ringkas" to "Ringkas", "ta_lengkap" to "Lengkap",
-                    "buku_imam" to "Buku Imam")
+                // "Buku Imam" dihapus bersama Mode Imam (permintaan pengguna, 2026-12-13).
+                listOf("ta_ringkas" to "Ringkas", "ta_lengkap" to "Lengkap")
                     .forEach { (id, label) ->
                         if (s.susunan.any { it.id == id }) {
-                            // Terpilih mengikuti susunanId apa adanya — termasuk saat Mode Imam
-                            // menyala, ketika susunan dasarnya memang Buku Imam (lihat ViewModel).
                             FilterChip(s.susunanId == id,
                                 { vm.setSusunan(id) }, { Text(label) })
                         }
                     }
-                // Mode Imam — bacaannya kini susunan Buku Imam (dokumen jamaah), bukan lagi
-                // Lengkap NU Online (permintaan pengguna, 2026-10-19); yang bertambah hanya
-                // lencana siapa yang membaca tiap bagian (kartunya sendiri), sehingga makmum
-                // tahu bagian mana yang dibaca bersama. Keterangannya lewat ikon Info di
-                // kepala layar.
-                FilterChip(s.modeImam, { vm.setModeImam(!s.modeImam) }, { Text("Imam") })
             }
         } else {
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.End) {
@@ -178,9 +164,6 @@ fun TahlilScreen(go: (String) -> Unit = {}, vm: TahlilViewModel = hiltViewModel(
                 style = MaterialTheme.typography.labelMedium,
                 color = MaterialTheme.colorScheme.primary)
         }
-        // Peta pembagi Mode Imam (id bagian → siapa membaca) dibaca sekali dari bundel — statis
-        // selama layar hidup; bila berkasnya tak terbaca, peta kosong dan lencananya tidak tampil.
-        val imam = remember { repo.tahlilImam() }
         // Mode baca jarak jauh — "Layar penuh" — menaikkan ukuran Arab lewat aturan bersama yang
         // sama dengan layar Ghaib, Jenazah, Iqomah, Yasin, dan Dzikir. Chip "Teks besar" yang dahulu
         // ikut menaikkan ukuran dihapus (permintaan pengguna, 2026-10-16); ukuran lazimnya diatur
@@ -200,7 +183,6 @@ fun TahlilScreen(go: (String) -> Unit = {}, vm: TahlilViewModel = hiltViewModel(
                         s.showLatin, s.showTrans, UkuranBacaan.arabBacaJauh(s.arabSize, bacaJauh),
                         ulangi = it.ulangi, sumber = it.sumber,
                         showArab = s.showArab, kategori = it.kategori,
-                        lencanaKanan = if (s.modeImam) imam[it.id]?.siapa.orEmpty() else "",
                         aksiEkstra = listOf(
                             AksiBacaan(
                                 if (i == s.idx) "✓ Penanda terakhir dibaca" else "Tandai terakhir dibaca",
@@ -208,14 +190,16 @@ fun TahlilScreen(go: (String) -> Unit = {}, vm: TahlilViewModel = hiltViewModel(
                             ) { vm.jumpTo(i) },
                         ),
                     )
-                // Daftar Arwah — data pengguna, bukan teks bundel: buku menulis titik-titik pada
-                // Bagian 4 (tempat imam menyebut nama arwah yang dituju) dan aplikasi menyediakan
-                // tempatnya; lafaz bacaan di atas tetap persis buku. Panel pengingat yang sama
-                // tampil di kartu doa 20/21, titik di mana banyak majelis biasa menyebut nama.
-                if (it.id == "bi_04") {
+                // Daftar Arwah — data pengguna, bukan teks bundel: sumber menulis titik-titik
+                // pada tawassul arwah (tempat penyebutan nama arwah yang dituju) dan aplikasi
+                // menyediakan tempatnya; lafaz bacaan di atas tetap persis sumbernya. Panel
+                // pengingat yang sama tampil di kartu doa pahala (Ringkas memakai wirid/doa
+                // versi ringkasnya), titik di mana banyak majelis biasa menyebut nama.
+                if (it.id == "ta_tawassul_arwah") {
                     KartuDaftarArwah(s.arwah, onTambah = vm::tambahArwah, onHapus = vm::hapusArwah)
                 }
-                if ((it.id == "bi_20" || it.id == "bi_21") && s.arwah.isNotEmpty()) {
+                if ((it.id == "ta_doa_pahala" || it.id == "ta_rk_doa" || it.id == "ta_doa_ahlulqubur")
+                    && s.arwah.isNotEmpty()) {
                     PanelPengingatArwah(s.arwah)
                 }
             }
