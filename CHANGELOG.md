@@ -5,8 +5,12 @@ Versi mengikuti [Semantic Versioning](https://semver.org/lang/id/).
 
 ## [Unreleased]
 
+## [1.22.1] - 2026-12-13
+
 ### Diubah
 - **Frasa atribusi "Tahlil-App — Kitab Tahlil Lengkap (Malam Jumat)" dihapus dari seluruh teks aplikasi** (permintaan pengguna, 2026-12-13: *"hapus semua kata Tahlil-App — Kitab Tahlil Lengkap (Malam Jumat)"*). Bersih dari: `sumber` tiap bagian tahlil (37 entri kini cukup "Tahlil" + catatan bloknya), `sumber` kedua susunan, `catatan_tradisi`, `edisi`, `sumber_umum` di `tahlil.json`/`tahlil_full.json` (Android + web); subjudul layar pilihan Tahlil; keterangan layar Sumber Konten; meta description web. Asal-usul tetap tercatat di `docs/CONTENT_SOURCES.md` sebagai jejak internal, dan komentar kode penyebut porting (pengaturan.js, gaya.css) dinetralkan menjadi "aplikasi sumber".
+
+**Rilis otomatis** dari commit `c51a70d2cec7ff3d50f2416eaf1583e7eab31f2a`: seluruh pipeline push `main` (CI lint+unit+build, E2E emulator, workflow-lint) telah lulus sebelum versi dinaikkan. Versi dan changelog ditulis oleh `tools/naik_versi.py` melalui `.github/workflows/auto-release.yml`; catatan lengkap perubahan dihasilkan otomatis pada GitHub Release tag `v1.22.1`.
 
 ## [1.22.0] - 2026-12-13
 
