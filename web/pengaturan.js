@@ -1,12 +1,12 @@
-/* MIHRAB Web — Pengaturan & mesin teks Arab (port dari Tahlil-App).
+/* MIHRAB Web — Pengaturan & mesin teks Arab (port dari aplikasi sumbernya).
  *
- * Sistem pengaturan ini diporting dari SecretArrow/Tahlil-App atas permintaan pengguna
+ * Sistem pengaturan ini diporting dari aplikasi sumber atas permintaan pengguna
  * (2026-12-12): toggle tampilan (Arab/Latin/Terjemahan), koma pada teks Arab, koma = baris
  * baru, warnai kata Arab, tajwid, warnai waqaf, gulir otomatis (terus-menerus / per blok),
  * pilihan 6 font Arab, mode tebal, slider tipografi (ukuran, jarak antarbaris, antarkalimat,
  * antarkata, antar huruf), perataan (smart/kanan/justify/tengah), dan tema gelap/terang.
  *
- * Mesin teks Arab di bawah adalah port baris-per-baris dari versi Kotlin Tahlil-App
+ * Mesin teks Arab di bawah adalah port baris-per-baris dari versi Kotlin aplikasi sumber
  * (ArabicCommaUtil, ColorizeUtil, TajwidUtil, WaqafUtil, HamzaWashalUtil, AyahMarkUtil,
  * dan pipeline render ArabicText) — aturan deteksi TIDAK diubah, teks bacaan tidak pernah
  * dimodifikasi (hanya diberi warna/dipotong baris). Semua karakter Arab yang diproses berada
@@ -21,7 +21,7 @@
 const KUNCI_PENGATURAN = "tahlil_pengaturan";
 const KUNCI_FAB = "tahlil_autoscroll_fab";
 
-/** Nilai bawaan — sama dengan defaultDisplayToggles + defaultArabicSettings Tahlil-App. */
+/** Nilai bawaan — sama dengan aplikasi sumber. */
 const BAWAAN_PENGATURAN = {
   // Tampilan bacaan
   arab: true,
@@ -57,7 +57,7 @@ function simpanPengaturan() {
   localStorage.setItem(KUNCI_PENGATURAN, JSON.stringify(PENGATURAN));
 }
 
-/* Keluarga font per mode — label & deskripsi mengikuti Tahlil-App (Pengaturan Teks Arab). */
+/* Keluarga font per mode — label & deskripsi mengikuti aplikasi sumber (Pengaturan Teks Arab). */
 const MODE_FONT = {
   quran: {
     label: "Amiri Quran — Gaya Mushaf (Utsmani)",
@@ -93,7 +93,7 @@ const MODE_FONT = {
 
 const URUTAN_FONT = ["quran", "uthmani", "standard", "naskhi", "noto", "lateef"];
 
-/* ═══ 2. Mesin teks Arab — port baris-per-baris dari Tahlil-App ══════════════════════════ */
+/* ═══ 2. Mesin teks Arab — port baris-per-baris dari aplikasi sumber ══════════════════════════ */
 
 /* ---- 2a. Koma Arab (ArabicCommaUtil) ----------------------------------------------------- */
 
@@ -536,7 +536,7 @@ function tokenizeKata(teks) {
   return keluar;
 }
 
-/* ═══ 3. Pipeline render Arab → DOM (port pipeline ArabicText Tahlil-App) ════════════════ */
+/* ═══ 3. Pipeline render Arab → DOM (port pipeline ArabicText aplikasi sumber) ════════════════ */
 
 const RenderArab = (() => {
   const gelap = () => PENGATURAN.tema === "gelap";
@@ -721,7 +721,7 @@ const Panel = (() => {
     return e;
   }
 
-  /** Saklar (toggle) gaya Tahlil-App: ikon + judul + lencana status + keterangan. */
+  /** Saklar (toggle) gaya aplikasi sumber: ikon + judul + lencana status + keterangan. */
   function saklar(opsi) {
     const baris = buat("button", "pg-saklar" + (opsi.nilai() ? " nyala" : ""));
     baris.type = "button";
@@ -1074,7 +1074,7 @@ const Panel = (() => {
   return { buka: bukaPanel, tutup: tutupPanel, segarSemua };
 })();
 
-/* ═══ 6. Gulir otomatis (port AutoScroll Tahlil-App: terus-menerus / per blok + FAB) ═════ */
+/* ═══ 6. Gulir otomatis (port AutoScroll aplikasi sumber: terus-menerus / per blok + FAB) ═════ */
 
 const GulirOtomatis = (() => {
   let fab = null;
@@ -1082,7 +1082,7 @@ const GulirOtomatis = (() => {
   let putaran = 0;       // id putaran loop aktif — membatalkan loop lama saat berubah
   let dragOffset = { x: 0, y: 0 };
 
-  /** Percepatan px/dtk — formula Tahlil-App: 12 + kecepatan × 18. */
+  /** Percepatan px/dtk — formula aplikasi sumber: 12 + kecepatan × 18. */
   function pxPerDetik() { return 12 + PENGATURAN.autoscrollKecepatan * 18; }
   /** Jeda antar lompatan (blok): clamp(7000 / kecepatan, 700, 30000) ms. */
   function jedaBlokMs() {
@@ -1125,7 +1125,7 @@ const GulirOtomatis = (() => {
       else { sesi.aktif = true; sesi.jeda = false; mulai(); }
       perbaruiIkon();
     });
-    // Geser posisi FAB — tersimpan agar tetap di tempat pilihan pengguna (seperti Tahlil-App).
+    // Geser posisi FAB — tersimpan agar tetap di tempat pilihan pengguna (seperti aplikasi sumber).
     let mulaiX = 0, mulaiY = 0, geser = false;
     fab.addEventListener("pointerdown", (e) => {
       mulaiX = e.clientX - dragOffset.x; mulaiY = e.clientY - dragOffset.y; geser = false;

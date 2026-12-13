@@ -1,7 +1,7 @@
 {
  "modul": "tahlil",
  "sumber_url": "https://quran.nu.or.id/tahlil",
- "catatan_tradisi": "Susunan tahlil tersedia dalam dua pilihan: Ringkas (16 bagian) dan Lengkap (32 bagian) — keduanya dari Kitab Tahlil Lengkap Malam Jumat via Tahlil-App (permintaan pengguna 2026-12-12). Susunan tahlil lazim di Indonesia berbeda-beda menurut tradisi dan rujukan, sehingga keduanya bukan satu-satunya yang benar. Susunan Buku Imam dihapus atas permintaan pengguna (2026-12-13).",
+ "catatan_tradisi": "Susunan tahlil tersedia dalam dua pilihan: Ringkas (16 bagian) dan Lengkap (32 bagian). Susunan tahlil lazim di Indonesia berbeda-beda menurut tradisi dan rujukan, sehingga keduanya bukan satu-satunya yang benar. Susunan Buku Imam dihapus atas permintaan pengguna (2026-12-13).",
  "susunan": [
   {
    "id": "ta_lengkap",
@@ -40,7 +40,7 @@
     "ta_maulaya",
     "ta_salam_penutup"
    ],
-   "sumber": "Tahlil-App — Kitab Tahlil Lengkap (Malam Jumat): 32 seksi dari Pembuka hingga Salam Penutup, urutan persis sumbernya."
+   "sumber": "32 seksi dari Pembuka hingga Salam Penutup, urutan persis sumbernya."
   },
   {
    "id": "ta_ringkas",
@@ -63,8 +63,8 @@
     "ta_rk_doa",
     "ta_salam_penutup"
    ],
-   "sumber": "Tahlil-App — versi Ringkas 16 seksi: Pembuka → Istighfar → 4 tawassul (masing-masing ditutup Al-Fatihah) → Al-Ikhlas ×3 → Al-Falaq → An-Nas (ditutup lafal transisi) → Al-Fatihah → Al-Baqarah 1–5 → 163 → Ayat Kursi → Tahlil & Wirid → Doa Tahlil → Penutup."
+   "sumber": "Versi ringkas 16 seksi: Pembuka → Istighfar → 4 tawassul (masing-masing ditutup Al-Fatihah) → Al-Ikhlas ×3 → Al-Falaq → An-Nas (ditutup lafal transisi) → Al-Fatihah → Al-Baqarah 1–5 → 163 → Ayat Kursi → Tahlil & Wirid → Doa Tahlil → Penutup."
   }
  ],
- "edisi": "Tahlil & doa: Kitab Tahlil Lengkap (Malam Jumat) via Tahlil-App — teks Arab berharakat lengkap dengan tanda ayat mushaf, diambil apa adanya (permintaan pengguna 2026-12-12). Berkas rujukan Al-Qur'an yang tersisa di bundel (surah pendek & ayat Kursi) memakai MSI LPMQ Kemenag dengan terjemah Kemenag edisi 2019."
+ "edisi": "Tahlil & doa: teks Arab berharakat lengkap dengan tanda ayat mushaf, diambil apa adanya (permintaan pengguna, 2026-12-12). Berkas rujukan Al-Qur'an yang tersisa di bundel (surah pendek & ayat Kursi) memakai MSI LPMQ Kemenag dengan terjemah Kemenag edisi 2019."
 }

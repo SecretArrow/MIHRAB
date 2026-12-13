@@ -1,7 +1,7 @@
 @import url("fonts.css");
 /* MIHRAB Web — Tahlil & Doa Arwah. Tema terang/gelap, Arab RTL berharakat.
  *
- * Sistem pengaturan (2026-12-12) diporting dari Tahlil-App: tipografi Arab lewat CSS
+ * Sistem pengaturan (2026-12-12) diporting dari aplikasi sumber: tipografi Arab lewat CSS
  * variabel yang diatur web/pengaturan.js, warna tajwid/waqaf/hamza-wasal dan warna kata
  * (terang & gelap), panel pengaturan, dan FAB gulir otomatis. Nilai bawaan variabel di
  * bawah hanya cadangan — web/pengaturan.js selalu menimpanya saat halaman dibuka.
@@ -76,7 +76,7 @@ article {
 }
 .ulangi { color: var(--teks-lembut); font-size: 0.8rem; }
 
-/* ---- Bacaan Arab — tipografi diatur Pengaturan (Tahlil-App) ---- */
+/* ---- Bacaan Arab — tipografi diatur Pengaturan ---- */
 .arab {
   direction: rtl;
   text-align: right;
@@ -113,7 +113,7 @@ body.arab-tebal .arab { font-weight: 700; }
 .latin { font-style: italic; color: var(--latin-teks); margin: 6px 0; white-space: pre-line; }
 .terjemahan { color: var(--teks-lembut); margin: 6px 0 0; white-space: pre-line; }
 
-/* ---- Warna teks Arab: kata, tajwid, waqaf, hamza (terang & gelap, nilai Tahlil-App) ---- */
+/* ---- Warna teks Arab: kata, tajwid, waqaf, hamza (terang & gelap, nilai aplikasi sumber) ---- */
 .kata-a { color: #000000; }
 .kata-b { color: #011b45; }
 body.gelap .kata-a { color: #ffffff; }
@@ -170,7 +170,7 @@ details.sumber { margin-top: 8px; font-size: 0.75rem; color: var(--teks-lembut);
 body.gelap .galat { background: #3a1d18; color: #f2b3a9; }
 a { color: var(--hijau); }
 
-/* ---- FAB gulir otomatis (oranye, bisa digeser — ala Tahlil-App) ---- */
+/* ---- FAB gulir otomatis (oranye, bisa digeser) ---- */
 .fab-gulir {
   position: fixed;
   right: 26px;
@@ -236,7 +236,7 @@ body.gelap .fab-gulir { background: #ea580c; }
 }
 .pg-ket { margin: 2px 0 0; font-size: 0.75rem; color: var(--teks-lembut); line-height: 1.45; }
 
-/* Saklar ala Tahlil-App */
+/* Saklar gaya aplikasi sumber */
 .pg-saklar {
   display: flex; align-items: center; gap: 10px; width: 100%;
   text-align: left;

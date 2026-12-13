@@ -43,11 +43,10 @@ fun SumberScreen() {
             "Transliterasi Latin mengikuti pedoman transliterasi resmi yang sama dengan bundel.",
         ),
         "Tahlil & doa arwah" to listOf(
-            "Susunan Tahlil Ringkas (16 bagian) & Lengkap (32 bagian): Kitab Tahlil Lengkap " +
-                "(Malam Jumat) via Tahlil-App — diambil apa adanya dari bundel webnya " +
-                "(permintaan pengguna, 2026-12-12); lafaz berharakat dengan tanda ayat mushaf, " +
-                "latin, dan terjemahan lengkap per seksi. Susunan Buku Imam dan Mode Imam " +
-                "dihapus atas permintaan pengguna (2026-12-13).",
+            "Susunan Tahlil Ringkas (16 bagian) & Lengkap (32 bagian) — diambil apa adanya " +
+                "dari bundel webnya (permintaan pengguna, 2026-12-12); lafaz berharakat dengan " +
+                "tanda ayat mushaf, latin, dan terjemahan lengkap per seksi. Susunan Buku Imam " +
+                "dan Mode Imam dihapus atas permintaan pengguna (2026-12-13).",
             "Istighfar 3x (kelompok \"Doa memohon ampunan\"): HR Muslim 591 — " +
                 "${ContentValidator.SITUS_HADIS}.",
         ),

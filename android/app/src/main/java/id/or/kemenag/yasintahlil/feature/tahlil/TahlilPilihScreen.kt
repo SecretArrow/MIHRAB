@@ -59,7 +59,7 @@ fun TahlilPilihScreen(
             style = MaterialTheme.typography.titleLarge,
             modifier = Modifier.padding(top = 18.dp, bottom = 4.dp))
         Text(
-            "Keduanya dari Kitab Tahlil Lengkap (Malam Jumat) via Tahlil-App.",
+            "Ringkas untuk majelis singkat, Lengkap untuk malam Jumat.",
             style = MaterialTheme.typography.labelMedium,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
         )

@@ -12,7 +12,7 @@
 const KUNCI_SUSUNAN = "tahlil_susunan";
 const KUNCI_ARWAH = "daftar_arwah";
 
-/** Kartu tempat Daftar Arwah menempel — tawassul arwah Tahlil-App yang memuat slot
+/** Kartu tempat Daftar Arwah menempel — tawassul arwah yang memuat slot
  *  "rûhi ______" (tempat menyebut nama), ditambah panel pengingat pada kartu doa.
  *  Buku Imam (bi_*) dihapus atas permintaan pengguna (2026-12-13). */
 const ID_ARWAH_UTAMA = ["ta_tawassul_arwah"];
@@ -126,7 +126,7 @@ function render() {
     atas.appendChild(el("h2", null, `${i + 1} — ${it.judul}`));
     if (it.ulangi > 1) atas.appendChild(el("span", "ulangi", `(${it.ulangi}x)`));
     kartu.appendChild(atas);
-    // Tampilan bacaan mengikuti Pengaturan (Tahlil-App): Arab dirender mesin Tahlil-App
+    // Tampilan bacaan mengikuti Pengaturan: Arab dirender mesin bundel
     // (tanda ayat, koma = baris, warna kata/tajwid/waqaf), Latin & terjemahan bisa
     // disembunyikan. Pengaturan tersimpan di peramban — data pengguna, bukan teks bundel.
     if (it.arab) {

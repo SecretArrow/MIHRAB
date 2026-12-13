@@ -43,11 +43,12 @@ import id.or.kemenag.yasintahlil.navigation.Routes
  * dan penandaan bagian lewat aksi pada kartunya. Kepala layar kini hanya satu baris — judul,
  * lalu ikon Atur susunan dan layar penuh di kiri ikon Info.
  *
- * Dua susunan dapat langsung dipilih dari baris chip di kepala layar ini: versi Tahlil
- * & Doa dari Kitab Tahlil Lengkap Malam Jumat via Tahlil-App — Ringkas (16 bagian) dan
- * Lengkap (32 bagian), diambil apa adanya dari bundel web Tahlil-App (permintaan pengguna,
- * 2026-12-12). Susunan "Buku Imam" beserta Mode Imam-nya dihapus atas permintaan pengguna
- * (2026-12-13); beranda kini menampilkan menu Ringkas/Lengkap saat Tahlil diketuk.
+ * Dua susunan dapat langsung dipilih dari baris chip di kepala layar ini — Ringkas (16
+ * bagian) dan Lengkap (32 bagian), diambil apa adanya dari sumbernya (permintaan pengguna,
+ * 2026-12-12; frasa atribusi sumber dibersihkan dari aplikasi atas permintaan
+ * 2026-12-13 — asal-usulnya tercatat di docs/CONTENT_SOURCES.md). Susunan "Buku Imam"
+ * beserta Mode Imam-nya dihapus atas permintaan pengguna (2026-12-13); beranda kini
+ * membuka layar pilihan susunan saat Tahlil diketuk.
  * Seluruh
  * susunan (termasuk "Susunan saya") tetap dapat dilihat dari Pengaturan dan penyusunnya lewat
  * ikon Tune. Keterangan susunan — nama susunan, catatan tradisi, sumber sampai sunnah.com —
@@ -126,12 +127,12 @@ fun TahlilScreen(
                 TombolInfo { go(Routes.keterangan("tahlil")) }
             }
             BarisChip {
-                // Pemilih versi tahlil — dua id susunan dari berkas konten (`tahlil.json`):
-                // versi Tahlil-App (Kitab Tahlil Lengkap Malam Jumat; permintaan pengguna
-                // 2026-12-12), bukan susunan karangan: bila bundelnya diganti, chip
-                // yang tak dikenal tidak digambar dan pilihan tinggal yang sah. Bila "Susunan
-                // saya" yang aktif, chip ini libur terpilih — penyusunnya tetap lewat ikon Tune.
-                // "Buku Imam" dihapus bersama Mode Imam (permintaan pengguna, 2026-12-13).
+                // Pemilih versi tahlil — dua id susunan dari berkas konten (`tahlil.json`),
+                // bukan susunan karangan (permintaan pengguna, 2026-12-12): bila bundelnya
+                // diganti, chip yang tak dikenal tidak digambar dan pilihan tinggal yang sah.
+                // Bila "Susunan saya" yang aktif, chip ini libur terpilih — penyusunnya tetap
+                // lewat ikon Tune. "Buku Imam" dihapus bersama Mode Imam (permintaan
+                // pengguna, 2026-12-13).
                 listOf("ta_ringkas" to "Ringkas", "ta_lengkap" to "Lengkap")
                     .forEach { (id, label) ->
                         if (s.susunan.any { it.id == id }) {
