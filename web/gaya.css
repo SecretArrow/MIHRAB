@@ -76,6 +76,41 @@ article {
 }
 .ulangi { color: var(--teks-lembut); font-size: 0.8rem; }
 
+/* ---- Tombol Tasbih melayang (permintaan pengguna 2026-12-13) ----
+ * Tombol bundar menempel pojok kanan-bawah kartu bacaan berulang: tap = +1 sampai target,
+ * tahan >3 dtk = reset, tahan >5 dtk = hilang. "Melayang" = absolute di atas kartu,
+ * tidak memakan tempat isi kartu. */
+article { position: relative; }
+.tasbih {
+  position: absolute;
+  right: 10px;
+  bottom: 10px;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  border: 2px solid var(--hijau);
+  background: var(--krem);
+  color: var(--hijau-tua);
+  font-size: 0.78rem;
+  font-weight: 600;
+  line-height: 1.1;
+  padding: 0;
+  cursor: pointer;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.22);
+  touch-action: none; /* sentuh lama tak boleh memicu gulir/zoom peramban */
+  user-select: none;
+  -webkit-user-select: none;
+  z-index: 5;
+}
+.tasbih:active, .tasbih.menahan { transform: scale(0.94); box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3); }
+.tasbih.selesai {
+  background: var(--hijau);
+  border-color: var(--hijau-tua);
+  color: #fff;
+}
+body.gelap .tasbih { background: #123643; border-color: var(--emas); color: var(--krem); }
+body.gelap .tasbih.selesai { background: var(--hijau); color: #fff; }
+
 /* ---- Bacaan Arab — tipografi diatur Pengaturan ---- */
 .arab {
   direction: rtl;

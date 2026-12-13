@@ -107,6 +107,9 @@ fun SettingsScreen(go: (String) -> Unit = {}) {
     // Tasbih layar ini; layar Tasbih hanya membaca Store-nya dan melaksanakannya.
     var umbalTasbih by remember { mutableStateOf(UmpanBalikTasbih.BAWAAN) }
     var volBeepTasbih by remember { mutableStateOf(UmpanBalikTasbih.VOL_BAWAAN) }
+    // Tombol Tasbih melayang (permintaan pengguna 2026-12-13): saklarnya di sini, pelaksanaannya
+    // di BacaanCard (tiap kartu bacaan berulang), bawaannya nyala — "selalu muncul dan mengambang".
+    var tasbihMelayang by remember { mutableStateOf(BawaanPreferensi.TASBIH_MELAYANG) }
     // Susunan tahlil yang boleh dipilih dan yang sedang aktif — dibaca dari bundel konten plus
     // "Susunan saya" bila pengguna pernah menyusunnya di modul Tahlil.
     var susunanTersedia by remember { mutableStateOf<List<TahlilSusunan>>(emptyList()) }
@@ -146,6 +149,7 @@ fun SettingsScreen(go: (String) -> Unit = {}) {
             store.get(Store.TASBIH_UMBAL, UmpanBalikTasbih.BAWAAN))
         volBeepTasbih = UmpanBalikTasbih.volume(
             store.get(Store.TASBIH_BEEP_VOL, UmpanBalikTasbih.VOL_BAWAAN))
+        tasbihMelayang = store.get(Store.TASBIH_MELAYANG, BawaanPreferensi.TASBIH_MELAYANG)
         val daftarSusunan = PreferensiSusunan.tersedia(
             repo.tahlilSusunan(),
             PreferensiSusunan.susunanSaya(
@@ -329,6 +333,14 @@ fun SettingsScreen(go: (String) -> Unit = {}) {
         // dan melaksanakannya (aturan "satu pengaturan satu rumah", dijaga PengaturanTerpusatTest).
         BagianJudul("Tasbih")
         KartuGrup {
+            BarisSaklar(
+                "Tombol Tasbih melayang",
+                "Tombol bundar mengambang di kartu bacaan berulang (7x, 11x, 100x…): tap = " +
+                    "+1 sampai target tercapai; tahan >3 detik = reset ke 0; tahan >5 detik = " +
+                    "tombol menghilang. Menyalakan kembali juga mengembalikan tombol yang " +
+                    "pernah dihilangkan.",
+                tasbihMelayang,
+            ) { tasbihMelayang = it; scope.launch { store.set(Store.TASBIH_MELAYANG, tasbihMelayang) } }
             KolomPreferensi(
                 "Umpan balik ketukan",
                 "Tanda tiap ketukan di layar Tasbih — getar singkat, bunyi beep, atau diam " +

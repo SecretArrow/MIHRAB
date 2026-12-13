@@ -24,6 +24,11 @@ const keadaan = {
   susunan: [],
   bagian: [],
   rujukan: {},
+  // Tombol Tasbih melayang (permintaan pengguna 2026-12-13): hitungan per bagian id, plus
+  // daftar bagian yang tombolnya dihilangkan lewat tahan >5 detik. Keduanya data pengguna
+  // di peramban (bukan teks bundel) — tapi sengaja tak dibuat persisten: menutup laman
+  // berarti majelis selesai, hitungan lama menyesatkan lebih sering daripada membantu.
+  tasbih: { hitung: {}, hilang: {} },
 };
 
 function simpan() {
@@ -150,8 +155,65 @@ function render() {
     if (ID_ARWAH_DOA.includes(it.id) && keadaan.arwah.length > 0) {
       kartu.appendChild(panelArwah());
     }
+    if (typeof buatTasbih === "function" && it.ulangi > 1) {
+      const tombol = buatTasbih(it);
+      if (tombol) kartu.appendChild(tombol);
+    }
     wadah.appendChild(kartu);
   });
+}
+
+/* ---------- Tombol Tasbih melayang (permintaan pengguna, 2026-12-13) ----------
+ * Pada kartu bacaan berulang (7x, 11x, 100x…): tombol bundar mengambang di pojok
+ * kanan-bawah kartu. Tap/klik = +1 sampai target tercapai; tahan >3 detik = reset ke 0;
+ * tahan >5 detik = tombol menghilang (kembali bila preferensi dinyalakan ulang di
+ * Pengaturan — "Muncul"/hilang per kartu tak dipersistenkan).
+ * Logika ambang mengikuti TasbihMelayang.kt di Android (3f/5f) agar perilaku sama.
+ */
+const TASBIH_RESET_DETIK = 3;
+const TASBIH_HILANG_DETIK = 5;
+
+function buatTasbih(b) {
+  const nyala = typeof PENGATURAN !== "undefined" ? !!PENGATURAN.tasbihMelayang : true;
+  if (!nyala || keadaan.tasbih.hilang[b.id]) return null;
+  const tombol = el("button", "tasbih");
+  const hitungan = () => keadaan.tasbih.hitung[b.id] || 0;
+  const target = b.ulangi;
+  const gambar = () => {
+    tombol.textContent = hitungan() >= target
+      ? `✓ ${target}/${target}` : `${hitungan()}/${target}`;
+    tombol.classList.toggle("selesai", hitungan() >= target);
+  };
+  // Dua pengukur waktu: mulaiTekan dipasang pada pointerdown; pelepasan (pointerup/leave)
+  // memilih aksi berdasar lamanya — jalan di mouse & sentuhan, tanpa penggeseran.
+  let mulaiTekan = 0;
+  const tekan = (e) => { mulaiTekan = Date.now(); tombol.classList.add("menahan"); };
+  const lepas = (e) => {
+    if (!mulaiTekan) return;
+    tombol.classList.remove("menahan");
+    const detik = (Date.now() - mulaiTekan) / 1000;
+    mulaiTekan = 0;
+    if (detik >= TASBIH_HILANG_DETIK) {
+      keadaan.tasbih.hilang[b.id] = true; // menghilang — sampai preferensi dinyalakan ulang
+      tombol.remove();
+      return;
+    }
+    if (detik >= TASBIH_RESET_DETIK) {
+      keadaan.tasbih.hitung[b.id] = 0; // reset dari 0
+    } else if (hitungan() < target) {
+      keadaan.tasbih.hitung[b.id] = hitungan() + 1; // +1 sampai target
+    }
+    gambar();
+  };
+  // cegah menu/konteks klik-kanan & pemblokir default sentuh lama:
+  tombol.addEventListener("contextmenu", (e) => e.preventDefault());
+  tombol.addEventListener("pointerdown", tekan);
+  tombol.addEventListener("pointerup", lepas);
+  tombol.addEventListener("pointerleave", lepas); // jari geser keluar tombol: perlakukan lepas
+  tombol.setAttribute("aria-label",
+    `Tasbih ${b.judul}: tap menambah, tahan 3 detik mereset, tahan 5 detik menghilang`);
+  gambar();
+  return tombol;
 }
 
 function itemsAktif() {
@@ -277,5 +339,8 @@ async function selesaikanRujukan() {
     }
   }
 }
+
+window.render = render; // dipakai RenderSelesai() di pengaturan.js — render ulang penuh
+                           // setelah preferensi tampilan berubah (sekarang termasuk tombol tasbih).
 
 mulai();

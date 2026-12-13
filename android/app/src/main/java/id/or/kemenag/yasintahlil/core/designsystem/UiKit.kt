@@ -1,5 +1,7 @@
 package id.or.kemenag.yasintahlil.core.designsystem
 
+import id.or.kemenag.yasintahlil.core.util.TasbihMelayang
+
 import android.content.ClipData
 import android.content.ClipboardManager
 import android.content.Context
@@ -9,8 +11,12 @@ import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.combinedClickable
+import androidx.compose.foundation.gestures.awaitEachGesture
+import androidx.compose.foundation.gestures.awaitFirstDown
+import androidx.compose.foundation.gestures.waitForUpOrCancellation
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -54,7 +60,14 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.scale
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.offset
+import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.graphics.toArgb
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalLayoutDirection
@@ -65,6 +78,7 @@ import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import id.or.kemenag.yasintahlil.core.audio.TtsBacakan
 import id.or.kemenag.yasintahlil.core.data.ContentRepo
+import id.or.kemenag.yasintahlil.core.data.BawaanPreferensi
 import id.or.kemenag.yasintahlil.core.data.Store
 import id.or.kemenag.yasintahlil.core.data.SumberKategori
 import id.or.kemenag.yasintahlil.core.util.BagikanGambar
@@ -199,20 +213,31 @@ fun BacaanCard(
     // Ketukan biasa sengaja tak melakukan apa pun: membuka lembar lewat ketukan biasa akan
     // membuatnya terbuka setiap kali pengguna menggulir dengan jari yang menempel layar.
     var lembarAksi by remember { mutableStateOf(false) }
+    // Tombol Tasbih melayang (permintaan pengguna 2026-12-13): hanya pada bacaan berulang,
+    // hanya bila dinyalakan di Pengaturan. "Menghilang" (tahan >5 dtk) dibuat per-kartu —
+    // tombol bacaan lain tetap ada; menyalakan ulang preferensinya mengembalikan semuanya.
+    val tasbihNyala by store.flow(Store.TASBIH_MELAYANG, BawaanPreferensi.TASBIH_MELAYANG)
+        .collectAsStateWithLifecycle(BawaanPreferensi.TASBIH_MELAYANG)
+    var keadaanTasbih by remember(id) {
+        mutableStateOf(TasbihMelayang.Keadaan())
+    }
     val isi: @Composable () -> Unit = {
         // Kartu bacaan dibatasi lebih sempit dari isi layar (`lebarBaca`): baris Arab dan
         // terjemahan adalah teks terpanjang di aplikasi, dan baris yang terlalu panjang melelahkan
         // mata. `animateContentSize` membuat tinggi kartu berubah halus saat chip "Arab"/"Latin"/
         // "Terjemahan" di Pengaturan dinyalakan atau dimatikan, bukan melompat seketika.
-        Card(
+        Box(
             Modifier.fillMaxWidth().wrapContentWidth(Alignment.CenterHorizontally).lebarBaca()
-                .animateContentSize().padding(vertical = 4.dp)
-                .clip(MaterialTheme.shapes.large)
-                .combinedClickable(onClick = {}, onLongClick = { lembarAksi = true }),
-            shape = MaterialTheme.shapes.large,
-            colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
-            border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
+                .padding(vertical = 4.dp),
         ) {
+            Card(
+                Modifier.fillMaxWidth().animateContentSize()
+                    .clip(MaterialTheme.shapes.large)
+                    .combinedClickable(onClick = {}, onLongClick = { lembarAksi = true }),
+                shape = MaterialTheme.shapes.large,
+                colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
+                border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
+            ) {
             Column(Modifier.padding(14.dp)) {
                 Row(
                     Modifier.fillMaxWidth(),
@@ -261,6 +286,27 @@ fun BacaanCard(
                 // dihapus (permintaan pengguna, 2026-10-17): kartu kini menampilkan satu salinan
                 // bacaan — Arab utuh, latin, terjemahan — tanpa pengulangan dobel.
                 SumberKategoriLabel(kategori, Modifier.padding(top = 2.dp))
+            }
+            }
+            // Tombol melayang menempel pojok kanan-bawah KARTU (di atas Card, di dalam Box):
+            // tak memakan tempat isi kartu — mengambang, seperti diminta.
+            if (ulangi > 1 && tasbihNyala && keadaanTasbih.tampil) {
+                TombolTasbih(
+                    hitung = keadaanTasbih.hitung,
+                    target = ulangi,
+                    onKetuk = {
+                        keadaanTasbih = TasbihMelayang.ketuk(keadaanTasbih, ulangi)
+                    },
+                    onReset = {
+                        keadaanTasbih = TasbihMelayang.Keadaan(hitung = 0)
+                    },
+                    onHilang = {
+                        keadaanTasbih = TasbihMelayang.Keadaan(tampil = false)
+                    },
+                    modifier = Modifier
+                        .align(Alignment.BottomEnd)
+                        .offset(x = (-6).dp, y = (-6).dp),
+                )
             }
         }
     }
@@ -490,6 +536,74 @@ fun SkeletonCard(baris: Int = 3, modifier: Modifier = Modifier) {
                     modifier = Modifier.fillMaxWidth(if (i == 0) 0.5f else 1f).height(14.dp),
                 ) {}
             }
+        }
+    }
+}
+
+/**
+ * Tombol Tasbih melayang untuk kartu bacaan berulang (permintaan pengguna, 2026-12-13):
+ * *"tombol tasbih … selalu muncul dan mengambang di tiap ada 7x 10x 100x … jika di tap/klik
+ * nilainya bertambah dari 1 sampai angka tersebut tercapai, jika di tap hold lebih 3 detik
+ * maka reset dari 0, jika di tap hold lebih 5detik maka tombol tersebut menghilang"*.
+ *
+ * Perilaku ketuk/lepas dihitung [TasbihMelayang] (murni, teruji JVM); komponen ini hanya
+ * menggambar keadaan dan mengukur lamanya jari menekan. Tombol ini BUKAN bagian dari
+ * kartu (turunannya), ia menempel di pojok kanan-bawah kartu supaya tidak menggeser tata
+ * letak isi kartu — "melayang".
+ */
+@Composable
+fun TombolTasbih(
+    hitung: Int,
+    target: Int,
+    onKetuk: () -> Unit,
+    onReset: () -> Unit,
+    onHilang: () -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    require(target > 1) { "TombolTasbih hanya untuk bacaan berulang (target>1): $target" }
+    // Stopwatch jari-menekan: diisi saat turun, dibaca saat naik.
+    var mulaiTekan by remember { mutableStateOf(0L) }
+    // Tanda jari sedang menekan — memperlihatkan bayangan lebih dalam agar terasa ditekan.
+    var menekan by remember { mutableStateOf(false) }
+    val skala by animateFloatAsState(if (menekan) 0.92f else 1f, label = "skala-tasbih")
+
+    Surface(
+        shape = CircleShape,
+        color = if (hitung >= target) MaterialTheme.colorScheme.primary
+        else MaterialTheme.colorScheme.primaryContainer,
+        shadowElevation = if (menekan) 2.dp else 6.dp,
+        modifier = modifier.size(56.dp).graphicsLayer {
+            scaleX = skala; scaleY = skala
+        }.pointerInput(target) {
+            awaitEachGesture {
+                val turun = awaitFirstDown(requireUnconsumed = false)
+                mulaiTekan = System.currentTimeMillis()
+                menekan = true
+                // Tunggu jari naik (atau digagalkan — gulir mengambil alih).
+                val naik = waitForUpOrCancellation()
+                menekan = false
+                if (naik != null || turun.changes.isNotEmpty()) {
+                    val detik = (System.currentTimeMillis() - mulaiTekan) / 1000f
+                    when {
+                        detik >= TasbihMelayang.BATAS_HILANG -> onHilang()
+                        detik >= TasbihMelayang.BATAS_RESET -> onReset()
+                        else -> onKetuk()
+                    }
+                }
+            }
+        },
+    ) {
+        Column(
+            horizontalAlignment = Alignment.CenterHorizontally,
+            verticalArrangement = Arrangement.Center,
+            modifier = Modifier.fillMaxSize(),
+        ) {
+            Text("$hitung/$target",
+                style = MaterialTheme.typography.titleSmall,
+                color = if (hitung >= target) MaterialTheme.colorScheme.onPrimary
+                else MaterialTheme.colorScheme.onPrimaryContainer)
+            if (hitung >= target) Text("✓", style = MaterialTheme.typography.labelSmall,
+                color = MaterialTheme.colorScheme.onPrimary)
         }
     }
 }

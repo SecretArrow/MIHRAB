@@ -45,6 +45,14 @@ object BawaanPreferensi {
      */
     const val TAMPIL_PENGHITUNG = false
 
+    /**
+     * Tombol Tasbih melayang pada kartu bacaan berulang (`Store.TASBIH_MELAYANG`, permintaan
+     * pengguna 2026-12-13). Bawaannya NYALA — permintaan menyebut tombol ini "selalu muncul dan
+     * mengambang"; menonaktifkannya (bila dirasa ramai) cukup sekali di Pengaturan, dan tombol
+     * yang pernah dihilangkan lewat tahan-5-detik muncul kembali saat preferensi ini dinyalakan.
+     */
+    const val TASBIH_MELAYANG = true
+
     // --- Pengingat ----------------------------------------------------------------------
 
     /** Pengingat waktu sholat aktif selama pengguna belum mematikannya. */

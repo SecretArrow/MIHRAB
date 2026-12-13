@@ -87,6 +87,13 @@ class Store(private val ctx: Context) {
          */
         val TASBIH_UMBAL = stringPreferencesKey("tasbih_umbal")
         /**
+         * Tombol Tasbih melayang pada bacaan berulang (permintaan pengguna 2026-12-13):
+         * ketuk = +1 sampai target; tahan >3 dtk = reset; tahan >5 dtk = hilang.
+         * Terpisah dari [SHOW_COUNTER] — penghitung itu baris +/− di kepala layar Tahlil,
+         * sedangkan ini tombol bundar menempel pada tiap kartu bacaan ulangi>1.
+         */
+        val TASBIH_MELAYANG = booleanPreferencesKey("tasbih_melayang")
+        /**
          * Volume beep ketukan Tasbih, 0–1 — hanya berarti bila [TASBIH_UMBAL] bernilai `beep`.
          * Terpisah dari [TASBIH_UMBAL] karena menjawab hal berbeda: "cara ketukan memberi tahu"
          * versus "sekeras apa bunyinya"; menggabungkannya memaksa pengguna mengatur ulang
@@ -173,7 +180,7 @@ class Store(private val ctx: Context) {
             dbl(LAT); dbl(LON)
             bool(SHOW_LATIN); bool(SHOW_TRANS); bool(SHOW_ARAB); bool(USE_GPS); bool(JADWAL_IKUT)
             bool(INFO_CARD); bool(NOTIF); bool(DOA_ADZAN_REMINDER); bool(IQOMAH_ON); bool(KEEP_ON)
-            bool(SHOW_COUNTER); bool(ONBOARDING_SELESAI); bool(IMSAK_ON)
+            bool(SHOW_COUNTER); bool(TASBIH_MELAYANG); bool(ONBOARDING_SELESAI); bool(IMSAK_ON)
             int(ADZAN_PRE_MIN); int(IQOMAH_MIN); int(YASIN_MARK); int(HIJRI_CORR); int(IMSAK_MIN)
             if (o.has(FAV.name)) {
                 val arr = o.optJSONArray(FAV.name)

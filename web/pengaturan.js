@@ -25,6 +25,9 @@ const KUNCI_FAB = "tahlil_autoscroll_fab";
 const BAWAAN_PENGATURAN = {
   // Tampilan bacaan
   arab: true,
+  // Tombol Tasbih melayang pada bacaan berulang (permintaan pengguna 2026-12-13):
+  // bawaan NYALA — permintaan menyebut tombolnya "selalu muncul dan mengambang".
+  tasbihMelayang: true,
   latin: true,
   terjemahan: true,
   komaArab: false,       // sisipkan koma (،) sebelum " وَ" — ayat Qur'an tidak diubah
@@ -898,6 +901,11 @@ const Panel = (() => {
       judul: "Terjemahan Indonesia", ikon: "ID",
       ket: "Arti/terjemahan bahasa Indonesia",
       nilai: () => PENGATURAN.terjemahan, set: (v) => { PENGATURAN.terjemahan = v; },
+    }));
+    wadah.appendChild(saklar({
+      judul: "Tombol Tasbih Melayang", ikon: "٠",
+      ket: "Tombol bundar di kartu bacaan berulang (7x, 11x, 100x…): tap = +1 sampai target, tahan >3 dtk = reset ke 0, tahan >5 dtk = tombol menghilang. Menyalakan kembalikannya.",
+      nilai: () => PENGATURAN.tasbihMelayang, set: (v) => { PENGATURAN.tasbihMelayang = v; },
     }));
     wadah.appendChild(saklar({
       judul: "Koma pada Teks Arab", ikon: "،",

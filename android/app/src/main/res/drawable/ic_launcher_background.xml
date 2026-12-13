@@ -1,21 +1,15 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- Latar ikon adaptif: bidang teal tua dengan inti lebih terang — nuansa gambar logo
+     pengguna (emas di atas teal, latar gelap), tanpa detail filigri yang memudar
+     di ukuran kecil. -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:aapt="http://schemas.android.com/aapt"
     android:width="108dp"
     android:height="108dp"
     android:viewportWidth="108"
     android:viewportHeight="108">
-    <!-- Latar ikon adaptif: gradasi zamrud gelap. -->
-    <path android:pathData="M0,0 h108 v108 h-108 z">
-        <aapt:attr name="android:fillColor">
-            <gradient
-                android:type="linear"
-                android:startX="0"
-                android:startY="0"
-                android:endX="108"
-                android:endY="108"
-                android:startColor="#0F8A61"
-                android:endColor="#063D2B" />
-        </aapt:attr>
-    </path>
+    <!-- Bidang dasar teal tua. -->
+    <path android:fillColor="#123643" android:pathData="M0,0h108v108h-108z" />
+    <!-- Cahaya lembut dari tengah: lingkaran bertingkat dua nada lebih terang. -->
+    <path android:fillColor="#16455A" android:pathData="M54,54m-40,0a40,40 0 1 0 80,0a40,40 0 1 0 -80,0z" />
+    <path android:fillColor="#1D4A5A" android:pathData="M54,54m-28,0a28,28 0 1 0 56,0a28,28 0 1 0 -56,0z" />
 </vector>
