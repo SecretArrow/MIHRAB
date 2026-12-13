@@ -576,13 +576,17 @@ fun TombolTasbih(
             scaleX = skala; scaleY = skala
         }.pointerInput(target) {
             awaitEachGesture {
-                val turun = awaitFirstDown(requireUnconsumed = false)
+                awaitFirstDown(requireUnconsumed = false)
                 mulaiTekan = System.currentTimeMillis()
                 menekan = true
-                // Tunggu jari naik (atau digagalkan — gulir mengambil alih).
+                // Tunggu jari naik (atau digagalkan — gulir mengambil alih: peka-pojok
+                // tombol kecil berdiri di atas kartu yang bisa digulir).
                 val naik = waitForUpOrCancellation()
                 menekan = false
-                if (naik != null || turun.changes.isNotEmpty()) {
+                // naik != null berarti jari selesai DI tombol: ketukan/reset/hilang dihitung.
+                // naik == null (digagalkan/digelincir keluar) tak dihitung apa pun — menahan
+                // sambil menggulir bukan menekan tombol.
+                if (naik != null) {
                     val detik = (System.currentTimeMillis() - mulaiTekan) / 1000f
                     when {
                         detik >= TasbihMelayang.BATAS_HILANG -> onHilang()
