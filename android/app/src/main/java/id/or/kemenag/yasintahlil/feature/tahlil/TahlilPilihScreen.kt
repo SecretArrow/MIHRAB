@@ -8,6 +8,8 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.MenuBook
 import androidx.compose.material.icons.filled.AutoAwesome
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
@@ -15,7 +17,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import id.or.kemenag.yasintahlil.core.designsystem.BagianJudul
 import id.or.kemenag.yasintahlil.core.designsystem.EmptyState
 import id.or.kemenag.yasintahlil.core.designsystem.MenuTile
 import id.or.kemenag.yasintahlil.core.util.NamaLayar
@@ -52,9 +53,18 @@ fun TahlilPilihScreen(
             EmptyState(NamaLayar.TAHLIL, PesanKonten.berkasTidakAda("susunan tahlil"))
             return
         }
-        BagianJudul(NamaLayar.TAHLIL)
+        // Judul layar memakai nama layarnya sendiri (pola NamaLayarSatuTempatTest):
+        // pengguna yang menekan ubin "Tahlil" tiba di layar yang memang bernama Tahlil.
+        Text("${NamaLayar.TAHLIL} — pilih susunan",
+            style = MaterialTheme.typography.titleLarge,
+            modifier = Modifier.padding(top = 18.dp, bottom = 4.dp))
+        Text(
+            "Keduanya dari Kitab Tahlil Lengkap (Malam Jumat) via Tahlil-App.",
+            style = MaterialTheme.typography.labelMedium,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+        )
         Row(
-            Modifier.fillMaxWidth().padding(top = 4.dp),
+            Modifier.fillMaxWidth().padding(top = 8.dp),
             horizontalArrangement = Arrangement.spacedBy(10.dp),
         ) {
             susunan.forEach { snya ->
