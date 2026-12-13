@@ -126,7 +126,7 @@ fun HomeScreen(go: (String) -> Unit, vm: HomeViewModel = hiltViewModel()) {
     val aksiCepat = listOf(
         Triple(NamaLayar.YASIN, Routes.YASIN, Icons.AutoMirrored.Filled.MenuBook),
         Triple(NamaLayar.TAHLIL, "", Icons.Filled.VolunteerActivism),
-        Triple(NamaLayar.DZIKIR, Routes.DZIKIR, Icons.AutoMirrored.Filled.AutoAwesome),
+        Triple(NamaLayar.DZIKIR, Routes.DZIKIR, Icons.Filled.AutoAwesome),
         Triple(NamaLayar.SHOLAT, Routes.SHOLAT, Icons.Filled.SelfImprovement),
         Triple(NamaLayar.KIBLAT, Routes.KIBLAT, Icons.Filled.Explore),
         Triple(NamaLayar.FAVORIT, Routes.FAVORIT, Icons.Filled.Favorite),
