@@ -18,8 +18,8 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import id.or.kemenag.yasintahlil.core.designsystem.BagianJudul
 import id.or.kemenag.yasintahlil.core.designsystem.EmptyState
 import id.or.kemenag.yasintahlil.core.designsystem.MenuTile
-import id.or.kemenag.yasintahlil.core.designsystem.PesanKonten
 import id.or.kemenag.yasintahlil.core.util.NamaLayar
+import id.or.kemenag.yasintahlil.core.util.PesanKonten
 import id.or.kemenag.yasintahlil.navigation.Routes
 
 /**
