@@ -28,7 +28,6 @@ import androidx.compose.material.icons.filled.SelfImprovement
 import androidx.compose.material.icons.filled.VolunteerActivism
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
-import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -38,9 +37,7 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -60,6 +57,7 @@ import id.or.kemenag.yasintahlil.core.util.HijriCalc
 import id.or.kemenag.yasintahlil.core.util.JadwalHariIni
 import id.or.kemenag.yasintahlil.core.util.NamaLayar
 import id.or.kemenag.yasintahlil.core.util.PrayerCalc
+import id.or.kemenag.yasintahlil.feature.tahlil.UbinTahlilBeranda
 import id.or.kemenag.yasintahlil.navigation.Routes
 import id.or.kemenag.yasintahlil.navigation.RuteKonten
 import java.text.SimpleDateFormat
@@ -120,12 +118,13 @@ fun HomeScreen(go: (String) -> Unit, vm: HomeViewModel = hiltViewModel()) {
     // tinggal di menu Ibadah/Alat, Pencarian punya ikonnya sendiri di kepala, dan jadwal dibuka
     // dengan mengetuk kartu waktu sholat.
     //
-    // Tahlil tidak langsung membuka layarnya: ketukannya memunculkan menu Ringkas/Lengkap
-    // (permintaan pengguna, 2026-12-13), baru pilihan itu membuka layar dengan susunannya.
-    var pilihTahlil by remember { mutableStateOf(false) }
+    // Tahlil tidak langsung membuka layarnya: ubinnya memanggil `UbinTahlilBeranda` yang
+    // memunculkan menu Ringkas/Lengkap (permintaan pengguna, 2026-12-13), baru pilihan itu
+    // membuka layar dengan susunannya. Rute `tahlil` tanpa argumen tetap sah untuk tempat lain
+    // (RuteKonten) — membuka susunan tersimpan.
     val aksiCepat = listOf(
         Triple(NamaLayar.YASIN, Routes.YASIN, Icons.AutoMirrored.Filled.MenuBook),
-        Triple(NamaLayar.TAHLIL, "", Icons.Filled.VolunteerActivism),
+        Triple(NamaLayar.TAHLIL, Routes.TAHLIL, Icons.Filled.VolunteerActivism),
         Triple(NamaLayar.DZIKIR, Routes.DZIKIR, Icons.Filled.AutoAwesome),
         Triple(NamaLayar.SHOLAT, Routes.SHOLAT, Icons.Filled.SelfImprovement),
         Triple(NamaLayar.KIBLAT, Routes.KIBLAT, Icons.Filled.Explore),
@@ -298,11 +297,14 @@ fun HomeScreen(go: (String) -> Unit, vm: HomeViewModel = hiltViewModel()) {
                     horizontalArrangement = Arrangement.spacedBy(10.dp),
                 ) {
                     baris.forEach { (label, rute, ikon) ->
-                        // Rute kosong = Tahlil: ketukan membuka menu Ringkas/Lengkap, bukan
-                        // langsung melompat ke layar bacaan (permintaan pengguna, 2026-12-13).
-                        MenuTile(label, ikon,
-                            { if (rute.isBlank()) pilihTahlil = true else go(rute) },
-                            Modifier.weight(1f))
+                        // Tahlil tidak langsung melompat: ubinnya adalah MenuTahlilBeranda
+                        // yang membuka menu Ringkas/Lengkap dulu (permintaan pengguna,
+                        // 2026-12-13). Rute lain langsung membuka layarnya.
+                        if (rute == Routes.TAHLIL) {
+                            UbinTahlilBeranda(ikon, go, Modifier.weight(1f))
+                        } else {
+                            MenuTile(label, ikon, { go(rute) }, Modifier.weight(1f))
+                        }
                     }
                     if (baris.size < 3) Spacer(Modifier.weight(1f))
                 }
@@ -403,32 +405,6 @@ fun HomeScreen(go: (String) -> Unit, vm: HomeViewModel = hiltViewModel()) {
             }
             Spacer(Modifier.height(20.dp))
         }
-    }
-
-    // Menu Tahlil dari Beranda (permintaan pengguna, 2026-12-13): "setelah tahlil di klik
-    // maka muncul menu Ringkas, Lengkap". Pilihan langsung membuka layar bacaan dengan
-    // susunannya; tombol luar menutup tanpa membuka apa pun.
-    if (pilihTahlil) {
-        AlertDialog(
-            onDismissRequest = { pilihTahlil = false },
-            title = { Text(NamaLayar.TAHLIL) },
-            text = {
-                Text("Pilih susunan bacaan — keduanya dari Kitab Tahlil Lengkap (Malam Jumat) via Tahlil-App.")
-            },
-            confirmButton = {
-                Column {
-                    TextButton(onClick = { pilihTahlil = false; go(Routes.tahlil("ta_ringkas")) }) {
-                        Text("Ringkas — 16 bagian")
-                    }
-                    TextButton(onClick = { pilihTahlil = false; go(Routes.tahlil("ta_lengkap")) }) {
-                        Text("Lengkap — 32 bagian")
-                    }
-                }
-            },
-            dismissButton = {
-                TextButton(onClick = { pilihTahlil = false }) { Text("Batal") }
-            },
-        )
     }
 }
 
