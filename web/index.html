@@ -3,30 +3,50 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>MIHRAB Web — Tahlil &amp; Doa Arwah</title>
-<meta name="description" content="Versi web bacaan Tahlil: dua susunan (Ringkas dan Lengkap), Daftar Arwah, dan Pengaturan tampilan (font Arab, tajwid, waqaf, gulir otomatis, tema gelap) — konten disinkronkan dari bundel aplikasi Android MIHRAB.">
+<title>MIHRAB Web — Sahabat Ibadah Muslim</title>
+<meta name="description" content="Versi web lengkap aplikasi MIHRAB: Surat Yasin, Tahlil, Dzikir & Doa, panduan Sholat & Wudhu, Adzan & Iqomah, Jadwal Sholat, Arah Kiblat, Kalender Hijriah & pasaran, Tasbih Digital, Zakat, Asmaul Husna, Khataman, Tahlil Almarhum, Pencarian — konten disinkronkan dari bundel aplikasi Android.">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/ikon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="gaya.css">
 </head>
 <body>
-<header>
-  <div class="kepala">
-    <h1>Tahlil &amp; Doa Arwah <span class="kecil">— MIHRAB Web</span></h1>
-    <p id="jumlah-bagian" class="kecil"></p>
+<main id="layar" aria-live="polite"></main>
+
+<!-- Tab bawah — sama dengan AppNav.kt: Beranda, Ibadah, Alat, Pengaturan -->
+<nav id="tab-bar" aria-label="Navigasi utama">
+  <button type="button" data-rute="beranda" class="aktif"><span>🏠</span>Beranda</button>
+  <button type="button" data-rute="ibadah"><span>📖</span>Ibadah</button>
+  <button type="button" data-rute="alat"><span>🧭</span>Alat</button>
+  <button type="button" data-rute="pengaturan"><span>⚙</span>Pengaturan</button>
+</nav>
+
+<!-- Lembar aksi tekan lama kartu bacaan -->
+<div id="lembar-latar" hidden></div>
+<div id="lembar-aksi" role="dialog" aria-label="Aksi bacaan" hidden>
+  <p class="lembar-judul"></p>
+  <div class="lembar-isi"></div>
+</div>
+
+<!-- Onboarding sekali di awal (3 halaman, sama dengan OnboardingScreen Android) -->
+<div id="onboarding" hidden>
+  <div class="on-kartu">
+    <h1 class="on-judul"></h1>
+    <p class="on-isi"></p>
+    <div class="on-titik"></div>
+    <div class="on-baris">
+      <button type="button" class="tombol-teks on-kembali">Kembali</button>
+      <button type="button" class="tombol-teks tonal on-lanjut">Lanjut</button>
+    </div>
   </div>
-  <nav class="chip" id="chip-susunan" aria-label="Pilih susunan — Ringkas atau Lengkap"></nav>
-  <nav class="chip" id="chip-pengaturan" aria-label="Pengaturan">
-    <button id="tombol-pengaturan" type="button" aria-haspopup="dialog">⚙ Pengaturan</button>
-  </nav>
-</header>
-<main>
-  <p id="galat" class="galat" hidden>Gagal memuat konten — buka halaman ini melalui server
-  (di komputer: <code>python3 -m http.server -d web</code>), bukan lewat berkas langsung.</p>
-  <div id="daftar-bacaan"></div>
-</main>
+</div>
+
 <noscript><p class="galat">Halaman ini membutuhkan JavaScript untuk menampilkan bacaan.</p></noscript>
 <script src="pengaturan.js"></script>
+<script src="js/utilitas.js"></script>
+<script src="js/data.js"></script>
+<script src="js/kartu.js"></script>
+<script src="js/layar_bacaan.js"></script>
+<script src="js/layar_alat.js"></script>
 <script src="aplikasi.js"></script>
 </body>
 </html>

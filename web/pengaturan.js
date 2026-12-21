@@ -28,6 +28,11 @@ const BAWAAN_PENGATURAN = {
   // Tombol Tasbih melayang pada bacaan berulang (permintaan pengguna 2026-12-13):
   // bawaan NYALA — permintaan menyebut tombolnya "selalu muncul dan mengambang".
   tasbihMelayang: true,
+  // Paritas Android (Store.kt): SHOW_COUNTER (bawaan mati), KEEP_ON, PAGE_THEME.
+  penghitung: false,
+  tetapMenyala: false,
+  temaHalaman: "ikut",
+  // Tema aplikasi boleh "sistem" (ikuti prefers-color-scheme) — terang/gelap/sistem.
   latin: true,
   terjemahan: true,
   komaArab: false,       // sisipkan koma (،) sebelum " وَ" — ayat Qur'an tidak diubah
@@ -699,8 +704,14 @@ const RenderArab = (() => {
 
 function terapkanPengaturan() {
   const akar = document.body;
-  akar.classList.toggle("gelap", PENGATURAN.tema === "gelap");
+  const gelapSistem = PENGATURAN.tema === "sistem" &&
+    window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+  akar.classList.toggle("gelap", PENGATURAN.tema === "gelap" || gelapSistem);
   akar.classList.toggle("arab-tebal", !!PENGATURAN.tebal);
+  // Tema halaman bacaan mengikuti tema aplikasi bila pilihannya "ikut" — kartu digambar
+  // Router saat membuka layar; kelas ini hanya penanda cadangan untuk elemen awal.
+  akar.classList.toggle("halaman-krem", PENGATURAN.temaHalaman === "krem");
+  akar.classList.toggle("halaman-gelap", PENGATURAN.temaHalaman === "gelap");
   const f = MODE_FONT[PENGATURAN.font] || MODE_FONT.quran;
   akar.style.setProperty("--arab-font", f.family);
   akar.style.setProperty("--arab-ukuran", PENGATURAN.ukuran + "rem");

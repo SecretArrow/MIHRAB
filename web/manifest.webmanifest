@@ -1,7 +1,7 @@
 {
-  "name": "MIHRAB Web — Tahlil & Doa Arwah",
+  "name": "MIHRAB Web — Sahabat Ibadah Muslim",
   "short_name": "MIHRAB Web",
-  "description": "Bacaan Tahlil dua susunan (Ringkas dan Lengkap) dengan Daftar Arwah — versi web dari aplikasi MIHRAB.",
+  "description": "Versi web lengkap aplikasi MIHRAB: Yasin, Tahlil, Dzikir, Sholat, Wudhu, Adzan & Iqomah, Jadwal Sholat, Kiblat, Kalender Hijriah, Tasbih, Zakat, Asmaul Husna, Khataman, Tahlil Almarhum — konten disinkronkan dari bundel aplikasi Android.",
   "lang": "id",
   "start_url": ".",
   "scope": ".",

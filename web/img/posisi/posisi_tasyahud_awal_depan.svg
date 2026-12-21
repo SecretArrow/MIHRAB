@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" role="img">
+  <desc>Tasyahud awal: duduk iftirasy, jari telunjuk diacungkan. — tampak depan.</desc>
+  <path d="M 63,93 C 63,94.984 59.36,96.2 50,96.2 C 40.64,96.2 37,94.984 37,93 C 37,91.016 40.64,89.8 50,89.8 C 59.36,89.8 63,91.016 63,93 Z" fill="#1B5E4626"/>
+  <path d="M 42,32 C 42,28 58,28 58,32 L 62,58 C 62,64 56,68 50,68 C 42,68 38,64 38,58 Z" fill="#1B5E46" stroke="#12402F" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 41,44 C 48,48 60,48 63,42 C 63,52 58,56 50,56 C 44,56 40,54 41,44 Z" fill="#F2E8D5"/>
+  <path d="M 38,66 C 30,70 28,82 34,86 C 44,88 58,86 66,80 C 68,74 64,68 58,67 Z" fill="#1B5E46" stroke="#12402F" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 58.4,24 C 58.4,28.712 56.048,31.6 50,31.6 C 43.952,31.6 41.6,28.712 41.6,24 C 41.6,19.288 43.952,16.4 50,16.4 C 56.048,16.4 58.4,19.288 58.4,24 Z" fill="#E8C4A0" stroke="#12402F" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 41.6,22.5 C 41.6,14.799999999999999 58.4,14.799999999999999 58.4,22.5 C 55.04,20.6 44.96,20.6 41.6,22.5 Z" fill="#F2E8D5" stroke="#12402F" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 42,50 C 46,46 54,46 58,50 C 56,56 44,56 42,50 Z" fill="#F2E8D5" stroke="#12402F" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 57,48 C 60,42 61,38 60,36 C 58,36 56,42 57,48 Z" fill="#E8C4A0" stroke="#12402F" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
