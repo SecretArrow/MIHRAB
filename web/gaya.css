@@ -672,3 +672,6 @@ body.layar-penuh main#layar { padding-bottom: 20px; }
   white-space: pre-wrap; font-family: inherit; font-size: 0.8rem; margin: 8px 0 0;
   max-height: 320px; overflow-y: auto;
 }
+
+/* Kisi opsi dua kolom (TahlilPilihScreen — satu baris dua ubin) */
+.kisi-ubin.dua { grid-template-columns: repeat(2, 1fr); }

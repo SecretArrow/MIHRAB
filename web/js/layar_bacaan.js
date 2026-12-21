@@ -158,29 +158,57 @@ function cariEntri(dok, id) {
   return null;
 }
 
+/* Layar pilihan susunan — pola TahlilPilihScreen Android (permintaan pengguna
+ * 2026-12-21: *"tahlil kalau di klik harusnya muncul opsi lengkap ataupun ringkas barulah
+ * muncul kontentnya; setelah itu di dalam konten ga perlu lagi tombol ringkas atau
+ * lengkap"*). Opsi berupa kisi ubin satu baris — bentuk yang sama dengan kisi Aksi cepat
+ * Beranda; ikon dibedakan per susunan (buku untuk Lengkap, percik untuk Ringkas). */
 Layar.tahlil = async (wadah) => {
   await TahlilWeb.muat();
+  kepalaLayar(wadah, "Tahlil — pilih susunan", { info: "tahlil" });
   const kolom = kolomLayar(wadah);
-  const items = TahlilWeb.itemsAktif();
-  const head = kepalaLayar(wadah, "Tahlil", { info: "tahlil" });
-  head.querySelector(".judul-layar").textContent = `Tahlil — ${items.length} bagian`;
-
-  // Chip susunan + layar penuh
-  const barisChips = el("div", "chip");
-  TahlilWeb.susunan.forEach((s) => {
-    const b = el("button", TahlilWeb.susunanId === s.id ? "aktif" : "", s.nama);
-    b.addEventListener("click", () => {
+  const pilihan = TahlilWeb.susunan.filter((s) => s.id !== "ta_susunansaya");
+  if (!pilihan.length) {
+    kolom.appendChild(kosong("Susunan tahlil tidak ada di bundel."));
+    return;
+  }
+  kolom.appendChild(el("p", "kecil", "Ringkas untuk majelis singkat, Lengkap untuk malam Jumat."));
+  const kisi = el("div", "kisi-ubin dua");
+  pilihan.forEach((s) => {
+    const ubinSusunan = el("button", "ubin");
+    ubinSusunan.type = "button";
+    ubinSusunan.appendChild(el("span", "ubin-ikon", s.id === "ta_lengkap" ? "📖" : "✨"));
+    ubinSusunan.appendChild(el("span", "ubin-label", `${s.nama} · ${s.bagian.length} bagian`));
+    ubinSusunan.addEventListener("click", () => {
       TahlilWeb.susunanId = s.id;
       TahlilWeb.simpan();
-      Router.segar();
+      Router.go(`tahlil/${s.id}`);
     });
-    barisChips.appendChild(b);
+    kisi.appendChild(ubinSusunan);
   });
-  const penuh = filterChip("Layar penuh", document.body.classList.contains("layar-penuh"), () => {
+  kolom.appendChild(kisi);
+};
+
+/* Layar bacaan Tahlil satu susunan — TANPA chip pilihan susunan: memilih susunan
+ * dilakukan di layar sebelumnya; di dalam konten hanya ada layar penuh. */
+Layar["tahlil/:id"] = async (wadah, { id }) => {
+  await TahlilWeb.muat();
+  const sah = TahlilWeb.susunan.some((s) => s.id === id);
+  if (!sah) { return Layar.tahlil(wadah, {}); } // render langsung, tanpa navigasi dalam render
+  TahlilWeb.susunanId = id;
+  TahlilWeb.simpan();
+  const items = TahlilWeb.itemsAktif();
+  const head = kepalaLayar(wadah, "Tahlil", { info: "tahlil" });
+  const kolom = kolomLayar(wadah);
+  const namaSusunan = (TahlilWeb.susunan.find((s) => s.id === id) || {}).nama || "";
+  // Nama susunan dari bundel sudah memuat kata "Tahlil" ("Tahlil Ringkas") — jangan digandakan.
+  head.querySelector(".judul-layar").textContent = `${namaSusunan} — ${items.length} bagian`;
+
+  const barisChips = el("div", "chip");
+  barisChips.appendChild(filterChip("Layar penuh", document.body.classList.contains("layar-penuh"), () => {
     layarPenuh(!document.body.classList.contains("layar-penuh"));
     Router.segar();
-  });
-  barisChips.appendChild(penuh);
+  }));
   kolom.appendChild(barisChips);
 
   // Penghitung ulangan di kepala layar — mengikuti bagian terakhir ditandai (Android).
@@ -227,8 +255,8 @@ const IKON_DZIKIR = ["✨", "❤", "📣", "🕐", "🧎", "🤲", "⭐", "👥"
 
 Layar.dzikir = async (wadah) => {
   const d = await Konten.baca("dzikir.json");
-  const kolom = kolomLayar(wadah);
   kepalaLayar(wadah, "Dzikir & Doa", { info: "dzikir" });
+  const kolom = kolomLayar(wadah);
   (d.kelompok || []).forEach((g, i) => {
     kolom.appendChild(menuBaris(IKON_DZIKIR[i % IKON_DZIKIR.length], g.judul,
       `${(g.items || []).length} bacaan`, () => Router.go(`dzikir/${g.id}`)));
@@ -240,8 +268,8 @@ Layar["dzikir/:id"] = async (wadah, { id }) => {
   const d = await Konten.baca("dzikir.json");
   const g = (d.kelompok || []).find((k) => k.id === id);
   if (!g) { wadah.appendChild(kosong("Kelompok dzikir tidak dikenal.")); return; }
-  const kolom = kolomLayar(wadah);
   kepalaLayar(wadah, g.judul, { info: "dzikir" });
+  const kolom = kolomLayar(wadah);
   const chip = el("div", "chip");
   chip.appendChild(filterChip("Layar penuh", document.body.classList.contains("layar-penuh"), () => {
     layarPenuh(!document.body.classList.contains("layar-penuh"));
@@ -280,8 +308,8 @@ const Murottal = {
 Layar.yasin = async (wadah) => {
   const y = await Konten.baca("yasin_full.json");
   DataPengguna.pushKegiatan("yasin_buka");
-  const kolom = kolomLayar(wadah);
   kepalaLayar(wadah, `Surat Yasin — ${y.ayat_count} ayat`, { info: "yasin" });
+  const kolom = kolomLayar(wadah);
 
   const mark = parseInt(Simpanan.get("last")?.replace("yasin:", "") || "0", 10) || null;
   if (mark) {
@@ -364,8 +392,8 @@ Layar.sholat = async (wadah) => {
   const [daftar, bacaan] = await Promise.all([
     Konten.baca("sholat_daftar.json"), Konten.baca("sholat_bacaan.json"),
   ]);
-  const kolom = kolomLayar(wadah);
   kepalaLayar(wadah, "Sholat", { info: "sholat" });
+  const kolom = kolomLayar(wadah);
   if (daftar.panduan) kolom.appendChild(kartuKeterangan(`Sumber panduan: ${daftar.panduan}`));
 
   bagianJudul("Sholat wajib", kolom);
@@ -429,24 +457,28 @@ Layar.sholat = async (wadah) => {
 
   bagianJudul("Bacaan sholat", kolom);
   bacaan.bacaan.forEach((b) => {
-    kolom.appendChild(menuBaris("📖", b.judul, b.kapan, () => lembarBacaanSholat(b)));
+    kolom.appendChild(menuBaris("📖", b.judul, b.kapan, () => Router.go(`sholat-bacaan/${b.id}`)));
   });
 };
 
-function lembarBacaanSholat(item) {
-  Kartu.lembarAksi({ ...item, id: `bacaan:${item.id}` });
-  // Isi lembar juga menampilkan bacaannya (di atas aksi):
-  const isi = document.querySelector("#lembar-aksi .lembar-isi");
-  const pratinjau = el("div", "lembar-pratinjau");
-  if (item.arab && PENGATURAN.arab) {
-    const p = el("p", "arab");
-    RenderArab.render(p, item.arab);
-    pratinjau.appendChild(p);
+/* Layar penuh satu bacaan sholat (permintaan pengguna 2026-12-21: konten beropsi banyak
+ * tampil sebagai menu → konten penuh, bukan popup). Tekan lama kartu tetap membuka lembar
+ * aksi Salin/Bagikan/Bacakan/Favorit — aksi, bukan pilihan konten. */
+Layar["sholat-bacaan/:id"] = async (wadah, { id }) => {
+  const bacaan = await Konten.baca("sholat_bacaan.json");
+  const item = bacaan.bacaan.find((b) => b.id === id);
+  if (!item) { wadah.appendChild(kosong("Bacaan tidak dikenal.")); return; }
+  kepalaLayar(wadah, item.judul, { info: "sholat" });
+  const kolom = kolomLayar(wadah);
+  kolom.appendChild(el("p", "kecil", `Kapan: ${item.kapan || "-"}`));
+  kolom.appendChild(Kartu.buat({ id: `bacaan:${item.id}`, ...item }));
+  const gbr = PosturesWeb.gambar(item.id);
+  if (gbr) {
+    bagianJudul("Posisi tubuh", kolom);
+    kolom.appendChild(gbr);
   }
-  if (item.latin && PENGATURAN.latin) pratinjau.appendChild(el("p", "latin", item.latin));
-  if (item.terjemahan && PENGATURAN.terjemahan) pratinjau.appendChild(el("p", "terjemahan", item.terjemahan));
-  isi.prepend(pratinjau);
-}
+  if (item.catatan) kolom.appendChild(kartuKeterangan(item.catatan));
+};
 
 /* ═══ SholatDetail /:id — niat, ketentuan, syarat, langkah + ilustrasi posisi ═════════════ */
 
@@ -460,8 +492,8 @@ Layar["sholat/:id"] = async (wadah, { id }) => {
   ]);
   const info = [...daftar.wajib, ...daftar.sunnah].find((s) => s.id === id);
   if (!info) { wadah.appendChild(kosong("Sholat tidak dikenal.")); return; }
-  const kolom = kolomLayar(wadah);
   kepalaLayar(wadah, info.nama, { info: `sholat:${id}` });
+  const kolom = kolomLayar(wadah);
   const lencanaBaris = el("div", "chip");
   lencanaBaris.append(lencana(info.rakaat), lencana(info.waktu));
   kolom.appendChild(lencanaBaris);
@@ -590,8 +622,8 @@ async function layarTakbir(wadah, { berkas, ruteKet, chipGender = 3, labelPenuh 
   const [khusus, mayit, bacaanB] = await Promise.all([
     Konten.baca(berkas), Konten.baca("sholat_mayit.json"), Konten.baca("sholat_bacaan.json"),
   ]);
-  const kolom = kolomLayar(wadah);
   kepalaLayar(wadah, khusus.judul, { info: ruteKet });
+  const kolom = kolomLayar(wadah);
   kolom.appendChild(el("p", "kecil", `${khusus.judul} — ${khusus.takbir} takbir, tanpa ruku dan sujud`));
   const hukum = khusus.hukum === "fardhu_kifayah" ? "Fardhu kifayah" : khusus.hukum;
   kolom.appendChild(el("p", "kecil", `Hukum: ${hukum}`));
@@ -671,8 +703,8 @@ Layar["sholat-jenazah"] = (wadah) =>
 
 Layar.wudhu = async (wadah) => {
   const w = await Konten.baca("wudhu.json");
-  const kolom = kolomLayar(wadah);
   kepalaLayar(wadah, "Wudhu & Tayamum", { info: "wudhu" });
+  const kolom = kolomLayar(wadah);
   if (w.edisi) kolom.appendChild(kartuKeterangan(w.edisi));
   bagianJudul("Rukun wudhu", kolom);
   const kotakRukun = kartuIsi((d) => {
@@ -724,8 +756,8 @@ Layar.wudhu = async (wadah) => {
 /* ═══ Adzan & Iqomah (feature/adzan) ══════════════════════════════════════════════════════ */
 
 Layar.adzan = async (wadah) => {
-  const kolom = kolomLayar(wadah);
   kepalaLayar(wadah, "Adzan & Pengingat");
+  const kolom = kolomLayar(wadah);
   kolom.appendChild(kartuKeterangan(
     "Pengingat adzan berjalan sebagai notifikasi di aplikasi Android. Versi web menampilkan " +
     "jadwal dan pengaturannya; bila peramban mengizinkan notifikasi, pengingat berbunyi " +
@@ -779,8 +811,8 @@ Layar.adzan = async (wadah) => {
 
 Layar["adzan-doasebelum"] = async (wadah) => {
   const a = await Konten.baca("adzan.json");
-  const kolom = kolomLayar(wadah);
   kepalaLayar(wadah, "Doa sebelum adzan");
+  const kolom = kolomLayar(wadah);
   const m = a.menjawab_adzan || {};
   kolom.appendChild(Kartu.buat({
     id: "doa:menjawab_adzan", judul: m.judul || "Doa menjawab adzan",
@@ -791,8 +823,8 @@ Layar["adzan-doasebelum"] = async (wadah) => {
 
 Layar["adzan-lafaz"] = async (wadah) => {
   const a = await Konten.baca("adzan.json");
-  const kolom = kolomLayar(wadah);
   kepalaLayar(wadah, "Adzan");
+  const kolom = kolomLayar(wadah);
   kolom.appendChild(kartuKeterangan(a.adzan?.sumber || ""));
   if (a.adzan?.catatan_subuh) kolom.appendChild(el("p", "kecil", a.adzan.catatan_subuh));
   (a.adzan?.daftar || []).forEach((l, i) => {
@@ -804,8 +836,8 @@ Layar["adzan-lafaz"] = async (wadah) => {
 
 Layar["adzan-doasesudah"] = async (wadah) => {
   const a = await Konten.baca("adzan.json");
-  const kolom = kolomLayar(wadah);
   kepalaLayar(wadah, "Doa setelah adzan");
+  const kolom = kolomLayar(wadah);
   const bagian = [a.sholawat_setelah_adzan, a.doa_setelah_adzan].filter(Boolean);
   bagian.forEach((m, i) => {
     kolom.appendChild(Kartu.buat({
@@ -818,8 +850,8 @@ Layar["adzan-doasesudah"] = async (wadah) => {
 
 Layar.iqomah = async (wadah) => {
   const a = await Konten.baca("adzan.json");
-  const kolom = kolomLayar(wadah);
   kepalaLayar(wadah, "Iqomah", { info: "iqomah" });
+  const kolom = kolomLayar(wadah);
   if (a.iqomah?.sumber) kolom.appendChild(kartuKeterangan(a.iqomah.sumber));
   if (a.iqomah?.catatan_mazhab) kolom.appendChild(el("p", "kecil", a.iqomah.catatan_mazhab));
   (a.iqomah?.daftar || []).forEach((l, i) => {

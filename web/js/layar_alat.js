@@ -112,8 +112,8 @@ Layar.beranda = async (wadah) => {
 /* ═══ Menu Ibadah & Alat (feature/ibadah, feature/alat) ═══════════════════════════════════ */
 
 Layar.ibadah = (wadah) => {
-  const kolom = kolomLayar(wadah);
   kepalaLayar(wadah, "Menu Ibadah", { kembali: false });
+  const kolom = kolomLayar(wadah);
   bagianJudul("Bacaan utama", kolom);
   kolom.append(
     menuBaris("📖", "Surat Yasin", null, () => Router.go("yasin")),
@@ -144,8 +144,8 @@ Layar.ibadah = (wadah) => {
 };
 
 Layar.alat = (wadah) => {
-  const kolom = kolomLayar(wadah);
   kepalaLayar(wadah, "Menu Alat", { kembali: false });
+  const kolom = kolomLayar(wadah);
   bagianJudul("Waktu & arah", kolom);
   kolom.append(
     menuBaris("🕐", "Jadwal Sholat", null, () => Router.go("jadwal")),
@@ -166,8 +166,8 @@ Layar.alat = (wadah) => {
 
 Layar.jadwal = async (wadah) => {
   const kotaD = await Konten.baca("kota.json");
-  const kolom = kolomLayar(wadah);
   kepalaLayar(wadah, "Jadwal Sholat", { info: "jadwal" });
+  const kolom = kolomLayar(wadah);
 
   const pilihDropdown = (label, nilai, opsi, onPilih) => {
     const kotak = el("details", "dropdown");
@@ -253,8 +253,8 @@ Layar.jadwal = async (wadah) => {
 /* ═══ Arah Kiblat (feature/kiblat) — azimut + kompas + peta offline ═══════════════════════ */
 
 Layar.kiblat = (wadah) => {
-  const kolom = kolomLayar(wadah);
   kepalaLayar(wadah, "Arah Kiblat", { info: "kiblat" });
+  const kolom = kolomLayar(wadah);
   const lat = Simpanan.get("lat"), lon = Simpanan.get("lon");
   const unit = PENGATURAN.kompasSatuan || Simpanan.get("kompasSatuan");
   const bearing = QiblaCalc.bearing(lat, lon);
@@ -389,8 +389,8 @@ Layar.kiblat = (wadah) => {
 /* ═══ Kalender (feature/kalender) — grid Masehi beranotasi Hijriah & pasaran ══════════════ */
 
 Layar.kalender = (wadah) => {
-  const kolom = kolomLayar(wadah);
   kepalaLayar(wadah, "Kalender", { info: "kalender" });
+  const kolom = kolomLayar(wadah);
   const corr = Simpanan.get("hijriCorr");
   const hariIni = new Date();
   let geser = 0;
@@ -466,8 +466,8 @@ Layar.kalender = (wadah) => {
 /* ═══ Tasbih Digital (feature/tasbih) — ketuk, riwayat, keterangan ════════════════════════ */
 
 Layar.tasbih = (wadah) => {
-  const kolom = kolomLayar(wadah);
   kepalaLayar(wadah, "Tasbih Digital");
+  const kolom = kolomLayar(wadah);
   kolom.appendChild(tombolIkon("🔔", "Keterangan Tasbih", () => Router.go("tasbih-info"))).style.alignSelf = "flex-end";
 
   const iso = FormatWaktu.iso(new Date());
@@ -528,8 +528,8 @@ Layar.tasbih = (wadah) => {
 };
 
 Layar["tasbih-riwayat"] = (wadah) => {
-  const kolom = kolomLayar(wadah);
   kepalaLayar(wadah, "Riwayat Tasbih");
+  const kolom = kolomLayar(wadah);
   kolom.appendChild(kartuKeterangan("Rekap ketukan tasbih 7 hari terakhir — hitungan disimpan per tanggal, mengikuti aplikasi Android."));
   const iso = FormatWaktu.iso(new Date());
   const semua = DataPengguna.tasbihSemua();
@@ -563,8 +563,8 @@ Layar["tasbih-riwayat"] = (wadah) => {
 };
 
 Layar["tasbih-info"] = (wadah) => {
-  const kolom = kolomLayar(wadah);
   kepalaLayar(wadah, "Keterangan Tasbih");
+  const kolom = kolomLayar(wadah);
   [
     ["Umpan balik ketukan", "Getar singkat tiap ketukan, bunyi beep, atau diam — diatur di tab Pengaturan. Saat target tercapai tandanya diberi ganda, kecuali mode Diam yang cukup mengganti warna lingkaran."],
     ["Hitungan putaran", "Setiap lewat target, angka putaran bertambah (contoh: 2x berarti dua putaran penuh dari target)."],
@@ -581,8 +581,8 @@ Layar["tasbih-info"] = (wadah) => {
 /* ═══ Kalkulator Zakat (feature/zakat) ════════════════════════════════════════════════════ */
 
 Layar.zakat = (wadah) => {
-  const kolom = kolomLayar(wadah);
   kepalaLayar(wadah, "Kalkulator Zakat");
+  const kolom = kolomLayar(wadah);
   kolom.appendChild(kartuKeterangan("Perkiraan patokan umum — untuk ketentuan yang pasti, konsultasikan dengan amil atau ulama setempat."));
   let jenis = "fitrah";
   const barisChip = el("div", "chip");
@@ -665,8 +665,8 @@ Layar.zakat = (wadah) => {
 
 Layar.asmaul = async (wadah) => {
   const a = await Konten.baca("asmaul_husna.json");
-  const kolom = kolomLayar(wadah);
   kepalaLayar(wadah, "Asmaul Husna");
+  const kolom = kolomLayar(wadah);
   kolom.appendChild(el("p", "kecil", a.keterangan || ""));
   const daftar = el("div", "daftar-ayat");
   kolom.appendChild(daftar);
@@ -698,8 +698,8 @@ Layar.asmaul = async (wadah) => {
 /* ═══ Khataman & Streak (feature/khataman) ════════════════════════════════════════════════ */
 
 Layar.khataman = (wadah) => {
-  const kolom = kolomLayar(wadah);
   kepalaLayar(wadah, "Khataman & Streak");
+  const kolom = kolomLayar(wadah);
   kolom.appendChild(kartuKeterangan(
     "Khataman Yasin berjamaah (mis. malam Jumat, dibagi tujuh orang) adalah adat yang hidup di " +
     "masyarakat Indonesia — aplikasi hanya mencatat khataman pribadi Anda beserta rangkaian " +
@@ -744,8 +744,8 @@ Layar.khataman = (wadah) => {
 /* ═══ Tahlil Almarhum (feature/almarhum) ══════════════════════════════════════════════════ */
 
 Layar.almarhum = (wadah) => {
-  const kolom = kolomLayar(wadah);
   kepalaLayar(wadah, "Tahlil Almarhum");
+  const kolom = kolomLayar(wadah);
   kolom.appendChild(kartuKeterangan(AlmarhumHitung.KETERANGAN_TRADISI));
   kolom.appendChild(tombolTeks("＋ Tambah catatan", () => dialogTambahAlmarhum(), "tombol-teks tonal"));
   bagianJudul("Daftar almarhum", kolom);
@@ -860,8 +860,8 @@ const IndeksCari = {
 const KUNCI_CARI = "mihrab_riwayat_cari";
 
 Layar.search = async (wadah) => {
-  const kolom = kolomLayar(wadah);
   kepalaLayar(wadah, "Pencarian", { kembali: false });
+  const kolom = kolomLayar(wadah);
   const baris = el("div", "baris-lompat");
   const isian = el("input");
   isian.type = "search";
@@ -919,8 +919,8 @@ Layar.search = async (wadah) => {
 /* ═══ Favorit & Riwayat (feature/favorit) ═════════════════════════════════════════════════ */
 
 Layar.favorit = async (wadah) => {
-  const kolom = kolomLayar(wadah);
   kepalaLayar(wadah, "Favorit & Riwayat", { kembali: false });
+  const kolom = kolomLayar(wadah);
   kolom.appendChild(el("h1", "judul-layar", "Favorit — Bookmark & terakhir dibaca"));
   const grupDzikir = await Konten.grupDzikir();
   const last = Simpanan.get("last");
@@ -991,8 +991,8 @@ Layar.favorit = async (wadah) => {
 /* ═══ Tentang, Sumber Konten, Pembaruan konten (feature/tentang, sumber, settings) ════════ */
 
 Layar.tentang = async (wadah) => {
-  const kolom = kolomLayar(wadah);
   kepalaLayar(wadah, "Tentang aplikasi", { kembali: false });
+  const kolom = kolomLayar(wadah);
   kolom.appendChild(kartuIsi((d) => {
     d.appendChild(el("h3", null, "MIHRAB"));
     d.appendChild(el("p", "kecil", "Sahabat Ibadah Muslim — Teman Setia dalam Setiap Ibadah"));
@@ -1021,8 +1021,8 @@ Layar.tentang = async (wadah) => {
 };
 
 Layar.sumber = (wadah) => {
-  const kolom = kolomLayar(wadah);
   kepalaLayar(wadah, "Sumber Konten");
+  const kolom = kolomLayar(wadah);
   kolom.appendChild(kartuKeterangan(
     "Seluruh bacaan disusun dari sumber resmi dan terbawa utuh dalam bundel aplikasi — tidak ada " +
     "halaman web yang dimuat saat membaca. Berkas konten yang menyebut domain di luar daftar resmi " +
@@ -1059,8 +1059,8 @@ Layar.sumber = (wadah) => {
 };
 
 Layar["pembaruan-konten"] = (wadah) => {
-  const kolom = kolomLayar(wadah);
   kepalaLayar(wadah, "Pembaruan konten");
+  const kolom = kolomLayar(wadah);
   kolom.appendChild(kartuKeterangan(
     "Aplikasi tidak pernah mengunduh konten sendiri dan tidak meminta izin jaringan. Konten " +
     "diperbarui dengan memasang berkas bundel JSON yang Anda pilih sendiri — setiap berkas " +
@@ -1139,7 +1139,6 @@ Layar["pembaruan-konten"] = (wadah) => {
 /* ═══ Keterangan (feature/keterangan) — per asal layar ════════════════════════════════════ */
 
 Layar["keterangan/:id"] = async (wadah, { id: asal }) => {
-  const kolom = kolomLayar(wadah);
   const NAMA = {
     yasin: "Surat Yasin", tahlil: "Tahlil", dzikir: "Dzikir & Doa", sholat: "Sholat",
     wudhu: "Wudhu & Tayamum", ghaib: "Sholat Ghaib", jenazah: "Sholat Jenazah",
@@ -1147,6 +1146,7 @@ Layar["keterangan/:id"] = async (wadah, { id: asal }) => {
     kalender: "Kalender",
   };
   kepalaLayar(wadah, `Keterangan — ${NAMA[asal] || asal}`);
+  const kolom = kolomLayar(wadah);
   const bagian = (judul, isi) => {
     kolom.appendChild(bagianJudul(judul, kolom));
     if (Array.isArray(isi)) {
