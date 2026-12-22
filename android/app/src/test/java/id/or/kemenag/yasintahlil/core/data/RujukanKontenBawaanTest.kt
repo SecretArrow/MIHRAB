@@ -174,7 +174,7 @@ class RujukanKontenBawaanTest {
             "dzikir.json" to 7,
             "sholat_bacaan.json" to 3,
             "sholat_daftar.json" to 1,
-            "tahlil_full.json" to 6,
+            "tahlil_full.json" to 7,
         )
         val kunci = (KUNCI_RUJUKAN + KUNCI_RUJUKAN_DAFTAR).map { "\"$it\"" }
         val nyata = diharapkan.keys.associateWith { nama ->
