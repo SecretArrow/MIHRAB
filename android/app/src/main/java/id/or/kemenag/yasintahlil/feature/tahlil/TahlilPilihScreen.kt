@@ -8,12 +8,14 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.MenuBook
 import androidx.compose.material.icons.filled.AutoAwesome
+import androidx.compose.material.icons.filled.DarkMode
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -24,11 +26,11 @@ import id.or.kemenag.yasintahlil.core.util.PesanKonten
 import id.or.kemenag.yasintahlil.navigation.Routes
 
 /**
- * Layar pilihan susunan Tahlil (Ringkas/Lengkap) — pengganti dialog popup semula
- * (permintaan pengguna, 2026-12-13 lanjutan: *"hindari popup, pakai new activity; kalau
- * opsinya banyak, tampilkan sebagai kisi seperti Aksi cepat"*). Layar penuh sendiri,
- * bukan bottom sheet atau dialog: pilihan susunan adalah keputusan yang layak diberi
- * halaman dengan keterangannya, dan tombol Back di sana hanya kembali ke Beranda.
+ * Layar pilihan susunan Tahlil (Yasin dan Tahlil / Lengkap / Ringkas) — pengganti dialog popup
+ * semula (permintaan pengguna, 2026-12-13 lanjutan: *"hindari popup, pakai new activity; kalau
+ * opsinya banyak, tampilkan sebagai kisi seperti Aksi cepat"*). Layar penuh sendiri, bukan
+ * bottom sheet atau dialog: pilihan susunan adalah keputusan yang layak diberi halaman dengan
+ * keterangannya, dan tombol Back di sana hanya kembali ke Beranda.
  *
  * Daftar susunan dibaca dari `TahlilViewModel` (bundel yang sama dengan layar bacaan).
  * Layar ini tidak mengeja jumlah bagian tiap susunan: label ubin memakai
@@ -36,9 +38,12 @@ import id.or.kemenag.yasintahlil.navigation.Routes
  * menambah opsinya tanpa menyunting layar ini. Id `SusunanSaya` disaring — ia bukan
  * pilihan tetapi racikan pengguna yang dikelola ikon Tune di layar bacaan.
  *
- * Tiap opsi berupa ubin `MenuTile` dalam satu baris rata — bentuk yang sama dengan kisi
- * Aksi cepat Beranda, persis permintaan pengguna. Ikon dibedakan per susunan
- * (buku untuk Lengkap, percik untuk Ringkas) dari kosakata Material yang tersedia.
+ * Tiga opsi dalam kisi dua kolom — bentuk yang sama dengan kisi Aksi cepat Beranda, persis
+ * layar webnya (permintaan pengguna, 2026-12-22: *"implementasikan ke android app dari apa
+ * yang ada di web"*): baris pertama Yasin dan Tahlil + Lengkap, baris kedua Ringkas. Ikon
+ * dibedakan per susunan (bulan untuk Yasin dan Tahlil, buku untuk Lengkap, percik untuk
+ * Ringkas) dan tiap ubin membawa keterangan satu kalimat — pengganti kalimat pengantar yang
+ * dahulu tunggal di bawah judul.
  */
 @Composable
 fun TahlilPilihScreen(
@@ -58,24 +63,40 @@ fun TahlilPilihScreen(
         Text("${NamaLayar.TAHLIL} — pilih susunan",
             style = MaterialTheme.typography.titleLarge,
             modifier = Modifier.padding(top = 18.dp, bottom = 4.dp))
-        Text(
-            "Ringkas untuk majelis singkat, Lengkap untuk malam Jumat.",
-            style = MaterialTheme.typography.labelMedium,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
-        )
-        Row(
-            Modifier.fillMaxWidth().padding(top = 8.dp),
-            horizontalArrangement = Arrangement.spacedBy(10.dp),
-        ) {
-            susunan.forEach { snya ->
-                MenuTile(
-                    label = "${snya.nama} · ${snya.bagian.size} bagian",
-                    ikon = if (snya.id == "ta_lengkap") Icons.AutoMirrored.Filled.MenuBook
-                    else Icons.Filled.AutoAwesome,
-                    onClick = { go(Routes.tahlil(snya.id)) },
-                    modifier = Modifier.weight(1f),
-                )
+        susunan.chunked(2).forEach { baris ->
+            Row(
+                Modifier.fillMaxWidth().padding(top = 8.dp),
+                horizontalArrangement = Arrangement.spacedBy(10.dp),
+            ) {
+                baris.forEach { snya ->
+                    MenuTile(
+                        label = "${snya.nama} · ${snya.bagian.size} bagian",
+                        ikon = ikonSusunan(snya.id),
+                        onClick = { go(Routes.tahlil(snya.id)) },
+                        modifier = Modifier.weight(1f),
+                        keterangan = keteranganSusunan(snya.id),
+                    )
+                }
             }
         }
     }
+}
+
+/** Ikon per susunan — bulan (Yasin dibaca malam Jumat), buku (Lengkap), percik (Ringkas). */
+private fun ikonSusunan(id: String): ImageVector = when (id) {
+    "ta_yasin_tahlil" -> Icons.Filled.DarkMode
+    "ta_lengkap" -> Icons.AutoMirrored.Filled.MenuBook
+    else -> Icons.Filled.AutoAwesome
+}
+
+/**
+ * Keterangan satu kalimat per ubin — disalin dari layar web (`layar_bacaan.js`, KET_SUSUNAN)
+ * supaya kedua versi menjanjikan hal yang sama tentang tiap susunan. Susunan di luar tiga id
+ * ini (bila bundelnya ditambah lagi) tampil tanpa keterangan, bukan dengan teks yang salah.
+ */
+private fun keteranganSusunan(id: String): String? = when (id) {
+    "ta_yasin_tahlil" -> "Surat Yasin dibaca utuh setelah tawassul — urutan litequran.net/tahlil."
+    "ta_lengkap" -> "Majelis malam Jumat — tawassul, ayat-ayat pilihan, tahlil, tasbih, doa."
+    "ta_ringkas" -> "Majelis singkat — tawassul, tiga surat pendek, wirid, doa."
+    else -> null
 }

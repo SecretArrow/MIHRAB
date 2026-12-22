@@ -16,6 +16,16 @@ object PreferensiSusunan {
     const val ID_SAYA = "saya"
     const val NAMA_SAYA = "Susunan saya"
 
+    /**
+     * Susunan yang dibuka bila pengguna belum pernah memilih: **Tahlil Ringkas** — aturan yang
+     * sama dengan layar web (`layar_bacaan.js`, `TahlilWeb.susunanId` bawaan `"ta_ringkas"`).
+     * Tanpa ini, bawaan jatuh ke susunan pertama bundel (dahulu Lengkap, kini — sejak susunan
+     * "Yasin dan Tahlil" ditambah 2026-12-22 — Yasin dan Tahlil): instal baru sejak awal dibuka
+     * pada bacaan gabungan yang panjang, bukan pilihan yang ringan. Nilai tersimpan yang sah
+     * tidak pernah melewati bawaan ini; hanya keadaan "belum memilih" yang diarahkan ke Ringkas.
+     */
+    const val BAWAAN_DIPILIH = "ta_ringkas"
+
     /** Baca daftar id dari preferensi (CSV). Urutan dipertahankan, duplikat dan kosong dibuang. */
     fun parse(csv: String): List<String> =
         csv.split(",").map { it.trim() }.filter { it.isNotBlank() }.distinct()

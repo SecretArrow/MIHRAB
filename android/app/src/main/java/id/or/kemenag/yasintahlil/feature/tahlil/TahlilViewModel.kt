@@ -95,7 +95,10 @@ class TahlilViewModel @Inject constructor(
             val pilihan = SusunanSaya.parse(store.get(Store.TAHLIL_CUSTOM, BawaanPreferensi.SUSUNAN_SAYA))
             val susunan = PreferensiSusunan.tersedia(repo.tahlilSusunan(), SusunanSaya.susunan(pilihan))
             val id = PreferensiSusunan.idAktif(
-                store.get(Store.TAHLIL_SUSUNAN, BawaanPreferensi.SUSUNAN_TAHLIL_DIPILIH), susunan)
+                store.get(Store.TAHLIL_SUSUNAN, BawaanPreferensi.SUSUNAN_TAHLIL_DIPILIH)
+                    // Belum pernah memilih → Tahlil Ringkas, bukan susunan pertama bundel
+                    // (aturan bawaan web; lihat [PreferensiSusunan.BAWAAN_DIPILIH]).
+                    .ifBlank { PreferensiSusunan.BAWAAN_DIPILIH }, susunan)
             // Nilai tersimpan yang tak lagi ada di bundel (mis. "buku_imam" dari versi lama)
             // jatuh ke susunan pertama oleh idAktif — sama seperti sebelumnya.
             val items = itemsUntuk(id, semua, pilihan)

@@ -40,7 +40,8 @@
         "ta_doa_ahlulqubur",
         "ta_maulaya",
         "ta_salam_penutup"
-      ]
+      ],
+      "sumber": "Susunan Tahlil Lengkap (32 seksi) dengan Surat Yasin utuh (83 ayat, rujukan yasin_full.json) disisip setelah blok tawassul — urutan litequran.net/tahlil (tawassul → Yasin → Al-Ikhlas/Al-Falaq/An-Nas → dst.), permintaan pengguna 2026-12-22."
     },
     {
       "id": "ta_lengkap",

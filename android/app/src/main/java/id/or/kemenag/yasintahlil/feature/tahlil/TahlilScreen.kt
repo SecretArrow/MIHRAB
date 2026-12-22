@@ -19,8 +19,10 @@ import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import id.or.kemenag.yasintahlil.core.data.BawaanPreferensi
 import id.or.kemenag.yasintahlil.core.data.Store
+import id.or.kemenag.yasintahlil.core.data.Surah
 import id.or.kemenag.yasintahlil.core.data.TahlilItem
 import id.or.kemenag.yasintahlil.core.data.TeksBacaan
+import id.or.kemenag.yasintahlil.core.data.Verse
 import id.or.kemenag.yasintahlil.core.designsystem.*
 import id.or.kemenag.yasintahlil.core.util.JenisBacaan
 import id.or.kemenag.yasintahlil.core.util.NamaLayar
@@ -28,6 +30,7 @@ import id.or.kemenag.yasintahlil.core.util.PesanKonten
 import id.or.kemenag.yasintahlil.core.util.UkuranBacaan
 import id.or.kemenag.yasintahlil.navigation.FullscreenEffect
 import id.or.kemenag.yasintahlil.navigation.Routes
+import kotlinx.coroutines.launch
 
 /**
  * Tahlil lengkap, seluruh bagian mengalir bersambung — sama seperti Surat Yasin.
@@ -43,16 +46,27 @@ import id.or.kemenag.yasintahlil.navigation.Routes
  * dan penandaan bagian lewat aksi pada kartunya. Kepala layar kini hanya satu baris — judul,
  * lalu ikon Atur susunan dan layar penuh di kiri ikon Info.
  *
- * Dua susunan dapat langsung dipilih dari baris chip di kepala layar ini — Ringkas (16
- * bagian) dan Lengkap (32 bagian), diambil apa adanya dari sumbernya (permintaan pengguna,
- * 2026-12-12; frasa atribusi sumber dibersihkan dari aplikasi atas permintaan
- * 2026-12-13 — asal-usulnya tercatat di docs/CONTENT_SOURCES.md). Susunan "Buku Imam"
- * beserta Mode Imam-nya dihapus atas permintaan pengguna (2026-12-13); beranda kini
- * membuka layar pilihan susunan saat Tahlil diketuk.
+ * Tiga susunan dipilih dari layar pilih susunan (menu Beranda Tahlil) — Yasin dan Tahlil
+ * (33 bagian), Ringkas (16 bagian), dan Lengkap (32 bagian), diambil apa adanya dari sumbernya
+ * (permintaan pengguna, 2026-12-12; frasa atribusi sumber dibersihkan dari aplikasi atas
+ * permintaan 2026-12-13 — asal-usulnya tercatat di docs/CONTENT_SOURCES.md). Sejak permintaan
+ * pengguna 2026-12-21 di web (2026-12-22 diterapkan ke Android: *"implementasikan ke android
+ * app dari apa yang ada di web"*), memilih susunan hanya lewat layar pilih susunan — baris
+ * chip Ringkas/Lengkap di kepala layar ini dihapus, di dalam konten tersisa layar penuh.
+ * Susunan "Buku Imam" beserta Mode Imam-nya dihapus atas permintaan pengguna (2026-12-13);
+ * beranda kini membuka layar pilihan susunan saat Tahlil diketuk.
  * Seluruh
  * susunan (termasuk "Susunan saya") tetap dapat dilihat dari Pengaturan dan penyusunnya lewat
  * ikon Tune. Keterangan susunan — nama susunan, catatan tradisi, sumber sampai sunnah.com —
  * tinggal di layar keterangan lewat ikon Info.
+ *
+ * Susunan "Yasin dan Tahlil" (bundel 2026-12-22) menyisipkan bagian `ta_yasin` setelah blok
+ * tawassul — posisi Surat Yasin pada urutan litequran.net/tahlil. Bagian itu TIDAK dirender
+ * sebagai kartu teks: resolver merangkai 83 ayat menjadi satu teks panjang (kartu raksasa;
+ * keluhan pengguna web 2026-12-22: *"8 — Surat Yasin kok full ga per ayat per bingkai"*).
+ * Tempatnya judul bagian + kartu per ayat (arab, latin, terjemahan) dengan ruang id yang sama
+ * dengan layar Surat Yasin ("yasin:N") — favorit dan penanda terakhir dibaca dipakai bersama.
+ * Murottal tidak disertakan: alur tahlil adalah majelis bacaan bersama, bukan mode belajar.
  */
 @Composable
 fun TahlilScreen(
@@ -77,12 +91,34 @@ fun TahlilScreen(
     // langsung memunculkannya di sini tanpa membuka ulang layar.
     val tampilPenghitung by store.flow(Store.SHOW_COUNTER, BawaanPreferensi.TAMPIL_PENGHITUNG)
         .collectAsStateWithLifecycle(BawaanPreferensi.TAMPIL_PENGHITUNG)
+    // Penanda terakhir dibaca Yasin — ruang id bersama dengan layar Surat Yasin: kartu ayat di
+    // blok "Yasin dan Tahlil" dan kartu ayat di layarnya menandai tempat yang sama.
+    val yasinMark by store.flow(Store.YASIN_MARK, BawaanPreferensi.PENANDA_YASIN)
+        .collectAsStateWithLifecycle(BawaanPreferensi.PENANDA_YASIN)
+    val scope = rememberCoroutineScope()
     FullscreenEffect(fullscreen)
 
     if (s.items.isEmpty()) {
         EmptyState("Konten tahlil tidak tersedia",
             PesanKonten.berkasTidakAda("susunan tahlil"))
         return
+    }
+    // Surat Yasin utuh — 83 ayat untuk blok susunan "Yasin dan Tahlil"; dibaca sekali per layar.
+    val yasin = remember(repo) { repo.yasin }
+    // Daftar tampilan: bagian tahlil tetap satu entri per bagian, tetapi `ta_yasin` dibentangkan
+    // menjadi judul bagian + 83 entri ayat — tiap kartu item LazyColumn tersendiri (bukan satu
+    // entri berisi 83 kartu, yang mengalahkan guliran lambatnya).
+    val entri = remember(s.items, yasin) { entriTahlil(s.items, yasin) }
+    // Posisi entri per indeks bagian — pembukaan layar pada penanda terakhir dibaca menggulir ke
+    // entri yang benar walaupun daftar layar memuat 83 kartu ayat tambahan di tengahnya.
+    val posisi = remember(entri) {
+        entri.mapIndexedNotNull { j, e ->
+            when (e) {
+                is EntriTahlil.Bagian -> e.i to j
+                is EntriTahlil.JudulYasin -> e.i to j
+                is EntriTahlil.AyatYasin -> null
+            }
+        }.toMap()
     }
     // Bagian penanda terakhir dibaca — pengganti "bagian yang sedang dibuka" pada tampilan
     // next/prev yang lama: layar terbuka padanya dan penghitung ulangannya mengikuti bagian
@@ -95,11 +131,22 @@ fun TahlilScreen(
     // Tanpa animasi supaya pembukaan layar tidak terasa melompat sendiri, dan cukup sekali:
     // sekali sudah, guliran pengguna tidak boleh digeser lagi.
     var sudahKePenanda by rememberSaveable { mutableStateOf(false) }
-    LaunchedEffect(s.items.size) {
+    LaunchedEffect(entri) {
         if (!sudahKePenanda && s.items.isNotEmpty()) {
             sudahKePenanda = true
-            listState.scrollToItem(s.idx.coerceIn(0, s.items.size - 1))
+            listState.scrollToItem(posisi[s.idx.coerceIn(0, s.items.size - 1)] ?: 0)
         }
+    }
+
+    // Judul layar memakai nama susunan aktif — aturan yang sama dengan layar web
+    // (layar_bacaan.js): nama bundel Lengkap/Ringkas sudah diawali kata "Tahlil", nama
+    // "Yasin dan Tahlil" tidak sehingga diberi prefiks layar; "Susunan saya" kembali ke
+    // nama layar biasa ("Tahlil — N bagian").
+    val namaAktif = s.susunan.firstOrNull { it.id == s.susunanId }?.nama ?: ""
+    val judulLayar = when {
+        s.susunanId == SusunanSaya.ID || namaAktif.isBlank() -> NamaLayar.TAHLIL
+        namaAktif.startsWith("Tahlil") -> namaAktif
+        else -> "Tahlil $namaAktif"
     }
 
     Column(Modifier.fillMaxSize().padding(12.dp)) {
@@ -109,12 +156,12 @@ fun TahlilScreen(
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.spacedBy(8.dp),
             ) {
-                Text("${NamaLayar.TAHLIL} — ${s.items.size} bagian",
+                Text("$judulLayar — ${s.items.size} bagian",
                     style = MaterialTheme.typography.titleLarge,
                     modifier = Modifier.weight(1f))
                 // Penyusun "Susunan saya": satu-satunya pengatur susunan yang memang milik
                 // bacaan ini — memilih bagian dan menatanya, bukan memilih susunan jadi
-                // (yang terpusat di Pengaturan bersama pilihan ibadah lainnya). Dahulu ia dan
+                // (yang terpusat di layar pilih susunan bersama pilihan ibadah lainnya). Dahulu ia dan
                 // ikon layar penuh menumpuk di baris isian "Bagian"/"Ke bagian"; kedua ikon itu
                 // pindah ke kepala layar, di kiri ikon Info (permintaan pengguna, 2026-10-17),
                 // sebab baris isian itu sendiri dihapus.
@@ -125,21 +172,6 @@ fun TahlilScreen(
                     Icon(Icons.Filled.Fullscreen, contentDescription = NamaAntarmuka.LAYAR_PENUH)
                 }
                 TombolInfo { go(Routes.keterangan("tahlil")) }
-            }
-            BarisChip {
-                // Pemilih versi tahlil — dua id susunan dari berkas konten (`tahlil.json`),
-                // bukan susunan karangan (permintaan pengguna, 2026-12-12): bila bundelnya
-                // diganti, chip yang tak dikenal tidak digambar dan pilihan tinggal yang sah.
-                // Bila "Susunan saya" yang aktif, chip ini libur terpilih — penyusunnya tetap
-                // lewat ikon Tune. "Buku Imam" dihapus bersama Mode Imam (permintaan
-                // pengguna, 2026-12-13).
-                listOf("ta_ringkas" to "Ringkas", "ta_lengkap" to "Lengkap")
-                    .forEach { (id, label) ->
-                        if (s.susunan.any { it.id == id }) {
-                            FilterChip(s.susunanId == id,
-                                { vm.setSusunan(id) }, { Text(label) })
-                        }
-                    }
             }
         } else {
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.End) {
@@ -171,37 +203,71 @@ fun TahlilScreen(
         // dari Pengaturan.
         val bacaJauh = fullscreen
         LazyColumn(state = listState, modifier = Modifier.fillMaxSize()) {
-            itemsIndexed(s.items, key = { _, it -> it.id }) { i, it ->
-                // Aturan cadangan teks dari `TeksBacaan` — sama dengan layar sholat, bukan salinan
-                // `ifBlank { cur.arab }` yang dahulu diketik di sini.
-                val (arab, latin, trans) = remember(it.id) {
-                    val (ra, rl, rt) = repo.resolveArabLatinTerjemah(it.rujukanFile)
-                    TeksBacaan.pilih(it, ra, rl, rt)
-                }
-                BacaanCard(
-                        JenisBacaan.id(JenisBacaan.TAHLIL, it.id),
-                        "${i + 1} — ${it.judul}", arab, latin, trans,
-                        s.showLatin, s.showTrans, UkuranBacaan.arabBacaJauh(s.arabSize, bacaJauh),
-                        ulangi = it.ulangi, sumber = it.sumber,
-                        showArab = s.showArab, kategori = it.kategori,
-                        aksiEkstra = listOf(
-                            AksiBacaan(
-                                if (i == s.idx) "✓ Penanda terakhir dibaca" else "Tandai terakhir dibaca",
-                                Icons.Filled.BookmarkAdded,
-                            ) { vm.jumpTo(i) },
-                        ),
-                    )
-                // Daftar Arwah — data pengguna, bukan teks bundel: sumber menulis titik-titik
-                // pada tawassul arwah (tempat penyebutan nama arwah yang dituju) dan aplikasi
-                // menyediakan tempatnya; lafaz bacaan di atas tetap persis sumbernya. Panel
-                // pengingat yang sama tampil di kartu doa pahala (Ringkas memakai wirid/doa
-                // versi ringkasnya), titik di mana banyak majelis biasa menyebut nama.
-                if (it.id == "ta_tawassul_arwah") {
-                    KartuDaftarArwah(s.arwah, onTambah = vm::tambahArwah, onHapus = vm::hapusArwah)
-                }
-                if ((it.id == "ta_doa_pahala" || it.id == "ta_rk_doa" || it.id == "ta_doa_ahlulqubur")
-                    && s.arwah.isNotEmpty()) {
-                    PanelPengingatArwah(s.arwah)
+            itemsIndexed(entri, key = { _, e -> e.kunci }) { _, e ->
+                when (e) {
+                    is EntriTahlil.JudulYasin -> {
+                        // Judul bagian "N — Surat Yasin" — gaya sama dengan judul bagian lain
+                        // aplikasi (garis aksen zamrud), pengganti kartu teks rangkaian.
+                        BagianJudul("${e.i + 1} — ${e.judul}")
+                    }
+                    is EntriTahlil.AyatYasin -> {
+                        // Kartu ayat memakai ruang id yang sama dengan layar Surat Yasin
+                        // ("yasin:N"): favorit yang dibuat di sini sama kartunya di sana, dan
+                        // penanda "terakhir dibaca" menulis Store.YASIN_MARK seperti
+                        // markRead di layar Surat Yasin — riwayat tidak ditulis (aturan web).
+                        BacaanCard(
+                            JenisBacaan.id(JenisBacaan.YASIN, e.ayat.nomor.toString()),
+                            "Yasin ayat ${e.ayat.nomor}", e.ayat.arab, e.ayat.latin, e.ayat.terjemahan,
+                            s.showLatin, s.showTrans, UkuranBacaan.arabBacaJauh(s.arabSize, bacaJauh),
+                            showArab = s.showArab, kategori = e.kategori,
+                            aksiEkstra = listOf(
+                                AksiBacaan(
+                                    if (yasinMark == e.ayat.nomor) "✓ Penanda terakhir dibaca"
+                                    else "Tandai terakhir dibaca",
+                                    Icons.Filled.BookmarkAdded,
+                                ) {
+                                    scope.launch {
+                                        store.set(Store.YASIN_MARK, e.ayat.nomor)
+                                        store.set(Store.LAST, JenisBacaan.id(JenisBacaan.YASIN, e.ayat.nomor.toString()))
+                                    }
+                                },
+                            ),
+                        )
+                    }
+                    is EntriTahlil.Bagian -> {
+                        val it = e.item
+                        // Aturan cadangan teks dari `TeksBacaan` — sama dengan layar sholat, bukan salinan
+                        // `ifBlank { cur.arab }` yang dahulu diketik di sini.
+                        val (arab, latin, trans) = remember(it.id) {
+                            val (ra, rl, rt) = repo.resolveArabLatinTerjemah(it.rujukanFile)
+                            TeksBacaan.pilih(it, ra, rl, rt)
+                        }
+                        BacaanCard(
+                                JenisBacaan.id(JenisBacaan.TAHLIL, it.id),
+                                "${e.i + 1} — ${it.judul}", arab, latin, trans,
+                                s.showLatin, s.showTrans, UkuranBacaan.arabBacaJauh(s.arabSize, bacaJauh),
+                                ulangi = it.ulangi, sumber = it.sumber,
+                                showArab = s.showArab, kategori = it.kategori,
+                                aksiEkstra = listOf(
+                                    AksiBacaan(
+                                        if (e.i == s.idx) "✓ Penanda terakhir dibaca" else "Tandai terakhir dibaca",
+                                        Icons.Filled.BookmarkAdded,
+                                    ) { vm.jumpTo(e.i) },
+                                ),
+                            )
+                        // Daftar Arwah — data pengguna, bukan teks bundel: sumber menulis titik-titik
+                        // pada tawassul arwah (tempat penyebutan nama arwah yang dituju) dan aplikasi
+                        // menyediakan tempatnya; lafaz bacaan di atas tetap persis sumbernya. Panel
+                        // pengingat yang sama tampil di kartu doa pahala (Ringkas memakai wirid/doa
+                        // versi ringkasnya), titik di mana banyak majelis biasa menyebut nama.
+                        if (it.id == "ta_tawassul_arwah") {
+                            KartuDaftarArwah(s.arwah, onTambah = vm::tambahArwah, onHapus = vm::hapusArwah)
+                        }
+                        if ((it.id == "ta_doa_pahala" || it.id == "ta_rk_doa" || it.id == "ta_doa_ahlulqubur")
+                            && s.arwah.isNotEmpty()) {
+                            PanelPengingatArwah(s.arwah)
+                        }
+                    }
                 }
             }
         }
@@ -216,6 +282,46 @@ fun TahlilScreen(
             onSimpan = { vm.simpanSusunanSaya(it); susun = false },
             onHapus = { vm.hapusSusunanSaya(); susun = false },
         )
+    }
+}
+
+/** Id bagian penanda Surat Yasin pada bundel (`tahlil_full.json`) — satu-satunya bagian yang dirender per ayat. */
+private const val ID_YASIN = "ta_yasin"
+
+/**
+ * Satu entri tampilan daftar Tahlil. Bagian biasa tetap satu kartu; bagian `ta_yasin`
+ * dibentangkan menjadi judul bagian + kartu ayat per ayat (keluhan pengguna web 2026-12-22:
+ * teks rangkaian 83 ayat tampil sebagai satu kartu raksasa, bukan per ayat per bingkai).
+ */
+private sealed interface EntriTahlil {
+    /** Kunci item LazyColumn — unik dan stabil di seluruh daftar tampilan. */
+    val kunci: String
+
+    /** Bagian tahlil biasa — [i] indeksnya di daftar bagian susunan. */
+    data class Bagian(val i: Int, val item: TahlilItem) : EntriTahlil {
+        override val kunci get() = item.id
+    }
+
+    /** Judul bagian Surat Yasin ("8 — Surat Yasin") sebelum kartu-kartu ayatnya. */
+    data class JudulYasin(val i: Int, val judul: String) : EntriTahlil {
+        override val kunci get() = ID_YASIN
+    }
+
+    /** Satu ayat Yasin — ruang id kartu ("yasin:N") sama dengan layar Surat Yasin. */
+    data class AyatYasin(val ayat: Verse, val kategori: String) : EntriTahlil {
+        override val kunci get() = JenisBacaan.id(JenisBacaan.YASIN, ayat.nomor.toString())
+    }
+}
+
+/** Bentangkan daftar bagian susunan menjadi daftar tampilan — `ta_yasin` jadi judul + 83 ayat. */
+private fun entriTahlil(items: List<TahlilItem>, yasin: Surah): List<EntriTahlil> = buildList {
+    items.forEachIndexed { i, it ->
+        if (it.id == ID_YASIN) {
+            add(EntriTahlil.JudulYasin(i, it.judul))
+            yasin.verses.forEach { v -> add(EntriTahlil.AyatYasin(v, yasin.kategori)) }
+        } else {
+            add(EntriTahlil.Bagian(i, it))
+        }
     }
 }
 

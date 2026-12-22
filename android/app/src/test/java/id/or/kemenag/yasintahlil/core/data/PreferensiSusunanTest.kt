@@ -51,6 +51,24 @@ class PreferensiSusunanTest {
     }
 
     /**
+     * Bawaan "belum pernah memilih" adalah Tahlil Ringkas — aturan web (`layar_bacaan.js`,
+     * `TahlilWeb.susunanId` bawaan `"ta_ringkas"`), bukan susunan pertama bundel. Tanpa aturan
+     * ini, sejak susunan "Yasin dan Tahlil" (2026-12-22) berada di urutan pertama bundel, instal
+     * baru akan dibuka pada bacaan gabungan yang panjang. `idAktif` sendiri tetap netral: ia
+     * jatuh ke susunan pertama hanya untuk nilai tersimpan yang sudah tidak ada.
+     */
+    @Test
+    fun bawaanBelumMemilihAdalahTahlilRingkas() {
+        assertEquals("ta_ringkas", PreferensiSusunan.BAWAAN_DIPILIH)
+        // Dan aturan itu benar-benar dipakai: nilai kosong yang diarahkan ke bawaan ditemukan di
+        // daftar susunan bundel yang sebenarnya (id-nya ada di tahlil.json).
+        val teksBundel = File(
+            listOf(File("."), File("app")).first { File(it, "src/main").isDirectory },
+            "src/main/assets/content/tahlil.json").readText()
+        assertTrue("\"ta_ringkas\" tidak ada di bundel tahlil.json", teksBundel.contains("\"ta_ringkas\""))
+    }
+
+    /**
      * Nilai tersimpan bisa menunjuk susunan yang sudah tidak ada — bundel konten diganti, atau
      * "Susunan saya" dihapus. Harus jatuh ke susunan pertama, bukan ke daftar kosong yang membuat
      * layar Tahlil buntu.
