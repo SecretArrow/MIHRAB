@@ -161,8 +161,21 @@ function cariEntri(dok, id) {
 /* Layar pilihan susunan — pola TahlilPilihScreen Android (permintaan pengguna
  * 2026-12-21: *"tahlil kalau di klik harusnya muncul opsi lengkap ataupun ringkas barulah
  * muncul kontentnya; setelah itu di dalam konten ga perlu lagi tombol ringkas atau
- * lengkap"*). Opsi berupa kisi ubin satu baris — bentuk yang sama dengan kisi Aksi cepat
- * Beranda; ikon dibedakan per susunan (buku untuk Lengkap, percik untuk Ringkas). */
+ * lengkap"*; 2026-12-22: opsi ketiga "Yasin dan Tahlil" — Yasin dibaca setelah
+ * tawassul, urutan litequran.net/tahlil). Opsi berupa kisi ubin dua kolom — bentuk
+ * yang sama dengan kisi Aksi cepat Beranda; ikon dibedakan per susunan (Yasin+doa
+ * untuk Yasin dan Tahlil, buku untuk Lengkap, percik untuk Ringkas). */
+const IKON_SUSUNAN = {
+  ta_yasin_tahlil: "🌙",
+  ta_lengkap: "📖",
+  ta_ringkas: "✨",
+};
+const KET_SUSUNAN = {
+  ta_yasin_tahlil: "Surat Yasin dibaca utuh setelah tawassul — urutan litequran.net/tahlil.",
+  ta_lengkap: "Majelis malam Jumat — tawassul, ayat-ayat pilihan, tahlil, tasbih, doa.",
+  ta_ringkas: "Majelis singkat — tawassul, tiga surat pendek, wirid, doa.",
+};
+
 Layar.tahlil = async (wadah) => {
   await TahlilWeb.muat();
   kepalaLayar(wadah, "Tahlil — pilih susunan", { info: "tahlil" });
@@ -172,13 +185,13 @@ Layar.tahlil = async (wadah) => {
     kolom.appendChild(kosong("Susunan tahlil tidak ada di bundel."));
     return;
   }
-  kolom.appendChild(el("p", "kecil", "Ringkas untuk majelis singkat, Lengkap untuk malam Jumat."));
   const kisi = el("div", "kisi-ubin dua");
   pilihan.forEach((s) => {
     const ubinSusunan = el("button", "ubin");
     ubinSusunan.type = "button";
-    ubinSusunan.appendChild(el("span", "ubin-ikon", s.id === "ta_lengkap" ? "📖" : "✨"));
+    ubinSusunan.appendChild(el("span", "ubin-ikon", IKON_SUSUNAN[s.id] || "🤲"));
     ubinSusunan.appendChild(el("span", "ubin-label", `${s.nama} · ${s.bagian.length} bagian`));
+    ubinSusunan.appendChild(el("span", "ubin-ket", KET_SUSUNAN[s.id] || ""));
     ubinSusunan.addEventListener("click", () => {
       TahlilWeb.susunanId = s.id;
       TahlilWeb.simpan();
@@ -188,6 +201,34 @@ Layar.tahlil = async (wadah) => {
   });
   kolom.appendChild(kisi);
 };
+
+/* Blok Surat Yasin dalam susunan "Yasin dan Tahlil" — kartu per ayat (arab, latin,
+ * terjemahan) sama seperti layar Surat Yasin, penanda terakhir dibaca dipakai bersama
+ * (Simpanan "last" = "yasin:N"). Murottal tidak disertakan: alur tahlil adalah majelis
+ * bacaan bersama, bukan mode belajar per-ayat. */
+async function sisipYasin(kolom) {
+  const y = await Konten.baca("yasin_full.json");
+  const mark = parseInt(Simpanan.get("last")?.replace("yasin:", "") || "0", 10) || null;
+  if (mark) {
+    const ket = el("p", "kecil", `Terakhir dibaca Yasin: ayat ${mark}`);
+    kolom.appendChild(ket);
+  }
+  const daftar = el("div", "daftar-ayat");
+  y.verses.forEach((v) => {
+    const id = `yasin:${v.nomor}`;
+    daftar.appendChild(Kartu.buat({
+      id, judul: `Yasin ayat ${v.nomor}`, nomor: v.nomor,
+      arab: v.arab, latin: v.latin, terjemahan: v.terjemahan,
+      kategori: y.kategori,
+    }, {
+      aksiEkstra: [{
+        label: mark === parseInt(v.nomor, 10) ? "✓ Penanda terakhir dibaca" : "Tandai terakhir dibaca",
+        jalankan: () => Simpanan.set("last", `yasin:${v.nomor}`),
+      }],
+    }));
+  });
+  kolom.appendChild(daftar);
+}
 
 /* Layar bacaan Tahlil satu susunan — TANPA chip pilihan susunan: memilih susunan
  * dilakukan di layar sebelumnya; di dalam konten hanya ada layar penuh. */
@@ -201,8 +242,10 @@ Layar["tahlil/:id"] = async (wadah, { id }) => {
   const head = kepalaLayar(wadah, "Tahlil", { info: "tahlil" });
   const kolom = kolomLayar(wadah);
   const namaSusunan = (TahlilWeb.susunan.find((s) => s.id === id) || {}).nama || "";
-  // Nama susunan dari bundel sudah memuat kata "Tahlil" ("Tahlil Ringkas") — jangan digandakan.
-  head.querySelector(".judul-layar").textContent = `${namaSusunan} — ${items.length} bagian`;
+  // Nama susunan Lengkap/Ringkas sudah memuat kata "Tahlil" ("Tahlil Ringkas") — jangan
+  // digandakan; nama "Yasin dan Tahlil" tidak dimulai kata "Tahlil", perlu prefiks layar.
+  const judulLayar = /^Tahlil/.test(namaSusunan) ? namaSusunan : `Tahlil ${namaSusunan}`;
+  head.querySelector(".judul-layar").textContent = `${judulLayar} — ${items.length} bagian`;
 
   const barisChips = el("div", "chip");
   barisChips.appendChild(filterChip("Layar penuh", document.body.classList.contains("layar-penuh"), () => {
@@ -234,18 +277,21 @@ Layar["tahlil/:id"] = async (wadah, { id }) => {
     if (selesai) kolom.appendChild(el("p", "selesai-ket", "✓ Bagian ini sudah dihitung lengkap."));
   }
 
-  items.forEach((it, i) => {
+  for (const [i, it] of items.entries()) {
     const item = { ...it, judul: `${i + 1} — ${it.judul}` };
     item.id = it.id;
     const aksi = [it.id === markTahlil
       ? { label: "✓ Penanda terakhir dibaca", jalankan: () => {} }
       : { label: "Tandai terakhir dibaca", jalankan: () => { Simpanan.set("last", `tahlil:${it.id}`); Router.segar(); } }];
     kolom.appendChild(Kartu.buat(item, { aksiEkstra: aksi }));
+    // Susunan "Yasin dan Tahlil": Surat Yasin tampil utuh ayat demi ayat setelah blok
+    // tawassul (posisi litequran.net/tahlil), kartu per ayat seperti layar Surat Yasin.
+    if (it.id === "ta_yasin") await sisipYasin(kolom);
     if (ID_ARWAH_UTAMA.includes(it.id)) kolom.appendChild(TahlilWeb.kartuArwahUtama());
     if (ID_ARWAH_DOA.includes(it.id) && TahlilWeb.arwah.length > 0) {
       kolom.appendChild(TahlilWeb.panelArwah());
     }
-  });
+  }
   DataPengguna.pushKegiatan("tahlil_buka");
 };
 
