@@ -202,10 +202,10 @@ Layar.tahlil = async (wadah) => {
   kolom.appendChild(kisi);
 };
 
-/* Blok Surat Yasin dalam susunan "Yasin dan Tahlil" — kartu per ayat (arab, latin,
- * terjemahan) sama seperti layar Surat Yasin, penanda terakhir dibaca dipakai bersama
- * (Simpanan "last" = "yasin:N"). Murottal tidak disertakan: alur tahlil adalah majelis
- * bacaan bersama, bukan mode belajar per-ayat. */
+/* Kartu Surat Yasin per ayat dalam susunan "Yasin dan Tahlil" (judul bagian dirender
+ * pemanggil) — arab, latin, terjemahan sama seperti layar Surat Yasin; penanda terakhir
+ * dibaca dipakai bersama (Simpanan "last" = "yasin:N"). Murottal tidak disertakan: alur
+ * tahlil adalah majelis bacaan bersama, bukan mode belajar per-ayat. */
 async function sisipYasin(kolom) {
   const y = await Konten.baca("yasin_full.json");
   const mark = parseInt(Simpanan.get("last")?.replace("yasin:", "") || "0", 10) || null;
@@ -278,15 +278,21 @@ Layar["tahlil/:id"] = async (wadah, { id }) => {
   }
 
   for (const [i, it] of items.entries()) {
+    // Susunan "Yasin dan Tahlil": bagian ta_yasin TIDAK dirender sebagai kartu teks —
+    // resolver merangkai 83 ayat menjadi satu teks panjang (kartu raksasa, keluhan
+    // pengguna 2026-12-22: *"8 — Surat Yasin kok full ga per ayat per bingkai"*).
+    // Diganti judul bagian + kartu per ayat (posisi litequran.net/tahlil: setelah tawassul).
+    if (it.id === "ta_yasin") {
+      bagianJudul(`${i + 1} — Surat Yasin`, kolom);
+      await sisipYasin(kolom);
+      continue;
+    }
     const item = { ...it, judul: `${i + 1} — ${it.judul}` };
     item.id = it.id;
     const aksi = [it.id === markTahlil
       ? { label: "✓ Penanda terakhir dibaca", jalankan: () => {} }
       : { label: "Tandai terakhir dibaca", jalankan: () => { Simpanan.set("last", `tahlil:${it.id}`); Router.segar(); } }];
     kolom.appendChild(Kartu.buat(item, { aksiEkstra: aksi }));
-    // Susunan "Yasin dan Tahlil": Surat Yasin tampil utuh ayat demi ayat setelah blok
-    // tawassul (posisi litequran.net/tahlil), kartu per ayat seperti layar Surat Yasin.
-    if (it.id === "ta_yasin") await sisipYasin(kolom);
     if (ID_ARWAH_UTAMA.includes(it.id)) kolom.appendChild(TahlilWeb.kartuArwahUtama());
     if (ID_ARWAH_DOA.includes(it.id) && TahlilWeb.arwah.length > 0) {
       kolom.appendChild(TahlilWeb.panelArwah());
