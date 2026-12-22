@@ -5,6 +5,10 @@ Versi mengikuti [Semantic Versioning](https://semver.org/lang/id/).
 
 ## [Unreleased]
 
+## [1.26.0] - 2026-12-22
+
+**Rilis otomatis** dari commit `6c4668a3114689aaf1d29dde562a94dfc7cc85d6`: seluruh pipeline push `main` (CI lint+unit+build, E2E emulator, workflow-lint) telah lulus sebelum versi dinaikkan. Versi dan changelog ditulis oleh `tools/naik_versi.py` melalui `.github/workflows/auto-release.yml`; catatan lengkap perubahan dihasilkan otomatis pada GitHub Release tag `v1.26.0`.
+
 ## [1.25.0] - 2026-12-21
 
 **Rilis otomatis** dari commit `c4e6fc36652696488b6d03abd6d6c42797e44b4b`: seluruh pipeline push `main` (CI lint+unit+build, E2E emulator, workflow-lint) telah lulus sebelum versi dinaikkan. Versi dan changelog ditulis oleh `tools/naik_versi.py` melalui `.github/workflows/auto-release.yml`; catatan lengkap perubahan dihasilkan otomatis pada GitHub Release tag `v1.25.0`.
