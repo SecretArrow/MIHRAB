@@ -25,6 +25,7 @@ import id.or.kemenag.yasintahlil.core.data.TeksBacaan
 import id.or.kemenag.yasintahlil.core.data.Verse
 import id.or.kemenag.yasintahlil.core.designsystem.*
 import id.or.kemenag.yasintahlil.core.util.JenisBacaan
+import id.or.kemenag.yasintahlil.core.util.JudulBacaan
 import id.or.kemenag.yasintahlil.core.util.NamaLayar
 import id.or.kemenag.yasintahlil.core.util.PesanKonten
 import id.or.kemenag.yasintahlil.core.util.UkuranBacaan
@@ -138,17 +139,6 @@ fun TahlilScreen(
         }
     }
 
-    // Judul layar memakai nama susunan aktif — aturan yang sama dengan layar web
-    // (layar_bacaan.js): nama bundel Lengkap/Ringkas sudah diawali kata "Tahlil", nama
-    // "Yasin dan Tahlil" tidak sehingga diberi prefiks layar; "Susunan saya" kembali ke
-    // nama layar biasa ("Tahlil — N bagian").
-    val namaAktif = s.susunan.firstOrNull { it.id == s.susunanId }?.nama ?: ""
-    val judulLayar = when {
-        s.susunanId == SusunanSaya.ID || namaAktif.isBlank() -> NamaLayar.TAHLIL
-        namaAktif.startsWith("Tahlil") -> namaAktif
-        else -> "Tahlil $namaAktif"
-    }
-
     Column(Modifier.fillMaxSize().padding(12.dp)) {
         if (!fullscreen) {
             Row(
@@ -156,6 +146,16 @@ fun TahlilScreen(
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.spacedBy(8.dp),
             ) {
+                // Judul layar memakai nama susunan aktif — aturan yang sama dengan layar web
+                // (layar_bacaan.js): nama bundel Lengkap/Ringkas sudah diawali nama layar, nama
+                // "Yasin dan Tahlil" tidak sehingga diberi prefiks nama layar; "Susunan saya"
+                // kembali ke nama layar biasa. Nama layar hanya dari NamaLayar — tidak disalin.
+                val namaAktif = s.susunan.firstOrNull { it.id == s.susunanId }?.nama ?: ""
+                val judulLayar = when {
+                    s.susunanId == SusunanSaya.ID || namaAktif.isBlank() -> NamaLayar.TAHLIL
+                    namaAktif.startsWith(NamaLayar.TAHLIL) -> namaAktif
+                    else -> "${NamaLayar.TAHLIL} $namaAktif"
+                }
                 Text("$judulLayar — ${s.items.size} bagian",
                     style = MaterialTheme.typography.titleLarge,
                     modifier = Modifier.weight(1f))
@@ -217,7 +217,7 @@ fun TahlilScreen(
                         // markRead di layar Surat Yasin — riwayat tidak ditulis (aturan web).
                         BacaanCard(
                             JenisBacaan.id(JenisBacaan.YASIN, e.ayat.nomor.toString()),
-                            "Yasin ayat ${e.ayat.nomor}", e.ayat.arab, e.ayat.latin, e.ayat.terjemahan,
+                            JudulBacaan.yasinAyat(e.ayat.nomor), e.ayat.arab, e.ayat.latin, e.ayat.terjemahan,
                             s.showLatin, s.showTrans, UkuranBacaan.arabBacaJauh(s.arabSize, bacaJauh),
                             showArab = s.showArab, kategori = e.kategori,
                             aksiEkstra = listOf(
