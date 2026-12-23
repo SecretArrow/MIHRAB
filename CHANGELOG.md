@@ -5,6 +5,13 @@ Versi mengikuti [Semantic Versioning](https://semver.org/lang/id/).
 
 ## [Unreleased]
 
+### Diubah
+- **Nama situs/URL dihilangkan dari teks tampil** (permintaan pengguna, 2026-12-23: *"hapus semacam — sunnah.com dan sisakan info asli seperti HR Muslim 713, HR Abu Dawud 5095 (sahih, Al-Albani) … cari lainnya masih banyak"*):
+  - **Bundel konten** (Android + salinan web, 13 berkas): akhiran "— sunnah.com" (juga litequran.net/tahlil, quran.kemenag.go.id, quran.nu.or.id/tahlil) dilepas dari seluruh nilai `sumber`; "(sunnah.com)" dari `edisi`; "(quran.kemenag.go.id)" dari `catatan_verifikasi`; "; verifikasi hadis via sunnah.com" dari `panduan` sholat_daftar; "urutan litequran.net/tahlil" dari sumber susunan Tahlil. **Sitasi asli tetap utuh**: HR Muslim 713, HR Bukhari 3370, HR Abu Dawud 5095, Muwatta Malik 49/34, (sahih, Al-Albani), dst.
+  - **Kode**: `InfoHarian.SUMBER_JUMAT` kini "HR Abu Dawud" (Android) dan web mengikuti; dua baris sumber default alat web ("HR Muslim 591", "HR Bukhari–Muslim") dilepas situsnya; ~10 komentar kode direphrase tanpa nama situs.
+  - **Tetap utuh (infrastruktur, bukan teks tampil)**: field `sumber_url` + `sumber_tambahan` bundel (provenans pembaruan konten + daftar domain layar Tentang), allowlist `ContentValidator` (keamanan pembaruan), layar Tentang sebagai satu tempat atribusi domain, dan `docs/CONTENT_SOURCES.md` sebagai catatan provenans lengkap di repositori.
+  - **Penjaga**: `InfoHarianTest` dibalik (wajib "HR Abu Dawud", larang nama situs); pemeriksa warisan `uji_tahlil_app_web` mengizinkan perubahan `sumber` HANYA pada pola pelepasan "— <domain>" — isi lain (arab/latin/terjemahan) tetap wajib identik git HEAD.
+
 ## [1.28.0] - 2026-12-23
 
 **Rilis otomatis** dari commit `0a2a3961e4e11272aaf5f408fd10ed1734b61c58`: seluruh pipeline push `main` (CI lint+unit+build, E2E emulator, workflow-lint) telah lulus sebelum versi dinaikkan. Versi dan changelog ditulis oleh `tools/naik_versi.py` melalui `.github/workflows/auto-release.yml`; catatan lengkap perubahan dihasilkan otomatis pada GitHub Release tag `v1.28.0`.
