@@ -242,7 +242,7 @@ fun DoaSesudahAdzanScreen(go: (String) -> Unit = {}) {
 /**
  * Satu bacaan adzan — kartu saja, tanpa baris penjelas di bawahnya.
  *
- * Dahulu tiap kartu membawa "Kapan dibaca: {waktu}" dan catatan bundelnya (`plan.txt`
+ * Dahulu tiap kartu membawa baris waktu baca dan catatan bundelnya (`plan.txt`
  * §"Bacaan Setelah Adzan" meminta *"Penjelasan waktu membacanya"*). Permintaan pengguna
  * (2026-12-23): *"ga usah pakai semacam [catatan menjawab muadzin] dan lainnya, saya mau
  * appnya clean"* — baris penjelas itu dihapus dari layar; data `waktu`/`catatan` tetap di
