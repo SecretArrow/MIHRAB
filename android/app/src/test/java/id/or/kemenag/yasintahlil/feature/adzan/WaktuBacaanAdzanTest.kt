@@ -2,18 +2,22 @@ package id.or.kemenag.yasintahlil.feature.adzan
 
 import org.json.JSONObject
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Test
 import java.io.File
 
 /**
- * `plan.txt` §"Bacaan Setelah Adzan" meminta *"Penjelasan waktu membacanya"* untuk setiap bacaan:
- * menjawab adzan, sholawat, dan doa setelah adzan.
+ * Setiap bacaan adzan (menjawab adzan, sholawat, dan doa setelah adzan) menyatakan kapan
+ * dibacanya **di bundel** — dijaga tetap ada oleh gate konten dan uji data di bawah.
  *
- * Urutan saja tidak cukup — pengguna yang membuka layar saat adzan sedang berkumandang perlu tahu
- * bacaan mana yang berlaku **sekarang**, bukan hanya urutannya. Karena itu tiap entri menyatakan
- * waktunya sendiri, dan layar menampilkannya lewat satu jalur render yang sama supaya tidak ada
- * entri yang keterangannya diam-diam terlewat.
+ * Layarnya sebaliknya: sejak permintaan pengguna (2026-12-23: *"ga usah pakai semacam [catatan
+ * menjawab muadzin] dan lainnya, saya mau appnya clean"*), layar TIDAK menampilkan baris
+ * "Kapan dibaca" maupun catatan di bawah kartunya — layar cukup kartu bacaannya. Dahulu
+ * `plan.txt` §"Bacaan Setelah Adzan" menuntut penjelasan waktu ditampilkan; syarat itu
+ * dibatalkan permintaan pengguna. Yang tetap dijaga: ketiga entri lewat **satu jalur render**
+ * (`KartuDoa`), supaya bila suatu saat keterangan memang dihidupkan lagi, tidak ada entri yang
+ * keterangannya hilang diam-diam.
  */
 class WaktuBacaanAdzanTest {
 
@@ -69,26 +73,25 @@ class WaktuBacaanAdzanTest {
     }
 
     /**
-     * Layar menampilkan waktu tiap bacaan, bukan hanya urutannya.
-     *
-     * Kedua field dicocokkan dengan batas kata, bukan pencarian biasa: `entri.catatan` juga termuat
-     * di dalam `entri.catatanKaki`, sehingga penggantian nama field yang ceroboh tetap lolos dan
-     * catatan pada entri diam-diam tak pernah tampil.
+     * Layar TIDAK menampilkan waktu/catatan di bawah kartunya (permintaan pengguna 2026-12-23:
+     * *"saya mau appnya clean"*). Field dicocokkan dengan batas kata, bukan pencarian biasa:
+     * `entri.catatan` juga termuat di dalam `entri.catatanKaki`, sehingga sisa render yang
+     * ceroboh tetap ketahuan walau namanya berbeda sedikit.
      */
     @Test
-    fun layarMenampilkanWaktuTiapBacaan() {
+    fun layarTidakMenampilkanWaktuAtauCatatan() {
         val layar = sumber(layarRel)
-        assertTrue("layar tidak menampilkan waktu bacaan", layar.contains("Kapan dibaca:"))
-        assertTrue("layar tidak membaca field waktu",
+        assertFalse("layar kembali menampilkan 'Kapan dibaca:'", layar.contains("Kapan dibaca:"))
+        assertFalse("layar membaca field waktu lagi",
             Regex("""entri\.waktu\b""").containsMatchIn(layar))
-        // Ketiga bacaan harus lewat jalur render yang sama; sebelumnya dua entri dirender langsung
+        // Ketiga bacaan tetap lewat jalur render yang sama; sebelumnya dua entri dirender langsung
         // dan catatan pada entri lain akan terlewat tanpa jejak.
         entri.forEach { (_, pembaca) ->
             assertTrue("layar tidak memuat bacaan lewat $pembaca", layar.contains(pembaca))
         }
         // Hitung **panggilan** jalur render bersama, bukan sekadar penyebutan namanya: definisi
         // `private fun KartuDoa(...)` pun memuat "KartuDoa(", sehingga pencarian biasa tetap hijau
-        // walau sebuah entri diam-diam dirender lewat helper lain dan catatannya ikut hilang.
+        // walau sebuah entri diam-diam dirender lewat helper lain.
         val jalur = Regex("""KartuDoa\(JenisBacaan\.id\(""").findAll(layar).count()
         assertTrue(
             "bacaan tidak dirender lewat satu jalur bersama (ditemukan $jalur panggilan KartuDoa, " +
@@ -97,11 +100,11 @@ class WaktuBacaanAdzanTest {
         )
     }
 
-    /** Catatan yang menyertai bacaan tidak boleh hilang hanya karena entrinya berbeda. */
+    /** Catatan bundel tidak boleh kembali dirender di bawah kartu (permintaan pengguna 2026-12-23). */
     @Test
-    fun catatanDirenderUntukSemuaEntri() {
+    fun catatanTidakDirenderLagi() {
         val layar = sumber(layarRel)
-        assertTrue("catatan tidak dirender dari jalur bersama",
+        assertFalse("catatan kembali dirender di layar",
             Regex("""entri\.catatan\b""").containsMatchIn(layar))
     }
 

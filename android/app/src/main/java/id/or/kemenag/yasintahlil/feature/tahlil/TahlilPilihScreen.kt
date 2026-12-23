@@ -42,8 +42,8 @@ import id.or.kemenag.yasintahlil.navigation.Routes
  * layar webnya (permintaan pengguna, 2026-12-22: *"implementasikan ke android app dari apa
  * yang ada di web"*): baris pertama Yasin dan Tahlil + Lengkap, baris kedua Ringkas. Ikon
  * dibedakan per susunan (bulan untuk Yasin dan Tahlil, buku untuk Lengkap, percik untuk
- * Ringkas) dan tiap ubin membawa keterangan satu kalimat — pengganti kalimat pengantar yang
- * dahulu tunggal di bawah judul.
+ * Ringkas). Keterangan satu kalimat per ubin dihapus atas permintaan pengguna (2026-12-23:
+ * *"saya mau appnya clean"*) — layarnya cukup nama, jumlah bagian, dan ikonnya.
  */
 @Composable
 fun TahlilPilihScreen(
@@ -74,7 +74,6 @@ fun TahlilPilihScreen(
                         ikon = ikonSusunan(snya.id),
                         onClick = { go(Routes.tahlil(snya.id)) },
                         modifier = Modifier.weight(1f),
-                        keterangan = keteranganSusunan(snya.id),
                     )
                 }
             }
@@ -87,16 +86,4 @@ private fun ikonSusunan(id: String): ImageVector = when (id) {
     "ta_yasin_tahlil" -> Icons.Filled.DarkMode
     "ta_lengkap" -> Icons.AutoMirrored.Filled.MenuBook
     else -> Icons.Filled.AutoAwesome
-}
-
-/**
- * Keterangan satu kalimat per ubin — disalin dari layar web (`layar_bacaan.js`, KET_SUSUNAN)
- * supaya kedua versi menjanjikan hal yang sama tentang tiap susunan. Susunan di luar tiga id
- * ini (bila bundelnya ditambah lagi) tampil tanpa keterangan, bukan dengan teks yang salah.
- */
-private fun keteranganSusunan(id: String): String? = when (id) {
-    "ta_yasin_tahlil" -> "Surat Yasin dibaca utuh setelah tawassul — urutan litequran.net/tahlil."
-    "ta_lengkap" -> "Majelis malam Jumat — tawassul, ayat-ayat pilihan, tahlil, tasbih, doa."
-    "ta_ringkas" -> "Majelis singkat — tawassul, tiga surat pendek, wirid, doa."
-    else -> null
 }

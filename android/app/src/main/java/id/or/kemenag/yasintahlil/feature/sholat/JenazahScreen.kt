@@ -126,7 +126,6 @@ fun JenazahScreen(go: (String) -> Unit = {}) {
             BacaanCard(JenisBacaan.id(JenisBacaan.JENAZAH, JenisBacaan.id(JenisBacaan.NIAT, n.id)),
                 "Niat (${n.judul})", n.arab, n.latin, n.terjemahan,
                 showLatin, showTrans, arabSize, sumber = n.sumber, showArab = showArab, kategori = n.kategori)
-            if (n.catatan.isNotBlank()) Text(n.catatan, style = MaterialTheme.typography.labelSmall)
         }
         steps.forEachIndexed { i, (judul, b) ->
             BagianJudul(TampilanSholatKhusus.langkah(i + 1, judul))

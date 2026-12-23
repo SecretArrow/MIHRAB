@@ -677,4 +677,3 @@ body.layar-penuh main#layar { padding-bottom: 20px; }
 .kisi-ubin.dua { grid-template-columns: repeat(2, 1fr); }
 
 /* Keterangan pendek di dalam ubin susunan tahlil (Yasin dan Tahlil / Lengkap / Ringkas) */
-.ubin-ket { display: block; font-size: 0.68rem; line-height: 1.35; color: var(--ket, #6b7280); margin-top: 4px; }

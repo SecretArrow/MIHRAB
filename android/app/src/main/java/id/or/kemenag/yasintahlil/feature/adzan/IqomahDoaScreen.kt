@@ -236,19 +236,18 @@ fun DoaSesudahAdzanScreen(go: (String) -> Unit = {}) {
             showArab, showLatin, showTrans)
         KartuDoa(JenisBacaan.id(JenisBacaan.DOA, "adzan"), doa, arabSize,
             showArab, showLatin, showTrans)
-        Text("Suara adzan, pengingat sebelum adzan, dan saklar pengingat doanya diatur di menu " +
-                "Adzan. Bacaan ketika adzan dikumandangkan ada di layar ${NamaLayar.DOA_SEBELUM_ADZAN}; " +
-                "Iqomah memiliki timer tersendiri di menu Iqomah.",
-            style = MaterialTheme.typography.labelSmall)
     }
 }
 
 /**
- * Satu bacaan adzan beserta **waktu membacanya** dan catatannya.
+ * Satu bacaan adzan — kartu saja, tanpa baris penjelas di bawahnya.
  *
- * `plan.txt` §"Bacaan Setelah Adzan" meminta *"Penjelasan waktu membacanya"*. Catatan dahulu
- * dirender hanya untuk sebagian entri, sehingga catatan pada entri lain akan hilang tanpa jejak
- * begitu bundel menambahkannya — satu jalur render untuk semuanya menutup celah itu.
+ * Dahulu tiap kartu membawa "Kapan dibaca: {waktu}" dan catatan bundelnya (`plan.txt`
+ * §"Bacaan Setelah Adzan" meminta *"Penjelasan waktu membacanya"*). Permintaan pengguna
+ * (2026-12-23): *"ga usah pakai semacam [catatan menjawab muadzin] dan lainnya, saya mau
+ * appnya clean"* — baris penjelas itu dihapus dari layar; data `waktu`/`catatan` tetap di
+ * bundel dan dijaga gate konten, keterangan atribusi tetap di lembar aksi dan layar Info.
+ * Jalur render tetap satu untuk ketiga entri — catatan tak pernah tampil sebagian.
  */
 @Composable
 private fun KartuDoa(
@@ -257,8 +256,4 @@ private fun KartuDoa(
 ) {
     BacaanCard(id, entri.judul, entri.arab, entri.latin, entri.terjemahan,
         showLatin, showTrans, arabSize, sumber = entri.sumber, showArab = showArab, kategori = entri.kategori)
-    if (entri.waktu.isNotBlank()) Text(
-        "Kapan dibaca: ${entri.waktu}", style = MaterialTheme.typography.labelMedium)
-    if (entri.catatan.isNotBlank()) Text(
-        entri.catatan, style = MaterialTheme.typography.labelSmall)
 }

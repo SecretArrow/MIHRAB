@@ -69,10 +69,6 @@ fun BagianJudul(teks: String, modifier: Modifier = Modifier) {
  * Ubin menu untuk kisi aksi cepat: ikon di dalam wadah bulat zamrud lembut, label di bawahnya.
  * Lebar ubin mengikuti bobot barisnya (`Modifier.weight(1f)` dari pemanggil), sehingga kisi
  * tetap rata di segala lebar layar.
- *
- * [keterangan] adalah baris kecil di bawah labelnya — mis. "Surat Yasin dibaca utuh setelah
- * tawassul" pada kisi susunan Tahlil. Sifatnya opsional: kisi Aksi cepat Beranda tidak
- * memakainya, dan bentuknya tetap sama seperti sebelum parameter ini ada.
  */
 @Composable
 fun MenuTile(
@@ -80,7 +76,6 @@ fun MenuTile(
     ikon: ImageVector,
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
-    keterangan: String? = null,
 ) {
     Surface(
         onClick = onClick,
@@ -113,15 +108,6 @@ fun MenuTile(
                 maxLines = 2,
                 overflow = TextOverflow.Ellipsis,
             )
-            if (keterangan != null) {
-                Spacer(Modifier.height(2.dp))
-                Text(
-                    keterangan,
-                    style = MaterialTheme.typography.labelSmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    textAlign = TextAlign.Center,
-                )
-            }
         }
     }
 }

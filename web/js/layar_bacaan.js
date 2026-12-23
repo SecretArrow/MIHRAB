@@ -170,12 +170,6 @@ const IKON_SUSUNAN = {
   ta_lengkap: "📖",
   ta_ringkas: "✨",
 };
-const KET_SUSUNAN = {
-  ta_yasin_tahlil: "Surat Yasin dibaca utuh setelah tawassul — urutan litequran.net/tahlil.",
-  ta_lengkap: "Majelis malam Jumat — tawassul, ayat-ayat pilihan, tahlil, tasbih, doa.",
-  ta_ringkas: "Majelis singkat — tawassul, tiga surat pendek, wirid, doa.",
-};
-
 Layar.tahlil = async (wadah) => {
   await TahlilWeb.muat();
   kepalaLayar(wadah, "Tahlil — pilih susunan", { info: "tahlil" });
@@ -191,7 +185,6 @@ Layar.tahlil = async (wadah) => {
     ubinSusunan.type = "button";
     ubinSusunan.appendChild(el("span", "ubin-ikon", IKON_SUSUNAN[s.id] || "🤲"));
     ubinSusunan.appendChild(el("span", "ubin-label", `${s.nama} · ${s.bagian.length} bagian`));
-    ubinSusunan.appendChild(el("span", "ubin-ket", KET_SUSUNAN[s.id] || ""));
     ubinSusunan.addEventListener("click", () => {
       TahlilWeb.susunanId = s.id;
       TahlilWeb.simpan();
