@@ -2,9 +2,9 @@
  "kategori": "quran",
  "surah": "Al-Falaq",
  "ayat_count": 5,
- "sumber_arab": "Mushaf Standar Indonesia (MSI) LPMQ Kemenag RI — quran.kemenag.go.id",
- "sumber_terjemahan": "Terjemah Kemenag edisi 2019 — quran.kemenag.go.id",
- "sumber_latin": "Transliterasi resmi Kemenag RI — quran.kemenag.go.id",
+ "sumber_arab": "Mushaf Standar Indonesia (MSI) LPMQ Kemenag RI",
+ "sumber_terjemahan": "Terjemah Kemenag edisi 2019",
+ "sumber_latin": "Transliterasi resmi Kemenag RI",
  "verses": [
   {
    "nomor": 1,
@@ -39,5 +39,5 @@
  ],
  "sumber_url": "https://quran.kemenag.go.id/",
  "edisi": "Kemenag: teks Arab Mushaf Standar Indonesia (MSI), transliterasi Latin resmi, terjemah edisi 2019",
- "catatan_verifikasi": "Teks Arab (MSI), transliterasi Latin, dan terjemahan diambil dari layanan resmi Qur'an Kemenag (quran.kemenag.go.id) lewat tools/fetch_quran_kemenag.py. Penanda catatan kaki dibuang karena aplikasi belum menampilkan catatan kaki."
+ "catatan_verifikasi": "Teks Arab (MSI), transliterasi Latin, dan terjemahan diambil dari layanan resmi Qur'an Kemenag lewat tools/fetch_quran_kemenag.py. Penanda catatan kaki dibuang karena aplikasi belum menampilkan catatan kaki."
 }

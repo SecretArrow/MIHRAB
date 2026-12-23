@@ -212,8 +212,8 @@ class ContentRepo(private val ctx: Context) {
      * Sumber panduan tingkat modul dari `sholat_daftar.json` (`panduan`).
      *
      * Layar Panduan Sholat mencetak "(Fasolatan Kemenag)" sebagai teks hardcode, sementara
-     * berkasnya sudah mencatat keterangan yang lebih tepat — *"Fasolatan Ditjen Bimas Islam Kemenag;
-     * verifikasi hadis via sunnah.com"*. Keterangan itu ditulis, divalidasi gerbang konten, lalu
+     * berkasnya sudah mencatat keterangan yang lebih tepat — *"Fasolatan Ditjen Bimas Islam
+     * Kemenag"*. Keterangan itu ditulis, divalidasi gerbang konten, lalu
      * tak pernah sampai ke layar. Kosong = tidak diklaim.
      */
     fun sholatPanduan(): String = doc(BerkasKonten.SHOLAT_DAFTAR).optString("panduan", "")

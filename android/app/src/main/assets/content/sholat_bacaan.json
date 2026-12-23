@@ -10,7 +10,7 @@
    "latin": "",
    "sumber": "Fasolatan Kemenag; kedudukan niat: HR Bukhari-Muslim (innamal a'malu binniyat)",
    "terjemahan": "Niat tempatnya di dalam hati. Lafaz niat berbeda untuk tiap sholat — lihat daftar sholat (wajib/sunnah) untuk niat masing-masing.",
-   "catatan": "Tidak ada satu lafaz niat universal; niat per sholat ada di sholat_daftar.json. Kedudukan niat: HR Bukhari-Muslim (innamal a'malu binniyat) — sunnah.com"
+   "catatan": "Tidak ada satu lafaz niat universal; niat per sholat ada di sholat_daftar.json. Kedudukan niat: HR Bukhari-Muslim (innamal a'malu binniyat)"
   },
   {
    "arab": "اَللهُ أَكْبَرُ",
@@ -18,7 +18,7 @@
    "judul": "Takbiratul ihram",
    "kapan": "Mengawali sholat, tangan diangkat sejajar bahu/telinga",
    "latin": "Allahu akbar.",
-   "sumber": "HR Bukhari-Muslim — sunnah.com",
+   "sumber": "HR Bukhari-Muslim",
    "terjemahan": "Allah Maha Besar."
   },
   {
@@ -27,7 +27,7 @@
    "judul": "Doa iftitah",
    "kapan": "Setelah takbiratul ihram, sebelum Fatihah (sunnah)",
    "latin": "Allahu akbaru kabiraa, walhamdulillahi katsiraa, wa subhanallahi bukrataw wa ashiilaa. Inni wajjahtu wajhiya lilladzi fatharas samawati wal ardha hanifam muslimaa, wa ma ana minal musyrikin. Inna shalati wa nusuki wa mahyaya wa mamati lillahi rabbil 'alamin. La syarika lahu wa bidzalika umirtu wa ana minal muslimin.",
-   "sumber": "HR Muslim — sunnah.com",
+   "sumber": "HR Muslim",
    "terjemahan": "Allah Maha Besar dengan sebesar-besarnya, segala puji bagi Allah dengan pujian yang banyak, dan Maha Suci Allah pagi dan petang. Kuhadapkan wajahku kepada Yang menciptakan langit dan bumi dengan lurus dan berserah diri, dan aku bukanlah termasuk orang-orang musyrik. Sesungguhnya sholatku, ibadahku, hidupku dan matiku hanyalah untuk Allah Tuhan semesta alam. Tiada sekutu bagi-Nya, demikian aku diperintah dan aku termasuk orang-orang yang berserah diri."
   },
   {
@@ -36,7 +36,7 @@
    "judul": "Surat Al-Fatihah",
    "kapan": "Setiap rakaat",
    "rujukan_file": "surah_001.json",
-   "sumber": "HR Bukhari 756, Muslim 394 (la sholata liman lam yaqra bi fatihatil kitab) — sunnah.com"
+   "sumber": "HR Bukhari 756, Muslim 394 (la sholata liman lam yaqra bi fatihatil kitab)"
   },
   {
    "id": "surat_setelah_fatihah",
@@ -44,7 +44,7 @@
    "judul": "Surat atau ayat setelah Al-Fatihah",
    "kapan": "Rakaat pertama dan kedua",
    "rujukan_file": "surah_112.json",
-   "sumber": "HR Bukhari 759 — sunnah.com",
+   "sumber": "HR Bukhari 759",
    "catatan": "Sunnah membaca satu surat atau beberapa ayat setelah Al-Fatihah pada rakaat pertama dan kedua. Teks di bawah adalah contoh yang lazim (Al-Ikhlas); surat atau ayat lain dari Al-Qur'an juga sah. Pada rakaat ketiga dan keempat cukup Al-Fatihah."
   },
   {
@@ -53,7 +53,7 @@
    "judul": "Bacaan rukuk",
    "kapan": "Rukuk, punggung rata, tangan memegang lutut",
    "latin": "Subhana rabbiyal 'adzimi wa bihamdih.",
-   "sumber": "HR Muslim — sunnah.com",
+   "sumber": "HR Muslim",
    "terjemahan": "Maha Suci Tuhanku Yang Maha Agung dan dengan memuji-Nya."
   },
   {
@@ -62,7 +62,7 @@
    "judul": "Bacaan i'tidal",
    "kapan": "Bangkit dari rukuk berdiri tegak",
    "latin": "Sami'allahu liman hamidah. Rabbana lakal hamdu mil-as samawati wa mil-al ardhi wa mil-a ma syi'ta min syai-im ba'd.",
-   "sumber": "HR Muslim — sunnah.com",
+   "sumber": "HR Muslim",
    "terjemahan": "Allah mendengar orang yang memuji-Nya. Wahai Tuhan kami, bagi-Mu segala puji sepenuh langit dan sepenuh bumi dan sepenuh apa yang Engkau kehendaki setelah itu."
   },
   {
@@ -71,7 +71,7 @@
    "judul": "Doa qunut Subuh",
    "kapan": "Rakaat kedua Subuh setelah i'tidal (Syafi'i; ada perbedaan — lihat catatan mazhab)",
    "latin": "Allahummahdini fiman hadait, wa 'afini fiman 'afait, wa tawallani fiman tawallait, wa barik li fima a'thait, wa qini syarra ma qadhait. Fa innaka taqdhi wa la yuqdho 'alaik. Wa innahu la yadzillu maw walait, wa la ya'izzu man 'adait. Tabarakta rabbana wa ta'alait.",
-   "sumber": "HR Abu Dawud, Tirmidzi, Nasa'i — sunnah.com",
+   "sumber": "HR Abu Dawud, Tirmidzi, Nasa'i",
    "mazhab": "syafii",
    "sholat": ["subuh"],
    "terjemahan": "Ya Allah, berilah aku petunjuk sebagaimana orang yang telah Engkau beri petunjuk, sehatkanlah aku sebagaimana orang yang telah Engkau sehatkan, pimpinlah aku sebagaimana orang yang telah Engkau pimpin, berkahilah apa yang telah Engkau berikan kepadaku, dan lindungilah aku dari keburukan apa yang telah Engkau tetapkan. Sesungguhnya Engkau yang menetapkan dan tidak ada yang menetapkan atas-Mu. Sesungguhnya tidak akan hina orang yang Engkau jadikan wali, dan tidak akan mulia orang yang Engkau musuhi. Maha Berkah Engkau wahai Tuhan kami dan Maha Tinggi."
@@ -82,7 +82,7 @@
    "judul": "Bacaan sujud",
    "kapan": "Sujud dengan 7 anggota (dahi, 2 tangan, 2 lutut, 2 ujung kaki)",
    "latin": "Subhana rabbiyal a'la wa bihamdih.",
-   "sumber": "HR Muslim — sunnah.com",
+   "sumber": "HR Muslim",
    "terjemahan": "Maha Suci Tuhanku Yang Maha Tinggi dan dengan memuji-Nya."
   },
   {
@@ -91,7 +91,7 @@
    "judul": "Doa duduk di antara dua sujud",
    "kapan": "Duduk iftirasy di antara dua sujud",
    "latin": "Rabbighfirli warhamni wajburni warfa'ni warzuqni wahdini wa 'afini wa'fu 'anni.",
-   "sumber": "HR Abu Dawud, Tirmidzi — sunnah.com",
+   "sumber": "HR Abu Dawud, Tirmidzi",
    "terjemahan": "Wahai Tuhanku, ampunilah aku, rahmatilah aku, cukupilah aku, angkatlah derajatku, berilah aku rezeki, berilah aku petunjuk, sehatkanlah aku dan maafkanlah aku."
   },
   {
@@ -99,7 +99,7 @@
    "judul": "Tasyahud awal",
    "kapan": "Rakaat kedua sholat yang lebih dari dua rakaat (duduk iftirasy); pada sholat dua rakaat tidak ada tasyahud awal",
    "rujukan_file": "sholat_bacaan.json#tasyahud_akhir",
-   "sumber": "HR Muslim — sunnah.com"
+   "sumber": "HR Muslim"
   },
   {
    "arab": "اَلتَّحِيَّاتُ الْمُبَارَكَاتُ الصَّلَوَاتُ الطَّيِّبَاتُ لِلّٰهِ. اَلسَّلَامُ عَلَيْكَ أَيُّهَا النَّبِيُّ وَرَحْمَةُ اللهِ وَبَرَكَاتُهُ. اَلسَّلَامُ عَلَيْنَا وَعَلَى عِبَادِ اللهِ الصَّالِحِيْنَ. أَشْهَدُ أَنْ لَا إِلٰهَ إِلَّا اللهُ وَأَشْهَدُ أَنَّ مُحَمَّدًا رَسُوْلُ اللهِ",
@@ -107,7 +107,7 @@
    "judul": "Tasyahud akhir",
    "kapan": "Rakaat terakhir setiap sholat, dilanjutkan sholawat Ibrahimiyah lalu salam",
    "latin": "Attahiyyatul mubarakatush shalawatuth thayyibatu lillah. Assalamu 'alaika ayyuhan nabiyyu wa rahmatullahi wa barakatuh. Assalamu 'alaina wa 'ala 'ibadillahish shalihin. Asyhadu alla ilaha illallah wa asyhadu anna Muhammadar rasulullah.",
-   "sumber": "HR Muslim — sunnah.com",
+   "sumber": "HR Muslim",
    "terjemahan": "Segala penghormatan yang penuh berkah, sholawat dan kebaikan hanyalah bagi Allah. Semoga keselamatan atasmu wahai Nabi, beserta rahmat Allah dan berkah-Nya. Semoga keselamatan atas kami dan atas hamba-hamba Allah yang saleh. Aku bersaksi tidak ada tuhan selain Allah dan aku bersaksi bahwa Muhammad adalah utusan Allah."
   },
   {
@@ -116,7 +116,7 @@
    "judul": "Sholawat Ibrahimiyah",
    "kapan": "Setelah tasyahud akhir",
    "latin": "Allahumma shalli 'ala Muhammad wa 'ala ali Muhammad kama shallaita 'ala Ibrahima wa 'ala ali Ibrahima, wa barik 'ala Muhammad wa 'ala ali Muhammad kama barakta 'ala Ibrahima wa 'ala ali Ibrahima fil 'alamina innaka hamidum majid.",
-   "sumber": "HR Bukhari-Muslim — sunnah.com",
+   "sumber": "HR Bukhari-Muslim",
    "terjemahan": "Ya Allah, limpahkanlah sholawat kepada Muhammad dan keluarga Muhammad sebagaimana Engkau melimpahkan sholawat kepada Ibrahim dan keluarga Ibrahim, dan limpahkanlah berkah kepada Muhammad dan keluarga Muhammad sebagaimana Engkau melimpahkan berkah kepada Ibrahim dan keluarga Ibrahim di seluruh alam. Sesungguhnya Engkau Maha Terpuji lagi Maha Mulia."
   },
   {
@@ -125,12 +125,12 @@
    "judul": "Salam",
    "kapan": "Menoleh ke kanan lalu ke kiri menutup sholat",
    "latin": "Assalamu'alaikum warahmatullah.",
-   "sumber": "HR Muslim — sunnah.com",
+   "sumber": "HR Muslim",
    "terjemahan": "Semoga keselamatan dan rahmat Allah atas kalian."
   }
  ],
  "judul": "Bacaan & langkah sholat",
  "sumber_url": "https://sunnah.com/",
- "edisi": "Bacaan sholat dari hadis sahih (sunnah.com); kerangka Fasolatan Kemenag",
+ "edisi": "Bacaan sholat dari hadis sahih; kerangka Fasolatan Kemenag",
  "catatan_mazhab": "Sebagian bacaan (mis. qunut, cara bersedekap) diperselisihkan; perbedaan dicatat tanpa dicampuradukkan."
 }

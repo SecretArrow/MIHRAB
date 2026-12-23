@@ -5,7 +5,7 @@ import java.util.Calendar
 /**
  * Kalender Hijriah tabular (aproksimasi aritmetik). DAPAT BERSELISIH 1-2 HARI
  * dengan penetapan resmi sidang isbat Kemenag — selalu rujuk
- * https://sihat.kemenag.dev/kalender-hijriah untuk Ramadan/Syawal/Zulhijah.
+ * layanan SIHAT Kemenag (kalender hijriah) untuk Ramadan/Syawal/Zulhijah.
  */
 object HijriCalc {
     val bulan = listOf(

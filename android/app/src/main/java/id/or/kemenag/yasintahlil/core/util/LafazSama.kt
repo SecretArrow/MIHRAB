@@ -10,8 +10,8 @@ package id.or.kemenag.yasintahlil.core.util
  *
  * Sudah terjadi. Doa untuk mayit
  * ([sholat_mayit.json] `bacaan[0]`, id `doa_mayit`) dan bagian Tahlil yang memuat lafaz yang sama
- * ([tahlil_full.json] `bagian[13]`, id `doa_mayit`) ditulis dari sumber yang sama — `HR Muslim —
- * sunnah.com`, lafaz Arabnya bahkan identik sampai harakatnya — tetapi terjemahan Indonesianya
+ * ([tahlil_full.json] `bagian[13]`, id `doa_mayit`) ditulis dari sumber yang sama — `HR Muslim`,
+ * lafaz Arabnya bahkan identik sampai harakatnya — tetapi terjemahan Indonesianya
  * **sudah berbeda**: satu berbunyi *"…, rahmatilah dia, sejahterakanlah dia …"* dan yang lain
  * *"…, berilah dia rahmat, sejahterakanlah dia …"*. Pengguna membaca doa yang sama di dua layar dan
  * mendapat dua kalimat yang tidak persis sama, tanpa satu pun pesan galat dan tanpa cara mengetahui

@@ -14,7 +14,7 @@ object SumberKategori {
     /** Ayat Al-Qur'an (MSI LPMQ Kemenag). */
     const val QURAN = "quran"
 
-    /** Hadis/atsar dari kitab hadis (sunnah.com). */
+    /** Hadis/atsar dari kitab hadis. */
     const val HADIS = "hadis"
 
     /** Dzikir & doa umum tanpa nisbah ayat/hadis tertentu. */

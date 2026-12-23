@@ -1035,12 +1035,12 @@ Layar.sumber = (wadah) => {
     ]],
     ["Tahlil & doa arwah", [
       "Tahlil Ringkas (16 bagian) & Tahlil Lengkap (32 bagian).",
-      "Istighfar 3x — HR Muslim 591, sunnah.com.",
+      "Istighfar 3x — HR Muslim 591.",
     ]],
     ["Panduan ibadah", [
       "Fasolatan Kemenag — panduan sholat, wudhu, tayamum.",
       "Sholat jenazah & ghaib — bundel panduan.",
-      "Kalimat adzan — HR Bukhari–Muslim, sunnah.com.",
+      "Kalimat adzan — HR Bukhari–Muslim.",
       "Dzikir & doa harian — bundel konten.",
     ]],
     ["Referensi & perhitungan", [

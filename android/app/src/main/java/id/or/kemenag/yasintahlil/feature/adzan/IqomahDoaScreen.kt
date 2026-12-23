@@ -131,7 +131,7 @@ fun IqomahScreen(go: (String) -> Unit = {}) {
 
         // `plan.txt` §"Fitur Iqomah" meminta *"urutan bacaan yang jelas"* dan sumber yang dapat
         // diperiksa. Tiap lafaz karena itu diberi nomor urut dan menyebut `sumber` bagiannya
-        // ("HR Abu Dawud, Tirmidzi — sunnah.com"), bukan tampil sebagai rangkaian telanjang.
+        // ("HR Abu Dawud, Tirmidzi"), bukan tampil sebagai rangkaian telanjang.
         // Nomor urut juga membuat id kartu unik: sebelumnya id memakai 10 huruf Arab pertama,
         // yang sama untuk lafaz berulang, sehingga favorit satu lafaz menandai lafaz lain juga.
         BagianJudul("Lafaz iqomah")

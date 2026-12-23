@@ -416,7 +416,7 @@ const AlmarhumHitung = {
 
 const InfoHarian = {
   PESAN_JUMAT: "Perbanyak sholawat di hari Jumat.",
-  SUMBER_JUMAT: "HR Abu Dawud — sunnah.com",
+  SUMBER_JUMAT: "HR Abu Dawud",
   /** Butir hari ini dari kandidat pustaka dzikir (Jumat = anjuran khusus). */
   pilih(tanggal, kandidat) {
     if (!kandidat || !kandidat.length) return null;

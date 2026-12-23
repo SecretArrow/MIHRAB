@@ -18,7 +18,7 @@ import kotlin.math.tan
  * Jadwal sholat akurat berbasis posisi matahari (algoritma Jean Meeus, Astronomical Algorithms).
  * Sudut default mengikuti metode Kemenag/SIHAT Bimas Islam (Subuh −20°, Isya −18°, ihtiyat +2 mnt);
  * metode lain (MWL, Umm al-Qura, Egyptian, Makkah) dapat dipilih pengguna.
- * Verifikasi: https://sihat.kemenag.dev (per kab/kota).
+ * Verifikasi: layanan SIHAT Kemenag (per kab/kota).
  */
 object PrayerCalc {
 

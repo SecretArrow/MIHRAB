@@ -151,7 +151,7 @@ private fun bagian(repo: ContentRepo, asal: String): List<BagianKeterangan> = wh
 
     "tahlil" -> {
         buildList {
-            // Keterangan susunan (nama, catatan tradisi, sumber hingga sunnah.com) tinggal di sini —
+            // Keterangan susunan (nama, catatan tradisi, sumber bacaannya) tinggal di sini —
             // dibuka lewat ikon Info pada layar Tahlil — bukan lagi menumpuk sebagai kartu teks
             // di atas layar itu. Semuanya dibaca ulang dari bundel yang sama.
             val tradisi = repo.tahlilCatatanTradisi()

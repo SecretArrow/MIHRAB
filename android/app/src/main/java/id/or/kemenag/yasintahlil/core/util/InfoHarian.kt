@@ -28,11 +28,12 @@ object InfoHarian {
     const val PESAN_JUMAT = "Perbanyak sholawat di hari Jumat."
 
     /**
-     * Sumber anjuran Jumat: kitabnya, dan host resmi teks hadis dari [ContentValidator] — bukan
-     * dieja di sini, supaya memindahkan domain resmi tidak meninggalkan satu rujukan yang menunjuk
-     * alamat di luar daftar.
+     * Sumber anjuran Jumat — sitasinya saja (HR Abu Dawud). Nama situs dahulu ditempel di sini
+     * lewat [ContentValidator.SITUS_HADIS]; dihapus atas permintaan pengguna (2026-12-23:
+     * *"hapus semacam — sunnah.com dan sisakan info asli"*). Konstanta host tetap dipakai
+     * gate konten dan layar Tentang sebagai satu tempat atribusi.
      */
-    val SUMBER_JUMAT = "HR Abu Dawud — ${ContentValidator.SITUS_HADIS}"
+    val SUMBER_JUMAT = "HR Abu Dawud"
 
     /** Satu butir ringkas yang ditampilkan kartu beranda. */
     data class Butir(

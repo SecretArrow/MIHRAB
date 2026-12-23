@@ -2,7 +2,7 @@
   "kategori": "hadis",
   "judul": "Bacaan doa untuk mayit",
   "sumber_url": "https://sunnah.com/",
-  "edisi": "Doa untuk mayit dari hadis sahih (sunnah.com); dipakai pada sholat jenazah & sholat ghaib",
+  "edisi": "Doa untuk mayit dari hadis sahih; dipakai pada sholat jenazah & sholat ghaib",
   "catatan_mazhab": "Doa untuk mayit beragam riwayatnya (Muslim, Tirmidzi, Ibnu Majah); yang dipilih adalah riwayat sahih. Varian dhamir untuk jenazah perempuan (laha, warhamha, dst.) tersedia sebagai entri tersendiri.",
   "bacaan": [
     {
@@ -11,7 +11,7 @@
       "judul": "Doa untuk mayit (takbir ke-3)",
       "kapan": "Takbir ketiga pada sholat jenazah/ghaib. Untuk jenazah perempuan: laha, warhamha, wa 'afiha, wa'fu 'anha",
       "latin": "Allahummaghfir lahu warhamhu wa 'afihi wa'fu 'anhu.",
-      "sumber": "HR Muslim — sunnah.com",
+      "sumber": "HR Muslim",
       "terjemahan": "Ya Allah, ampunilah dia, rahmatilah dia, sejahterakanlah dia dan maafkanlah dia."
     },
     {
@@ -20,7 +20,7 @@
       "judul": "Doa tambahan (takbir ke-4)",
       "kapan": "Takbir keempat pada sholat jenazah/ghaib",
       "latin": "Allahumma la tahrimna ajrahu wa la taftinna ba'dahu waghfir lana wa lah.",
-      "sumber": "HR Tirmidzi, Ibnu Majah — sunnah.com",
+      "sumber": "HR Tirmidzi, Ibnu Majah",
       "terjemahan": "Ya Allah, jangan halangi pahala (jenazah) sampai kepada kami, jangan beri kami fitnah sepeninggalnya, dan ampunilah kami dan dia."
     },
     {
@@ -30,7 +30,7 @@
       "latin": "Allahummaghfir laha warhamha wa 'afiha wa'fu 'anha.",
       "terjemahan": "Ya Allah, ampunilah dia, rahmatilah dia, sejahterakanlah dia dan maafkanlah dia.",
       "kapan": "Takbir ketiga pada sholat jenazah/ghaib untuk jenazah perempuan",
-      "sumber": "HR Muslim — sunnah.com"
+      "sumber": "HR Muslim"
     },
     {
       "id": "doa_mayit_tambahan_wanita",
@@ -39,7 +39,7 @@
       "latin": "Allahumma la tahrimna ajraha wa la taftinna ba'daha waghfir lana wa laha.",
       "terjemahan": "Ya Allah, jangan halangi pahala (jenazah) sampai kepada kami, jangan beri kami fitnah sepeninggalnya, dan ampunilah kami dan dia.",
       "kapan": "Takbir keempat pada sholat jenazah/ghaib untuk jenazah perempuan",
-      "sumber": "HR Tirmidzi, Ibnu Majah — sunnah.com"
+      "sumber": "HR Tirmidzi, Ibnu Majah"
     }
   ]
 }

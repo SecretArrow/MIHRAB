@@ -50,7 +50,7 @@ data class TahlilUiState(
     val arwah: List<String> = emptyList(),
 ) {
     // Nama dan sumber susunan aktif tidak lagi dioper ke layar: keterangan susunan (termasuk
-    // sumbernya, hingga sunnah.com) tinggal di layar keterangan yang dibuka lewat ikon Info —
+    // sumber bacaannya) tinggal di layar keterangan yang dibuka lewat ikon Info —
     // dibaca ulang dari bundel yang sama, sehingga memperbarui bundelnya memperbarui keterangan
     // itu tanpa menyentuh ViewModel ini.
 

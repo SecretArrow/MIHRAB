@@ -58,11 +58,11 @@ import kotlinx.coroutines.launch
  * beranda kini membuka layar pilihan susunan saat Tahlil diketuk.
  * Seluruh
  * susunan (termasuk "Susunan saya") tetap dapat dilihat dari Pengaturan dan penyusunnya lewat
- * ikon Tune. Keterangan susunan — nama susunan, catatan tradisi, sumber sampai sunnah.com —
+ * ikon Tune. Keterangan susunan — nama susunan, catatan tradisi, sumber bacaannya —
  * tinggal di layar keterangan lewat ikon Info.
  *
  * Susunan "Yasin dan Tahlil" (bundel 2026-12-22) menyisipkan bagian `ta_yasin` setelah blok
- * tawassul — posisi Surat Yasin pada urutan litequran.net/tahlil. Bagian itu TIDAK dirender
+ * tawassul — urutan yang dirujuk sumber tahlilnya. Bagian itu TIDAK dirender
  * sebagai kartu teks: resolver merangkai 83 ayat menjadi satu teks panjang (kartu raksasa;
  * keluhan pengguna web 2026-12-22: *"8 — Surat Yasin kok full ga per ayat per bingkai"*).
  * Tempatnya judul bagian + kartu per ayat (arab, latin, terjemahan) dengan ruang id yang sama

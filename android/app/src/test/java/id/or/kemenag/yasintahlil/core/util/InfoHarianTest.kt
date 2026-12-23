@@ -5,6 +5,7 @@ import id.or.kemenag.yasintahlil.core.data.DzikirGroup
 import id.or.kemenag.yasintahlil.core.data.DzikirItem
 import org.json.JSONObject
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNotEquals
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
@@ -68,7 +69,10 @@ class InfoHarianTest {
         assertTrue("tanggal uji bukan Jumat", InfoHarian.jumat(jumat))
         val b = InfoHarian.pilih(jumat, k)!!
         assertEquals("hari Jumat tidak memakai anjuran sholawat", InfoHarian.PESAN_JUMAT, b.teks)
-        assertTrue("sumber anjuran Jumat hilang", b.sumber.contains("sunnah.com"))
+        // Permintaan pengguna (2026-12-23): sitasinya saja — nama situs tidak lagi ditempel.
+        assertTrue("sumber anjuran Jumat hilang", b.sumber.contains("HR Abu Dawud"))
+        assertFalse("sumber anjuran Jumat masih menempel nama situs",
+            b.sumber.contains("sunnah.com"))
         // Enam hari sisanya tidak boleh satu pun menampilkan anjuran itu.
         (17..22).map { LocalDate.of(2026, 10, it) }.forEach { t ->
             assertNotEquals("anjuran Jumat tampil pada $t", InfoHarian.PESAN_JUMAT,

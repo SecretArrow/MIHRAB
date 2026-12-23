@@ -162,7 +162,7 @@ function cariEntri(dok, id) {
  * 2026-12-21: *"tahlil kalau di klik harusnya muncul opsi lengkap ataupun ringkas barulah
  * muncul kontentnya; setelah itu di dalam konten ga perlu lagi tombol ringkas atau
  * lengkap"*; 2026-12-22: opsi ketiga "Yasin dan Tahlil" — Yasin dibaca setelah
- * tawassul, urutan litequran.net/tahlil). Opsi berupa kisi ubin dua kolom — bentuk
+ * tawassul, urutan yang dirujuk sumber tahlilnya). Opsi berupa kisi ubin dua kolom — bentuk
  * yang sama dengan kisi Aksi cepat Beranda; ikon dibedakan per susunan (Yasin+doa
  * untuk Yasin dan Tahlil, buku untuk Lengkap, percik untuk Ringkas). */
 const IKON_SUSUNAN = {
@@ -274,7 +274,7 @@ Layar["tahlil/:id"] = async (wadah, { id }) => {
     // Susunan "Yasin dan Tahlil": bagian ta_yasin TIDAK dirender sebagai kartu teks —
     // resolver merangkai 83 ayat menjadi satu teks panjang (kartu raksasa, keluhan
     // pengguna 2026-12-22: *"8 — Surat Yasin kok full ga per ayat per bingkai"*).
-    // Diganti judul bagian + kartu per ayat (posisi litequran.net/tahlil: setelah tawassul).
+    // Diganti judul bagian + kartu per ayat (posisi pada urutan tahlil: setelah tawassul).
     if (it.id === "ta_yasin") {
       bagianJudul(`${i + 1} — Surat Yasin`, kolom);
       await sisipYasin(kolom);
