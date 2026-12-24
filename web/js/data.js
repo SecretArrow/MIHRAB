@@ -25,7 +25,7 @@ const Simpanan = {
     kompasSatuan: "derajat", kompasTampil: "kompas", infoCard: true, hijriCorr: 0,
     madhab: "syafii",
     // Tasbih (UmpanBalikTasbih bawaan getar)
-    umbalTasbih: "getar", volBeep: 0.8,
+    umbalTasbih: "getar", volBeep: 0.8, tasbihPosX: 0.5, tasbihPosY: 0.15,
     // Keadaan
     last: "", onboardingSelesai: false,
   },

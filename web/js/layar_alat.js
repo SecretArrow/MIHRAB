@@ -521,10 +521,58 @@ Layar.tasbih = (wadah) => {
     sub.textContent = p >= 1 ? `${p}x` : `dari ${target}`;
     lingkar.classList.toggle("tercapai", hitung >= target);
   });
-  kolom.appendChild(lingkar);
+  // Arena geser: tap-hold lalu seret tombol ke posisi yang diinginkan (permintaan pengguna
+  // 2026-12-24, sama dengan Android). Ketukan biasa tetap menghitung; pelepasan setelah
+  // menggeser tidak ikut menghitung. Posisi disimpan sebagai pecahan arena di Simpanan.
+  const arena = el("div", "tasbih-arena");
+  arena.appendChild(lingkar);
+  kolom.appendChild(arena);
+  const jepit01 = (v) => Math.min(1, Math.max(0, Number.isFinite(v) ? v : 0.5));
+  let posX = jepit01(Simpanan.get("tasbihPosX"));
+  let posY = jepit01(Simpanan.get("tasbihPosY"));
+  const terapkanPosisi = () => {
+    const ruangX = Math.max(0, arena.clientWidth - 220);
+    const ruangY = Math.max(0, arena.clientHeight - 220);
+    lingkar.style.left = `${posX * ruangX}px`;
+    lingkar.style.top = `${posY * ruangY}px`;
+  };
+  requestAnimationFrame(terapkanPosisi);
+  window.addEventListener("resize", terapkanPosisi, { once: true });
+  let timerTahan = null, menggeser = false, abaikanKlik = false, awalX = 0, awalY = 0, awalPosX = 0, awalPosY = 0;
+  lingkar.addEventListener("pointerdown", (e) => {
+    awalX = e.clientX; awalY = e.clientY; awalPosX = posX; awalPosY = posY;
+    timerTahan = setTimeout(() => {
+      menggeser = true; abaikanKlik = true;
+      lingkar.classList.add("digeser");
+      lingkar.setPointerCapture(e.pointerId);
+      if (navigator.vibrate) navigator.vibrate(30);
+    }, 350);
+  });
+  lingkar.addEventListener("pointermove", (e) => {
+    if (!menggeser) return;
+    const ruangX = Math.max(1, arena.clientWidth - 220);
+    const ruangY = Math.max(1, arena.clientHeight - 220);
+    posX = jepit01(awalPosX + (e.clientX - awalX) / ruangX);
+    posY = jepit01(awalPosY + (e.clientY - awalY) / ruangY);
+    terapkanPosisi();
+  });
+  const selesaiGeser = () => {
+    clearTimeout(timerTahan);
+    if (menggeser) {
+      menggeser = false;
+      lingkar.classList.remove("digeser");
+      Simpanan.set("tasbihPosX", posX);
+      Simpanan.set("tasbihPosY", posY);
+    }
+  };
+  lingkar.addEventListener("pointerup", selesaiGeser);
+  lingkar.addEventListener("pointercancel", selesaiGeser);
+  lingkar.addEventListener("click", (e) => {
+    if (abaikanKlik) { abaikanKlik = false; e.stopImmediatePropagation(); e.preventDefault(); }
+  }, true);
   kolom.appendChild(kartuKeterangan(
     "Hitungan tersimpan per hari di peramban; ketukan memberi umpan balik getar/beep sesuai " +
-    "Pengaturan (bawaan: getar)."));
+    "Pengaturan (bawaan: getar). Tekan dan tahan tombol lalu seret untuk memindahkannya."));
 };
 
 Layar["tasbih-riwayat"] = (wadah) => {

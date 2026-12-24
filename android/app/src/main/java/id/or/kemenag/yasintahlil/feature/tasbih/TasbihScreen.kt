@@ -5,7 +5,10 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.gestures.detectDragGesturesAfterLongPress
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
+import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -39,6 +42,11 @@ import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.unit.IntOffset
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
@@ -167,46 +175,95 @@ fun TasbihScreen(go: (String) -> Unit) {
             else MaterialTheme.colorScheme.surfaceVariant
         val warnaIsi = if (tercapai) MaterialTheme.colorScheme.onPrimary
             else MaterialTheme.colorScheme.onSurfaceVariant
-        Box(
-            Modifier
-                .align(Alignment.CenterHorizontally)
-                .padding(top = 8.dp)
-                .size(220.dp)
-                .clip(CircleShape)
-                .background(latar)
-                .border(4.dp, MaterialTheme.colorScheme.primary.copy(alpha = 0.3f), CircleShape)
-                .clickable {
-                    val lama = s.hitung
-                    val mode = s.umbal
-                    vm.tap()
-                    when (mode) {
-                        UmpanBalikTasbih.BEEP -> bunyi.bunyi(UmpanBalikTasbih.persen(s.volBeep))
-                        UmpanBalikTasbih.DIAM -> {}
-                        else -> getar.performHapticFeedback(HapticFeedbackType.LongPress)
+        // Arena geser: tombol dapat dipindah dengan tap-hold lalu seret ke posisi yang
+        // diinginkan (permintaan pengguna 2026-12-24); ketukan biasa tetap menambah hitungan
+        // dan pelepasan setelah menggeser tidak ikut menghitung. Posisi disimpan sebagai
+        // pecahan arena (TasbihViewModel.simpanPosisi) agar tetap di tempatnya saat layar
+        // dibuka lagi dan masuk akal di lebar layar mana pun.
+        var geser by remember { mutableStateOf<Offset?>(null) }
+        var sedangGeser by remember { mutableStateOf(false) }
+        val kepadatan = LocalDensity.current
+        BoxWithConstraints(Modifier.fillMaxWidth().height(440.dp)) {
+            val diameter = 220.dp
+            val ruangX = (maxWidth - diameter).coerceAtLeast(0.dp)
+            val ruangY = (maxHeight - diameter).coerceAtLeast(0.dp)
+            val pecahan = geser ?: Offset(s.posX, s.posY)
+            Box(
+                Modifier
+                    .offset {
+                        IntOffset(
+                            (pecahan.x * with(kepadatan) { ruangX.toPx() }).toInt(),
+                            (pecahan.y * with(kepadatan) { ruangY.toPx() }).toInt(),
+                        )
                     }
-                    if (s.target > 0 && lama < s.target && lama + 1 >= s.target &&
-                        mode != UmpanBalikTasbih.DIAM
-                    ) {
-                        lewatTarget = true
+                    .size(diameter)
+                    .graphicsLayer {
+                        val skala = if (sedangGeser) 1.06f else 1f
+                        scaleX = skala; scaleY = skala
+                        shadowElevation = if (sedangGeser) 24f else 0f
+                        shape = CircleShape; clip = false
                     }
-                },
-            contentAlignment = Alignment.Center,
-        ) {
-            Column(
-                horizontalAlignment = Alignment.CenterHorizontally,
-                verticalArrangement = Arrangement.spacedBy(4.dp),
+                    .clip(CircleShape)
+                    .background(latar)
+                    .border(4.dp, MaterialTheme.colorScheme.primary.copy(alpha = 0.3f), CircleShape)
+                    .pointerInput(ruangX, ruangY) {
+                        detectDragGesturesAfterLongPress(
+                            onDragStart = {
+                                sedangGeser = true
+                                geser = Offset(s.posX, s.posY)
+                                getar.performHapticFeedback(HapticFeedbackType.LongPress)
+                            },
+                            onDragEnd = {
+                                sedangGeser = false
+                                geser?.let { vm.simpanPosisi(it.x, it.y) }
+                                geser = null
+                            },
+                            onDragCancel = { sedangGeser = false; geser = null },
+                            onDrag = { perubahan, jumlah ->
+                                perubahan.consume()
+                                val kini = geser ?: Offset(s.posX, s.posY)
+                                val dx = if (ruangX > 0.dp) jumlah.x / ruangX.toPx() else 0f
+                                val dy = if (ruangY > 0.dp) jumlah.y / ruangY.toPx() else 0f
+                                geser = Offset(
+                                    (kini.x + dx).coerceIn(0f, 1f),
+                                    (kini.y + dy).coerceIn(0f, 1f),
+                                )
+                            },
+                        )
+                    }
+                    .clickable {
+                        val lama = s.hitung
+                        val mode = s.umbal
+                        vm.tap()
+                        when (mode) {
+                            UmpanBalikTasbih.BEEP -> bunyi.bunyi(UmpanBalikTasbih.persen(s.volBeep))
+                            UmpanBalikTasbih.DIAM -> {}
+                            else -> getar.performHapticFeedback(HapticFeedbackType.LongPress)
+                        }
+                        if (s.target > 0 && lama < s.target && lama + 1 >= s.target &&
+                            mode != UmpanBalikTasbih.DIAM
+                        ) {
+                            lewatTarget = true
+                        }
+                    },
+                contentAlignment = Alignment.Center,
             ) {
-                Text(
-                    "${s.hitung}",
-                    style = MaterialTheme.typography.displayMedium,
-                    color = warnaIsi,
-                    textAlign = TextAlign.Center,
-                )
-                Text(
-                    if (putaran >= 1) "${putaran}x" else "dari ${s.target}",
-                    style = MaterialTheme.typography.labelLarge,
-                    color = warnaIsi,
-                )
+                Column(
+                    horizontalAlignment = Alignment.CenterHorizontally,
+                    verticalArrangement = Arrangement.spacedBy(4.dp),
+                ) {
+                    Text(
+                        "${s.hitung}",
+                        style = MaterialTheme.typography.displayMedium,
+                        color = warnaIsi,
+                        textAlign = TextAlign.Center,
+                    )
+                    Text(
+                        if (putaran >= 1) "${putaran}x" else "dari ${s.target}",
+                        style = MaterialTheme.typography.labelLarge,
+                        color = warnaIsi,
+                    )
+                }
             }
         }
     }
@@ -272,6 +329,10 @@ fun TasbihInfoScreen() {
             "Hitungan ketukan dimulai dari 0 setiap ganti hari secara otomatis. Tujuh hari " +
             "terakhir tetap tersimpan dan dapat dibuka lewat tombol \"Riwayat 7 hari\" di " +
             "layar Tasbih.",
+        "Memindah tombol" to
+            "Tekan dan tahan lingkaran tasbih, lalu seret ke posisi yang diinginkan dan " +
+            "lepaskan. Ketukan biasa tetap menambah hitungan, dan posisi tombol tersimpan " +
+            "untuk kunjungan berikutnya.",
         "Target bawaan" to
             "Pilihan target tersedia 33, 99, 100, 999, atau \"Lainnya\" untuk angka sendiri. " +
             "Target tersimpan per hari; mengganti target tidak menghapus hitungan yang sudah " +

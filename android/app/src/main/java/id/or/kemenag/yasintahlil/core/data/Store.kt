@@ -100,6 +100,13 @@ class Store(private val ctx: Context) {
          * volume tiap kali hanya ingin berpindah mode.
          */
         val TASBIH_BEEP_VOL = floatPreferencesKey("tasbih_beep_vol")
+        /**
+         * Posisi tombol lingkaran Tasbih Digital sebagai pecahan 0–1 dari arena gesernya
+         * (permintaan pengguna 2026-12-24: tap-hold lalu pindah ke posisi yang diinginkan).
+         * Pecahan, bukan piksel, agar posisi yang sama masuk akal di lebar layar mana pun.
+         */
+        val TASBIH_POS_X = floatPreferencesKey("tasbih_pos_x")
+        val TASBIH_POS_Y = floatPreferencesKey("tasbih_pos_y")
         val TAHLIL_SUSUNAN = stringPreferencesKey("tahlil_susunan")
         /** Susunan tahlil buatan pengguna: CSV id bagian, urut. Kosong = belum disusun. */
         val TAHLIL_CUSTOM = stringPreferencesKey("tahlil_custom")

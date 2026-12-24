@@ -5,6 +5,14 @@ Versi mengikuti [Semantic Versioning](https://semver.org/lang/id/).
 
 ## [Unreleased]
 
+### Ditambah
+- **Tombol Tasbih Digital dapat dipindah** (permintaan pengguna, 2026-12-24): tekan dan tahan
+  lingkaran tasbih lalu seret ke posisi yang diinginkan di dalam arena gesernya, di Android
+  maupun web. Ketukan biasa tetap menambah hitungan, pelepasan setelah menggeser tidak ikut
+  menghitung, dan posisi tersimpan (pecahan arena di DataStore/`Simpanan`) untuk kunjungan
+  berikutnya.
+
+
 ### Diubah
 - **Seluruh gambar aplikasi digambar ulang sebagai PNG baru** (permintaan pengguna, 2026-12-24):
   93 gambar lama berformat vektor (44 ilustrasi posisi Android `res/drawable/posisi_*.xml`,

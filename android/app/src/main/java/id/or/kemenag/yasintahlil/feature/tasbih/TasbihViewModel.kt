@@ -39,6 +39,9 @@ data class TasbihState(
     val umbal: String = UmpanBalikTasbih.BAWAAN,
     /** Volume beep 0–1; hanya berarti bila [umbal] bernilai `beep`. */
     val volBeep: Float = UmpanBalikTasbih.VOL_BAWAAN,
+    /** Posisi tombol lingkaran (pecahan 0–1 arena geser); bawaan tengah-atas seperti semula. */
+    val posX: Float = 0.5f,
+    val posY: Float = 0.15f,
 ) {
     /** Target dianggap tercapai bila hitungan menyamai/melebihi target yang sah. */
     val targetTercapai: Boolean get() = target > 0 && hitung >= target
@@ -94,6 +97,26 @@ class TasbihViewModel @Inject constructor(
             store.flow(Store.TASBIH_BEEP_VOL, UmpanBalikTasbih.VOL_BAWAAN).collect { vol ->
                 _state.update { it.copy(volBeep = UmpanBalikTasbih.volume(vol)) }
             }
+        }
+        viewModelScope.launch {
+            store.flow(Store.TASBIH_POS_X, 0.5f).collect { x ->
+                _state.update { it.copy(posX = x.coerceIn(0f, 1f)) }
+            }
+        }
+        viewModelScope.launch {
+            store.flow(Store.TASBIH_POS_Y, 0.15f).collect { y ->
+                _state.update { it.copy(posY = y.coerceIn(0f, 1f)) }
+            }
+        }
+    }
+
+    /** Simpan posisi tombol setelah digeser (tap-hold lalu pindah); pecahan 0–1 arena. */
+    fun simpanPosisi(x: Float, y: Float) {
+        val cx = x.coerceIn(0f, 1f); val cy = y.coerceIn(0f, 1f)
+        _state.update { it.copy(posX = cx, posY = cy) }
+        viewModelScope.launch {
+            store.set(Store.TASBIH_POS_X, cx)
+            store.set(Store.TASBIH_POS_Y, cy)
         }
     }
 
