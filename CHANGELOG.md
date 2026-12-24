@@ -20,8 +20,9 @@ Versi mengikuti [Semantic Versioning](https://semver.org/lang/id/).
     sejajar bahu, siku terangkat menjauh dari lambung, ujung jari kaki ditekuk; duduk antara
     dua sujud dan tasyahud awal iftirasy dengan telunjuk diacungkan dan jari lain digenggam;
     tasyahud akhir dan salam tawarruk. Deskripsi posisi di `Posture.kt` dan web diselaraskan.
-  - **Ikon peluncur** 3 layer PNG baru (`ic_launcher_foreground/background/monochrome.png`,
-    medali mihrab emas, bulan sabit, buku terbuka di atas teal tua), **ikon web**
+  - **Ikon peluncur** 3 layer PNG baru gaya modern 3D (`ic_launcher_foreground/background/
+    monochrome.png`, lengkung mihrab emas berukir dengan cahaya lembut dan buku terbuka
+    di atas teal zamrud, tanpa bulan sabit; hasil review pengguna 2026-12-24), **ikon web**
     `web/icons/ikon.png` (termasuk `manifest.webmanifest`), dan **latar widget**
     `widget_latar.9.png` nine-patch agar sudut membulatnya tidak ikut meregang.
   - Penjaga diperbarui: `PostureTest` (48 PNG + tanda tangan PNG + tidak ada sisa vektor),

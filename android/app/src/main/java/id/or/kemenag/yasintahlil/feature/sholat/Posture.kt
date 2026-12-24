@@ -127,18 +127,21 @@ object Postures {
             "menghadap kiblat saat membaca syahadat, pandangan ke arah telunjuk.",
     )
     /**
-     * Duduk tasyahud akhir dalam bentuk tawarruk, sebagaimana digambarkan ilustrasinya dan
-     * diterangkan deskripsinya.
+     * Duduk tasyahud akhir. Sengaja **tidak** diberi label salah satu bentuk saja: yang dipakai
+     * bergantung pada jumlah rakaat, dan aplikasi tidak menanyakan jumlah rakaat sholat sunnah
+     * yang sedang dibaca. Ilustrasinya menggambarkan bentuk tawarruk, sedangkan deskripsinya
+     * menyebut kedua bentuk apa adanya.
      */
     private val TASYAHUD_AKHIR = Posture(
         listOf(VarianPosisi("", TampakPosisi(
             R.drawable.posisi_tasyahud_akhir_depan, R.drawable.posisi_tasyahud_akhir_kanan,
             R.drawable.posisi_tasyahud_akhir_kiri, R.drawable.posisi_tasyahud_akhir_belakang))),
-        "Duduk tawarruk",
-        "Duduk tawarruk pada rakaat terakhir: pantat menyentuh lantai, kaki kiri " +
-            "dikeluarkan di bawah betis kaki kanan yang tetap ditegakkan, tangan kiri rata " +
-            "di atas paha, jari tangan kanan digenggam dan telunjuk diacungkan menghadap " +
-            "kiblat, pandangan ke arah telunjuk.",
+        "Duduk akhir",
+        "Duduk pada rakaat terakhir. Pada sholat tiga atau empat rakaat: pantat menyentuh " +
+            "lantai, kaki kiri dikeluarkan di bawah betis kaki kanan yang tetap ditegakkan " +
+            "(tawarruk). Pada sholat dua rakaat: duduk iftirasy seperti duduk di antara dua " +
+            "sujud. Tangan kiri rata di atas paha, jari tangan kanan digenggam dan telunjuk " +
+            "diacungkan menghadap kiblat, pandangan ke arah telunjuk.",
     )
 
     private val QUNUT = Posture(
@@ -160,7 +163,7 @@ object Postures {
                 R.drawable.posisi_salam_kiri_kiri, R.drawable.posisi_salam_kiri_belakang)),
         ),
         "Duduk, menoleh",
-        "Masih duduk tawarruk, wajah menoleh penuh ke kanan lalu ke kiri hingga pipi " +
+        "Masih duduk tasyahud akhir, wajah menoleh penuh ke kanan lalu ke kiri hingga pipi " +
             "terlihat dari belakang.",
     )
 

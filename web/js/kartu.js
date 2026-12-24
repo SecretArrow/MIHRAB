@@ -166,18 +166,22 @@ const PosturesWeb = {
       "sholat yang lebih dari dua rakaat; tangan kiri rata di atas paha, jari tangan kanan " +
       "digenggam dan telunjuk diacungkan menghadap kiblat saat membaca syahadat, pandangan " +
       "ke arah telunjuk."],
-    tasyahud_akhir: ["tasyahud_akhir", "Duduk tawarruk", "Duduk tawarruk pada rakaat " +
-      "terakhir: pantat menyentuh lantai, kaki kiri dikeluarkan di bawah betis kaki kanan " +
-      "yang tetap ditegakkan, tangan kiri rata di atas paha, jari tangan kanan digenggam " +
-      "dan telunjuk diacungkan menghadap kiblat, pandangan ke arah telunjuk."],
-    sholawat_ibrahimiyah: ["tasyahud_akhir", "Duduk tawarruk", "Duduk tawarruk pada rakaat " +
-      "terakhir: pantat menyentuh lantai, kaki kiri dikeluarkan di bawah betis kaki kanan " +
-      "yang tetap ditegakkan, tangan kiri rata di atas paha, jari tangan kanan digenggam " +
-      "dan telunjuk diacungkan menghadap kiblat, pandangan ke arah telunjuk."],
+    tasyahud_akhir: ["tasyahud_akhir", "Duduk akhir", "Duduk pada rakaat terakhir. Pada " +
+      "sholat tiga atau empat rakaat: pantat menyentuh lantai, kaki kiri dikeluarkan di " +
+      "bawah betis kaki kanan yang tetap ditegakkan (tawarruk). Pada sholat dua rakaat: " +
+      "duduk iftirasy seperti duduk di antara dua sujud. Tangan kiri rata di atas paha, " +
+      "jari tangan kanan digenggam dan telunjuk diacungkan menghadap kiblat, pandangan ke " +
+      "arah telunjuk."],
+    sholawat_ibrahimiyah: ["tasyahud_akhir", "Duduk akhir", "Duduk pada rakaat terakhir. " +
+      "Pada sholat tiga atau empat rakaat: pantat menyentuh lantai, kaki kiri dikeluarkan " +
+      "di bawah betis kaki kanan yang tetap ditegakkan (tawarruk). Pada sholat dua rakaat: " +
+      "duduk iftirasy seperti duduk di antara dua sujud. Tangan kiri rata di atas paha, " +
+      "jari tangan kanan digenggam dan telunjuk diacungkan menghadap kiblat, pandangan ke " +
+      "arah telunjuk."],
     qunut: ["qunut", "Berdiri, telapak menengadah", "Berdiri tegak setelah i'tidal rakaat " +
       "terakhir; kedua tangan diangkat setinggi dada dengan telapak menengadah ke atas, " +
       "jari rapat, pandangan ke tempat sujud."],
-    salam: ["salam_kanan", "Duduk, menoleh", "Masih duduk tawarruk, wajah menoleh penuh ke " +
+    salam: ["salam_kanan", "Duduk, menoleh", Masih duduk tasyahud akhir, wajah menoleh penuh ke " +
       "kanan lalu ke kiri hingga pipi terlihat dari belakang."],
   },
   /** Grid ilustrasi untuk id bacaan; salam dua varian (kanan/kiri). */
