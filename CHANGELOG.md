@@ -5,6 +5,38 @@ Versi mengikuti [Semantic Versioning](https://semver.org/lang/id/).
 
 ## [Unreleased]
 
+### Diubah
+- **Seluruh gambar aplikasi digambar ulang sebagai PNG baru** (permintaan pengguna, 2026-12-24):
+  93 gambar lama berformat vektor (44 ilustrasi posisi Android `res/drawable/posisi_*.xml`,
+  44 salinan web `web/img/posisi/*.svg`, ikon peluncur 3 layer, ikon web `icons/ikon.svg`,
+  latar widget) dihapus dan diganti gambar baru satu gaya flat — jubah zamrud, kopiah gading,
+  sajadah bermotif lengkung mihrab, tanpa teks — yang digambar `tools/buat_gambar.py`:
+  - **Gerakan sholat 12 posisi x 4 tampak = 48 PNG** (`res/drawable-nodpi/posisi_*.png`,
+    salinan sama persis di `web/img/posisi/`): qunut kini punya posisinya sendiri (kedua
+    telapak menengadah setinggi dada), tidak lagi meminjam gambar takbir. Rincian posisi
+    diperbaiki: takbir ujung jari setinggi telinga atas dan ibu jari dekat cuping telinga;
+    bersedekap tangan kanan menggenggam pergelangan kiri di bawah dada di atas pusar; rukuk
+    kepala segaris punggung dan jari menggenggam lutut direnggangkan; sujud telapak rata
+    sejajar bahu, siku terangkat menjauh dari lambung, ujung jari kaki ditekuk; duduk antara
+    dua sujud dan tasyahud awal iftirasy dengan telunjuk diacungkan dan jari lain digenggam;
+    tasyahud akhir dan salam tawarruk. Deskripsi posisi di `Posture.kt` dan web diselaraskan.
+  - **Ikon peluncur** 3 layer PNG baru (`ic_launcher_foreground/background/monochrome.png`,
+    medali mihrab emas, bulan sabit, buku terbuka di atas teal tua), **ikon web**
+    `web/icons/ikon.png` (termasuk `manifest.webmanifest`), dan **latar widget**
+    `widget_latar.9.png` nine-patch agar sudut membulatnya tidak ikut meregang.
+  - Penjaga diperbarui: `PostureTest` (48 PNG + tanda tangan PNG + tidak ada sisa vektor),
+    `IconAndThemeResourcesTest`, `WidgetJadwalTest`.
+
+### Diperbaiki
+- **Tampak kanan dan kiri ilustrasi posisi dahulu berkas yang identik persis**, dan tolehan
+  salam pada tampak depan terbalik (menoleh ke kanan orangnya digambar ke kanan gambar).
+  Kini tampak kanan adalah pandangan dari sisi kanan orangnya (kiblat ke kanan gambar),
+  tampak kiri sebaliknya, dan arah toleh salam benar dari keempat tampak.
+- **Web: ilustrasi salam tidak pernah tampil** (`salam` tidak ada di peta posisi `kartu.js`,
+  sehingga cabang dua variannya mati), tasyahud awal/akhir meminjam gambar duduk biasa, dan
+  qunut meminjam gambar takbir. Peta posisi web kini lengkap dan sama dengan Android;
+  salah ketik deskripsi ("Dahulu, hidung…", "I tidal") ikut diperbaiki.
+
 ## [1.29.0] - 2026-12-23
 
 ### Diubah

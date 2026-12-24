@@ -80,17 +80,14 @@ class WidgetJadwalTest {
     }
 
     @Test
-    fun latarWidgetAdalahBentukBerwarnaPalet() {
-        val berkas = res("drawable/widget_latar.xml")
-        assertTrue("drawable/widget_latar.xml tidak ada", berkas.isFile)
-        val xml = berkas.readText()
-        assertTrue("latar widget bukan shape", xml.contains("<shape"))
-        assertTrue("latar widget tanpa sudut membulat", xml.contains("<corners"))
-        assertTrue(
-            "latar widget memakai warna di luar palet colors.xml — identitas zamrud harusnya " +
-                "datang dari @color, bukan hex lepas yang bisa menyimpang diam-diam",
-            xml.contains("@color/"),
-        )
+    fun latarWidgetAdalahPngNinePatch() {
+        // Latar widget adalah PNG nine-patch (sudut membulat tidak ikut meregang),
+        // digambar tools/buat_gambar.py dengan palet zamrud aplikasi.
+        val berkas = res("drawable-nodpi/widget_latar.9.png")
+        assertTrue("drawable-nodpi/widget_latar.9.png tidak ada", berkas.isFile)
+        val tandaPng = byteArrayOf(0x89.toByte(), 0x50, 0x4E, 0x47)
+        assertTrue("widget_latar.9.png bukan berkas PNG",
+            berkas.readBytes().take(4).toByteArray().contentEquals(tandaPng))
     }
 
     // ---- Manifes ------------------------------------------------------------------------

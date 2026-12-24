@@ -27,8 +27,15 @@ class IconAndThemeResourcesTest {
     fun peluncur_memakai_ikon_adaptif() {
         assertTrue("ic_launcher.xml (adaptif) tidak ada", res("mipmap-anydpi-v26/ic_launcher.xml").isFile)
         assertTrue("ic_launcher_round.xml (adaptif) tidak ada", res("mipmap-anydpi-v26/ic_launcher_round.xml").isFile)
-        assertTrue("ic_launcher_foreground tidak ada", res("drawable/ic_launcher_foreground.xml").isFile)
-        assertTrue("ic_launcher_background tidak ada", res("drawable/ic_launcher_background.xml").isFile)
+        // Layer ikon adaptif adalah PNG baru di drawable-nodpi.
+        val tandaPng = byteArrayOf(0x89.toByte(), 0x50, 0x4E, 0x47)
+        listOf("ic_launcher_foreground", "ic_launcher_background", "ic_launcher_monochrome")
+            .forEach { nama ->
+                val f = res("drawable-nodpi/$nama.png")
+                assertTrue("$nama.png tidak ada", f.isFile)
+                assertTrue("$nama.png bukan berkas PNG",
+                    f.readBytes().take(4).toByteArray().contentEquals(tandaPng))
+            }
 
         val adaptive = res("mipmap-anydpi-v26/ic_launcher.xml").readText()
         assertTrue("Ikon adaptif tanpa layer background", adaptive.contains("android:drawable=\"@drawable/ic_launcher_background\""))

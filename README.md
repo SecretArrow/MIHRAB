@@ -28,7 +28,9 @@ Jangan commit token/API key. Pakai GitHub Secrets.
   sendiri), `format_teks.py` (higiene teks: akhir baris LF,
   spasi ekor, tepat satu baris baru di akhir; `--fix` merapikan di tempat), `naik_versi.py`
   (kenaikan versi rilis otomatis: `versionName`/`versionCode` + CHANGELOG; dipanggil
-  `auto-release.yml`). Semuanya Python murni dan dapat dijalankan lokal tanpa membangun proyek.
+  `auto-release.yml`), `buat_gambar.py` (menggambar ulang seluruh gambar aplikasi sebagai
+  PNG: 48 ilustrasi posisi sholat Android + web, ikon peluncur, ikon web, latar widget;
+  butuh Pillow). Semuanya Python dan dapat dijalankan lokal tanpa membangun proyek.
 
 ## Build (via GitHub Actions, bukan lokal)
 - PR: validasi konten + lint + unit test + build debug/release (R8) (3-6 mnt).

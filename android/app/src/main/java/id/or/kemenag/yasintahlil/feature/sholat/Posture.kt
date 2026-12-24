@@ -6,11 +6,14 @@ import id.or.kemenag.yasintahlil.core.sholat.BacaanSholat
 /**
  * Ilustrasi kartun posisi tubuh tiap gerakan sholat.
  *
- * Setiap gerakan digambar dari **empat arah** — depan, kanan, kiri, belakang — sebagai kartun flat
- * **tanpa teks** di dalam gambar: jubah gading, kopiah zamrud, garis luar zamrud gelap, sesuai
- * palet tema aplikasi. Keempat tampak dibangun dari satu kerangka 3D yang sama sehingga tidak
- * pernah saling bertentangan (mis. kepala pada tampak kanan selalu di sisi yang benar); berkasnya
- * adalah `res/drawable/posisi_<gerakan>_<tampak>.xml` dan dijaga utuh oleh `PostureTest`.
+ * Setiap gerakan digambar dari **empat arah** — depan, kanan, kiri, belakang — sebagai ilustrasi
+ * flat **tanpa teks** di dalam gambar: jubah zamrud, kopiah gading, sajadah bermotif lengkung
+ * mihrab, sesuai palet tema aplikasi. Berkasnya PNG
+ * `res/drawable-nodpi/posisi_<gerakan>_<tampak>.png` (12 gerakan x 4 tampak = 48 gambar, sama
+ * persis dengan salinan web di `web/img/posisi/`), digambar oleh `tools/buat_gambar.py` dan
+ * dijaga utuh oleh `PostureTest`. Tampak kanan adalah pandangan dari sisi kanan orangnya
+ * (arah kiblat ke kanan gambar) dan tampak kiri sebaliknya — keduanya tidak pernah berkas yang
+ * sama; pada tampak depan, menoleh ke kanan orangnya berarti ke kiri gambar.
  *
  * Awalnya ilustrasinya sengaja berupa skema garis tanpa figuratif. Permintaan pengguna
  * (2026-10-15) mengubah arah itu secara eksplisit: *buat ulang seluruh gambar gerakan sholat
@@ -19,7 +22,8 @@ import id.or.kemenag.yasintahlil.core.sholat.BacaanSholat
  *
  * Beberapa bacaan berbagi posisi yang sama (mis. iftitah, Fatihah, dan surat pendek sama-sama
  * dibaca sambil bersedekap), dan salam memuat **dua varian** posisi — menoleh ke kanan lalu ke
- * kiri — karena keduanya memang dua gerakan yang berurutan, bukan satu.
+ * kiri — karena keduanya memang dua gerakan yang berurutan, bukan satu. Qunut punya posisinya
+ * sendiri (kedua telapak menengadah), tidak lagi meminjam gambar takbir.
  */
 data class TampakPosisi(
     val depan: Int,
@@ -48,8 +52,7 @@ data class Posture(
 
 /**
  * Pemetaan id bacaan ([ContentRepo.sholatBacaan]) ke posisi tubuhnya. Beberapa bacaan
- * berbagi posisi yang sama (mis. iftitah dan Fatihah sama-sama berdiri sedekap); qunut
- * digambar dengan tangan terangkat seperti takbir — beda tinggi telapaknya tidak dibedakan.
+ * berbagi posisi yang sama (mis. iftitah dan Fatihah sama-sama berdiri sedekap).
  */
 object Postures {
 
@@ -66,24 +69,26 @@ object Postures {
             R.drawable.posisi_takbir_depan, R.drawable.posisi_takbir_kanan,
             R.drawable.posisi_takbir_kiri, R.drawable.posisi_takbir_belakang))),
         "Berdiri, tangan diangkat",
-        "Berdiri tegak; kedua tangan diangkat sejajar bahu atau telinga dengan jari santai " +
-            "dan telapak menghadap kiblat, lalu diletakkan kembali bersedekap.",
+        "Berdiri tegak; kedua tangan diangkat setinggi bahu, ujung jari setinggi telinga " +
+            "atas dan ibu jari dekat cuping telinga, telapak menghadap kiblat dengan jari " +
+            "rapat, lalu diletakkan kembali bersedekap.",
     )
     private val SEDEKAP = Posture(
         listOf(VarianPosisi("", TampakPosisi(
             R.drawable.posisi_sedekap_depan, R.drawable.posisi_sedekap_kanan,
             R.drawable.posisi_sedekap_kiri, R.drawable.posisi_sedekap_belakang))),
         "Bersedekap",
-        "Berdiri tegak; tangan kanan diletakkan di atas punggung tangan kiri, di atas dada " +
-            "atau antara dada dan pusar, pandangan tetap ke tempat sujud.",
+        "Berdiri tegak; tangan kanan menggenggam pergelangan tangan kiri di bawah dada, " +
+            "di atas pusar, pandangan tetap ke tempat sujud.",
     )
     private val RUKUK = Posture(
         listOf(VarianPosisi("", TampakPosisi(
             R.drawable.posisi_rukuk_depan, R.drawable.posisi_rukuk_kanan,
             R.drawable.posisi_rukuk_kiri, R.drawable.posisi_rukuk_belakang))),
         "Rukuk",
-        "Membungkuk dengan punggung rata sejajar lantai, kedua tangan memegang " +
-            "lutut, pandangan ke tempat sujud.",
+        "Membungkuk dengan punggung rata sejajar lantai dan kepala segaris punggung, " +
+            "kedua tangan menggenggam lutut dengan jari direnggangkan, kaki lurus, " +
+            "pandangan ke tempat sujud.",
     )
     private val ITIDAL = Posture(
         listOf(VarianPosisi("", TampakPosisi(
@@ -98,40 +103,51 @@ object Postures {
             R.drawable.posisi_sujud_depan, R.drawable.posisi_sujud_kanan,
             R.drawable.posisi_sujud_kiri, R.drawable.posisi_sujud_belakang))),
         "Sujud",
-        "Turun hingga dahi dan hidung menyentuh lantai; kedua telapak tangan, kedua " +
-            "lutut, dan kedua ujung kaki juga menempel lantai (tujuh anggota sujud).",
+        "Turun hingga dahi dan hidung menempel lantai; kedua telapak tangan rata sejajar " +
+            "bahu dengan jari rapat menghadap kiblat, siku terangkat dan menjauh dari " +
+            "lambung, perut menjauh dari paha, kedua lutut menempel, dan ujung jari kaki " +
+            "ditekuk menghadap kiblat (tujuh anggota sujud).",
     )
     private val DUDUK = Posture(
         listOf(VarianPosisi("", TampakPosisi(
             R.drawable.posisi_duduk_depan, R.drawable.posisi_duduk_kanan,
             R.drawable.posisi_duduk_kiri, R.drawable.posisi_duduk_belakang))),
         "Duduk iftirasy",
-        "Duduk di atas kaki kiri yang terlipat, kaki kanan tegak, kedua tangan " +
-            "diletakkan di atas paha, pandangan ke arah jari telunjuk.",
+        "Duduk iftirasy: duduk di atas kaki kiri yang dibentangkan, kaki kanan ditegakkan " +
+            "dengan ujung jari kaki menghadap kiblat, kedua tangan di atas paha dekat lutut " +
+            "dengan jari direnggangkan, pandangan ke tempat sujud.",
     )
     private val TASYAHUD_AWAL = Posture(
         listOf(VarianPosisi("", TampakPosisi(
             R.drawable.posisi_tasyahud_awal_depan, R.drawable.posisi_tasyahud_awal_kanan,
             R.drawable.posisi_tasyahud_awal_kiri, R.drawable.posisi_tasyahud_awal_belakang))),
         "Duduk iftirasy",
-        "Duduk iftirasy pada rakaat kedua sholat yang lebih dari dua rakaat; jari telunjuk " +
-            "tangan kanan diacungkan menghadap kiblat saat membaca syahadat.",
+        "Duduk iftirasy pada rakaat kedua sholat yang lebih dari dua rakaat; tangan kiri " +
+            "rata di atas paha, jari tangan kanan digenggam dan telunjuk diacungkan " +
+            "menghadap kiblat saat membaca syahadat, pandangan ke arah telunjuk.",
     )
     /**
-     * Duduk tasyahud akhir. Sengaja **tidak** diberi label salah satu bentuk saja: yang dipakai
-     * bergantung pada jumlah rakaat, dan aplikasi tidak menanyakan jumlah rakaat sholat sunnah
-     * yang sedang dibaca. Kartunnya menggambarkan bentuk tawarruk, sedangkan deskripsinya
-     * menyebut kedua bentuk apa adanya.
+     * Duduk tasyahud akhir dalam bentuk tawarruk, sebagaimana digambarkan ilustrasinya dan
+     * diterangkan deskripsinya.
      */
     private val TASYAHUD_AKHIR = Posture(
         listOf(VarianPosisi("", TampakPosisi(
             R.drawable.posisi_tasyahud_akhir_depan, R.drawable.posisi_tasyahud_akhir_kanan,
             R.drawable.posisi_tasyahud_akhir_kiri, R.drawable.posisi_tasyahud_akhir_belakang))),
-        "Duduk akhir",
-        "Duduk pada rakaat terakhir. Pada sholat tiga atau empat rakaat: pantat menyentuh " +
-            "lantai dengan kaki kiri di bawah kaki kanan (tawarruk). Pada sholat dua rakaat: " +
-            "duduk iftirasy seperti duduk di antara dua sujud. Kedua tangan di atas paha, " +
-            "pandangan ke arah jari telunjuk.",
+        "Duduk tawarruk",
+        "Duduk tawarruk pada rakaat terakhir: pantat menyentuh lantai, kaki kiri " +
+            "dikeluarkan di bawah betis kaki kanan yang tetap ditegakkan, tangan kiri rata " +
+            "di atas paha, jari tangan kanan digenggam dan telunjuk diacungkan menghadap " +
+            "kiblat, pandangan ke arah telunjuk.",
+    )
+
+    private val QUNUT = Posture(
+        listOf(VarianPosisi("", TampakPosisi(
+            R.drawable.posisi_qunut_depan, R.drawable.posisi_qunut_kanan,
+            R.drawable.posisi_qunut_kiri, R.drawable.posisi_qunut_belakang))),
+        "Berdiri, telapak menengadah",
+        "Berdiri tegak setelah i'tidal rakaat terakhir; kedua tangan diangkat setinggi " +
+            "dada dengan telapak menengadah ke atas, jari rapat, pandangan ke tempat sujud.",
     )
     /** Salam menoleh dua arah — dua varian, bukan satu, karena keduanya gerakan berurutan. */
     private val SALAM = Posture(
@@ -144,8 +160,8 @@ object Postures {
                 R.drawable.posisi_salam_kiri_kiri, R.drawable.posisi_salam_kiri_belakang)),
         ),
         "Duduk, menoleh",
-        "Masih duduk tasyahud akhir, wajah menoleh ke kanan lalu ke kiri hingga " +
-            "pipi terlihat dari belakang.",
+        "Masih duduk tawarruk, wajah menoleh penuh ke kanan lalu ke kiri hingga pipi " +
+            "terlihat dari belakang.",
     )
 
     /**
@@ -167,7 +183,7 @@ object Postures {
         BacaanSholat.TASYAHUD_AWAL to TASYAHUD_AWAL,
         BacaanSholat.TASYAHUD_AKHIR to TASYAHUD_AKHIR,
         BacaanSholat.SHOLAWAT_IBRAHIMIYAH to TASYAHUD_AKHIR,
-        BacaanSholat.QUNUT to TAKBIR,
+        BacaanSholat.QUNUT to QUNUT,
         BacaanSholat.SALAM to SALAM,
     )
 

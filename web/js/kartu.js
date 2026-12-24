@@ -135,38 +135,50 @@ function layarPenuh(aktif) {
   document.body.classList.toggle("layar-penuh", aktif);
 }
 
-/** Ilustrasi posisi sholat: grid 4 tampak SVG (Posture.kt → web/img/posisi). */
+/** Ilustrasi posisi sholat: grid 4 tampak PNG (Posture.kt → web/img/posisi).
+ *  Deskripsi sama persis dengan Posture.kt; salam dua varian tolehan. */
 const PosturesWeb = {
   PETA: {
     niat: ["kiyam", "Berdiri tegak", "Berdiri tegak menghadap kiblat, kedua kaki direnggangkan " +
       "secukupnya, pandangan tertuju ke tempat sujud, kedua tangan rileks di sisi badan."],
-    takbir: ["takbir", "Berdiri, tangan diangkat", "Berdiri tegak; kedua tangan diangkat sejajar " +
-      "bahu atau telinga dengan jari santai dan telapak menghadap kiblat, lalu diletakkan " +
-      "kembali bersedekap."],
-    iftitah: ["sedekap", "Bersedekap", "Berdiri tegak; tangan kanan diletakkan di atas punggung " +
-      "tangan kiri, di atas dada atau antara dada dan pusar, pandangan tetap ke tempat sujud."],
-    fatihah: ["sedekap", "Bersedekap", "Berdiri tegak; tangan kanan diletakkan di atas punggung " +
-      "tangan kiri, di atas dada atau antara dada dan pusar, pandangan tetap ke tempat sujud."],
-    surat_setelah_fatihah: ["sedekap", "Bersedekap", "Berdiri tegak; tangan kanan diletakkan di " +
-      "atas punggung tangan kiri, di atas dada atau antara dada dan pusar, pandangan tetap ke " +
-      "tempat sujud."],
-    rukuk: ["rukuk", "Rukuk", "Tubuh membungkuk; punggung lurus sejajar kaki, kedua tangan " +
-      "memegang lutut, pandangan ke tempat sujud."],
-    itidal: ["itidal", "I tidal — bangkit dari rukuk", "Bangkit dari rukuk hingga berdiri tegak " +
-      "kembali; kedua tangan dilepas lurus di sisi badan dan tubuh ditenangkan sejenak sebelum " +
-      "sujud."],
-    sujud: ["sujud", "Sujud", "Dahulu, hidung, kedua telapak tangan, kedua lutut, dan kedua ujung " +
-      "kaki menempel lantai (tujuh anggota sujud)."],
-    duduk: ["duduk", "Duduk di antara dua sujud", "Duduk iftirasy — berat badan di kaki kiri, " +
-      "kedua tangan di atas paha, pandangan ke tempat sujud."],
-    tasyahud_awal: ["duduk", "Duduk tasyahud awal", "Duduk iftirasy seperti duduk di antara dua " +
-      "sujud. Kedua tangan di atas paha, telunjuk kanan diangkat saat menyebut asy-syahadat."],
-    tasyahud_akhir: ["duduk", "Duduk tasyahud akhir", "Masih duduk tasyahud akhir sebelum salam; " +
-      "tasyahud dibaca penuh lalu salam."],
-    sholawat_ibrahimiyah: ["duduk", "Duduk tasyahud akhir", "Masih duduk tasyahud akhir saat " +
-      "membaca sholawat kepada Nabi ﷺ."],
-    qunut: ["takbir", "Qunut — tangan terangkat", "Berdiri; kedua tangan terangkat seperti takbir " +
-      "saat membaca doa qunut (Subuh)."],
+    takbir: ["takbir", "Berdiri, tangan diangkat", "Berdiri tegak; kedua tangan diangkat " +
+      "setinggi bahu, ujung jari setinggi telinga atas dan ibu jari dekat cuping telinga, " +
+      "telapak menghadap kiblat dengan jari rapat, lalu diletakkan kembali bersedekap."],
+    iftitah: ["sedekap", "Bersedekap", "Berdiri tegak; tangan kanan menggenggam pergelangan " +
+      "tangan kiri di bawah dada, di atas pusar, pandangan tetap ke tempat sujud."],
+    fatihah: ["sedekap", "Bersedekap", "Berdiri tegak; tangan kanan menggenggam pergelangan " +
+      "tangan kiri di bawah dada, di atas pusar, pandangan tetap ke tempat sujud."],
+    surat_setelah_fatihah: ["sedekap", "Bersedekap", "Berdiri tegak; tangan kanan menggenggam " +
+      "pergelangan tangan kiri di bawah dada, di atas pusar, pandangan tetap ke tempat sujud."],
+    rukuk: ["rukuk", "Rukuk", "Membungkuk dengan punggung rata sejajar lantai dan kepala " +
+      "segaris punggung, kedua tangan menggenggam lutut dengan jari direnggangkan, kaki " +
+      "lurus, pandangan ke tempat sujud."],
+    itidal: ["itidal", "I'tidal", "Bangkit dari rukuk hingga berdiri tegak kembali; kedua " +
+      "tangan dilepas lurus di sisi badan dan tubuh ditenangkan sejenak sebelum sujud."],
+    sujud: ["sujud", "Sujud", "Turun hingga dahi dan hidung menempel lantai; kedua telapak " +
+      "tangan rata sejajar bahu dengan jari rapat menghadap kiblat, siku terangkat dan " +
+      "menjauh dari lambung, perut menjauh dari paha, kedua lutut menempel, dan ujung jari " +
+      "kaki ditekuk menghadap kiblat (tujuh anggota sujud)."],
+    duduk: ["duduk", "Duduk iftirasy", "Duduk iftirasy: duduk di atas kaki kiri yang " +
+      "dibentangkan, kaki kanan ditegakkan dengan ujung jari kaki menghadap kiblat, kedua " +
+      "tangan di atas paha dekat lutut dengan jari direnggangkan, pandangan ke tempat sujud."],
+    tasyahud_awal: ["tasyahud_awal", "Duduk iftirasy", "Duduk iftirasy pada rakaat kedua " +
+      "sholat yang lebih dari dua rakaat; tangan kiri rata di atas paha, jari tangan kanan " +
+      "digenggam dan telunjuk diacungkan menghadap kiblat saat membaca syahadat, pandangan " +
+      "ke arah telunjuk."],
+    tasyahud_akhir: ["tasyahud_akhir", "Duduk tawarruk", "Duduk tawarruk pada rakaat " +
+      "terakhir: pantat menyentuh lantai, kaki kiri dikeluarkan di bawah betis kaki kanan " +
+      "yang tetap ditegakkan, tangan kiri rata di atas paha, jari tangan kanan digenggam " +
+      "dan telunjuk diacungkan menghadap kiblat, pandangan ke arah telunjuk."],
+    sholawat_ibrahimiyah: ["tasyahud_akhir", "Duduk tawarruk", "Duduk tawarruk pada rakaat " +
+      "terakhir: pantat menyentuh lantai, kaki kiri dikeluarkan di bawah betis kaki kanan " +
+      "yang tetap ditegakkan, tangan kiri rata di atas paha, jari tangan kanan digenggam " +
+      "dan telunjuk diacungkan menghadap kiblat, pandangan ke arah telunjuk."],
+    qunut: ["qunut", "Berdiri, telapak menengadah", "Berdiri tegak setelah i'tidal rakaat " +
+      "terakhir; kedua tangan diangkat setinggi dada dengan telapak menengadah ke atas, " +
+      "jari rapat, pandangan ke tempat sujud."],
+    salam: ["salam_kanan", "Duduk, menoleh", "Masih duduk tawarruk, wajah menoleh penuh ke " +
+      "kanan lalu ke kiri hingga pipi terlihat dari belakang."],
   },
   /** Grid ilustrasi untuk id bacaan; salam dua varian (kanan/kiri). */
   gambar(id) {
@@ -182,7 +194,7 @@ const PosturesWeb = {
       const grid = el("div", "posisi-grid");
       ["depan", "kanan", "kiri", "belakang"].forEach((tampak) => {
         const img = document.createElement("img");
-        img.src = `img/posisi/posisi_${g}_${tampak}.svg`;
+        img.src = `img/posisi/posisi_${g}_${tampak}.png`;
         img.alt = `${label} — tampak ${tampak}` + (vl ? ` (${vl})` : "");
         img.loading = "lazy";
         grid.appendChild(img);
@@ -193,7 +205,6 @@ const PosturesWeb = {
     return kotak;
   },
 };
-
 
 const Kartu = {
   /* ── Tombol Tasbih melayang (logika sama dengan TasbihMelayang.kt) ── */
