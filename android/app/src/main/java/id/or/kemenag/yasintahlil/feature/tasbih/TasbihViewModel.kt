@@ -3,6 +3,7 @@ package id.or.kemenag.yasintahlil.feature.tasbih
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import dagger.hilt.android.lifecycle.HiltViewModel
+import id.or.kemenag.yasintahlil.core.data.BawaanPreferensi
 import id.or.kemenag.yasintahlil.core.data.Store
 import id.or.kemenag.yasintahlil.core.data.local.TasbihDao
 import id.or.kemenag.yasintahlil.core.data.local.TasbihEntity
@@ -99,12 +100,12 @@ class TasbihViewModel @Inject constructor(
             }
         }
         viewModelScope.launch {
-            store.flow(Store.TASBIH_POS_X, 0.5f).collect { x ->
+            store.flow(Store.TASBIH_POS_X, BawaanPreferensi.TASBIH_POS_X).collect { x ->
                 _state.update { it.copy(posX = x.coerceIn(0f, 1f)) }
             }
         }
         viewModelScope.launch {
-            store.flow(Store.TASBIH_POS_Y, 0.15f).collect { y ->
+            store.flow(Store.TASBIH_POS_Y, BawaanPreferensi.TASBIH_POS_Y).collect { y ->
                 _state.update { it.copy(posY = y.coerceIn(0f, 1f)) }
             }
         }

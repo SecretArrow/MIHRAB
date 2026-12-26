@@ -22,6 +22,12 @@ package id.or.kemenag.yasintahlil.core.data
  */
 object BawaanPreferensi {
 
+    // --- Tasbih -------------------------------------------------------------------------
+
+    /** Posisi lingkaran tasbih di arena gesernya (fraksi lebar/tinggi arena, 0-1). */
+    const val TASBIH_POS_X = 0.5f
+    const val TASBIH_POS_Y = 0.15f
+
     // --- Tampilan bacaan ----------------------------------------------------------------
 
     /** Tulisan Arab, Latin, dan terjemahan tampil selama pengguna belum memilih lain. */

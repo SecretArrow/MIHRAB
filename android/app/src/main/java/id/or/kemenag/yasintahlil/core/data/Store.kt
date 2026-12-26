@@ -184,6 +184,7 @@ class Store(private val ctx: Context) {
             str(TAHLIL_CUSTOM); str(PAGE_THEME); str(COMPASS_VIEW)
             str(HIST); str(LAST); str(TAHLIL_PROG); str(ARWAH)
             flt(ARAB_SIZE); flt(LATIN_SIZE); flt(LINE_HEIGHT); flt(ADZAN_VOL); flt(TASBIH_BEEP_VOL)
+            flt(TASBIH_POS_X); flt(TASBIH_POS_Y)
             dbl(LAT); dbl(LON)
             bool(SHOW_LATIN); bool(SHOW_TRANS); bool(SHOW_ARAB); bool(USE_GPS); bool(JADWAL_IKUT)
             bool(INFO_CARD); bool(NOTIF); bool(DOA_ADZAN_REMINDER); bool(IQOMAH_ON); bool(KEEP_ON)

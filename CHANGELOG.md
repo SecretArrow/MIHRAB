@@ -47,6 +47,13 @@ Versi mengikuti [Semantic Versioning](https://semver.org/lang/id/).
   qunut meminjam gambar takbir. Peta posisi web kini lengkap dan sama dengan Android;
   salah ketik deskripsi ("Dahulu, hidung…", "I tidal") ikut diperbaiki.
 
+### Diperbaiki
+- **Backup tidak memulihkan posisi tasbih; bawaan posisi ditulis literal** (lanjutan fitur
+  tap-hold geser tasbih 2026-12-24): kunci `tasbih_pos_x/y` kini ikut diimpor `importJson`
+  (sebelumnya kembali ke bawaan diam-diam saat backup dipulihkan), nilai bawaannya
+  `0.5f`/`0.15f` dipindah ke `BawaanPreferensi` dan dipakai `TasbihViewModel` — memenuhi
+  penjaga `StoreBackupLengkapTest` dan `BawaanPreferensiTest`.
+
 ## [1.29.0] - 2026-12-23
 
 ### Diubah
