@@ -5,6 +5,8 @@ Versi mengikuti [Semantic Versioning](https://semver.org/lang/id/).
 
 ## [Unreleased]
 
+## [1.30.0] - 2026-12-26
+
 ### Ditambah
 - **Tombol Tasbih Digital dapat dipindah** (permintaan pengguna, 2026-12-24): tekan dan tahan
   lingkaran tasbih lalu seret ke posisi yang diinginkan di dalam arena gesernya, di Android
@@ -53,6 +55,8 @@ Versi mengikuti [Semantic Versioning](https://semver.org/lang/id/).
   (sebelumnya kembali ke bawaan diam-diam saat backup dipulihkan), nilai bawaannya
   `0.5f`/`0.15f` dipindah ke `BawaanPreferensi` dan dipakai `TasbihViewModel` — memenuhi
   penjaga `StoreBackupLengkapTest` dan `BawaanPreferensiTest`.
+
+**Rilis otomatis** dari commit `cd5a96f4f4b5b5a7786bd3912844b12614c35972`: seluruh pipeline push `main` (CI lint+unit+build, E2E emulator, workflow-lint) telah lulus sebelum versi dinaikkan. Versi dan changelog ditulis oleh `tools/naik_versi.py` melalui `.github/workflows/auto-release.yml`; catatan lengkap perubahan dihasilkan otomatis pada GitHub Release tag `v1.30.0`.
 
 ## [1.29.0] - 2026-12-23
 
