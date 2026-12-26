@@ -58,9 +58,14 @@ fun IbadahScreen(go: (String) -> Unit) {
         // hardcode serupa (`AtribusiTeksQuranTest`). Atribusi teks Arab, transliterasi, dan
         // terjemahan kini tampil di layar Yasin, dibaca dari bundelnya.
         BagianJudul("Bacaan utama")
+        // Tahlil dari menu ini TIDAK langsung membuka susunan tersimpan: sama seperti ubin
+        // Aksi cepat Beranda, ketukan tampil di layar pilihan susunan dulu (permintaan
+        // pengguna, 2026-12-23: *"menu di ibadah itu juga tampil sub menu seperti aksi cepat
+        // menu di klik, ga langsung ke last yang dipilih"*). Rute `tahlil` polos tetap sah
+        // untuk RuteKonten (notifikasi/widget) dan favorit — yang memang menyasar satu susunan.
         listOf(
             Triple(Routes.YASIN, NamaLayar.YASIN, Icons.AutoMirrored.Filled.MenuBook),
-            Triple(Routes.TAHLIL, NamaLayar.TAHLIL, Icons.Filled.VolunteerActivism),
+            Triple(Routes.TAHLIL_PILIH, NamaLayar.TAHLIL, Icons.Filled.VolunteerActivism),
             Triple(Routes.DZIKIR, NamaLayar.DZIKIR, Icons.Filled.AutoAwesome),
         ).forEach { (rute, label, ikon) -> MenuBaris(label, ikon, { go(rute) }) }
 

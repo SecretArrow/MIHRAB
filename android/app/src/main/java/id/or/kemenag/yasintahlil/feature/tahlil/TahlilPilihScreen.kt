@@ -30,7 +30,11 @@ import id.or.kemenag.yasintahlil.navigation.Routes
  * semula (permintaan pengguna, 2026-12-13 lanjutan: *"hindari popup, pakai new activity; kalau
  * opsinya banyak, tampilkan sebagai kisi seperti Aksi cepat"*). Layar penuh sendiri, bukan
  * bottom sheet atau dialog: pilihan susunan adalah keputusan yang layak diberi halaman dengan
- * keterangannya, dan tombol Back di sana hanya kembali ke Beranda.
+ * keterangannya, dan tombol Back di sana hanya kembali ke layar pemanggilnya. Sejak
+ * 2026-12-23 layar ini dibuka dari dua pintu — ubin Aksi cepat Beranda DAN baris Tahlil di
+ * Menu Ibadah (permintaan pengguna: *"menu di ibadah itu juga tampil sub menu seperti aksi
+ * cepat menu di klik, ga langsung ke last yang dipilih"*); rute `tahlil` polos tetap sah
+ * untuk RuteKonten dan favorit yang memang menyasar susunan tersimpan.
  *
  * Daftar susunan dibaca dari `TahlilViewModel` (bundel yang sama dengan layar bacaan).
  * Layar ini tidak mengeja jumlah bagian tiap susunan: label ubin memakai

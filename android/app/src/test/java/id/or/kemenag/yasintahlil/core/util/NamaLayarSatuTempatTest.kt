@@ -284,8 +284,10 @@ class NamaLayarSatuTempatTest {
             pasangan("feature/ibadah/IbadahScreen.kt",
                 """Routes\.(\w+),\s*NamaLayar\.(\w+),"""),
             // Sholat Ghaib & Jenazah pindah menjadi entri di dalam layar Sholat, dan bacaan adzan
-            // pecah menjadi tiga layar pada bagian "Adzan" (2026-10-16).
-            setOf("YASIN", "TAHLIL", "SHOLAT", "WUDHU", "DZIKIR",
+            // pecah menjadi tiga layar pada bagian "Adzan" (2026-10-16). Sejak 2026-12-23 baris
+            // Tahlil menunjuk TAHLIL_PILIH — tampil layar pilihan susunan dulu, seperti ubin
+            // Aksi cepat Beranda; namanya tetap TAHLIL bagi pengguna.
+            setOf("YASIN", "TAHLIL_PILIH", "SHOLAT", "WUDHU", "DZIKIR",
                 "DOA_SEBELUM_ADZAN", "LAFAZ_ADZAN", "DOA_SETELAH_ADZAN",
                 "SEARCH", "FAVORIT", "ASMAUL", "KHATAMAN"),
         )
