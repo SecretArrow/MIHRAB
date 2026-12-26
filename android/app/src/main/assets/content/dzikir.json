@@ -238,9 +238,9 @@
     {
      "id": "doa_mimpi_baik",
      "judul": "Doa ketika mimpi baik",
-     "arab": "اَلْحَمْدُ لِلّٰهِ الَّذِيْ قَضَى حَاجَتِيْ",
-     "latin": "Alhamdulillahilladzi qadhaya hajati.",
-     "terjemahan": "Segala puji bagi Allah yang telah mencukupi hajatku.",
+     "arab": "اَلْحَمْدُ لِلّٰهِ الَّذِيْ قَضَى الْحَاجَتِ",
+     "latin": "Alhamdulillahilladzi qadhal hajat.",
+     "terjemahan": "Segala puji bagi Allah yang telah memberi hajatku.",
      "sumber": "HR Ibnu as-Sunni"
     },
     {
@@ -256,30 +256,30 @@
      "judul": "Doa masuk kamar mandi (WC)",
      "arab": "اللَّهُمَّ إِنِّيْ أَعُوْذُ بِكَ مِنَ الْخُبُثِ وَالْخَبَائِثِ",
      "latin": "Allahumma inni a'udzu bika minal khubutsi wal khabaitsi.",
-     "terjemahan": "Ya Allah, sesungguhnya aku berlindung kepada-Mu dari setan jantan dan setan betina.",
+     "terjemahan": "Ya Allah, sesungguhnya aku berlindung kepada-Mu dari kejahatan setan laki-laki dan setan perempuan.",
      "sumber": "HR Bukhari 142"
     },
     {
      "id": "doa_istinja",
      "judul": "Doa istinja (menyucikan diri)",
-     "arab": "اَللّٰهُمَّ طَهِّرْ قَلْبِيْ مِنَ النِّفَاقِ وَحَصِّنْ فَرْجِيْ مِنَ الْفَوَاحِشِ",
-     "latin": "Allahumma thahhir qalbi minan nifaq wa hachchin farji minal fawahisyi.",
-     "terjemahan": "Ya Allah, bersihkanlah hatiku dari kemunafikan dan jagalah kemaluanku dari perbuatan keji.",
+     "arab": "اَللّٰهُمَّ حَصِّنْ فَرْجِيْ مِنَ الْفَوَاحِشِ وَطَهِّرْ قَلْبِيْ مِنَ النِّفَاقِ",
+     "latin": "Allahumma hachchin farji minal fawahisyi wa thahhir qalbi minan nifaq.",
+     "terjemahan": "Ya Allah, jagalah kemaluanku dari perbuatan keji dan bersihkanlah hatiku dari kemunafikan.",
      "sumber": "HR Ibnu as-Sunni"
     },
     {
      "id": "doa_keluar_wc",
      "judul": "Doa keluar kamar mandi (WC)",
-     "arab": "غُفْرَانَكَ",
-     "latin": "Ghufranaka.",
-     "terjemahan": "Aku memohon ampunan-Mu.",
-     "sumber": "HR Bukhari 144"
+     "arab": "غُفْرَانَكَ، اَلْحَمْدُ لِلّٰهِ الَّذِيْ اَذْهَبَ عَنِّيْ الْاَذَى وَعَافَانِيْ",
+     "latin": "Ghufranaka. Alhamdulillahilladzi adzhaba 'annil adza wa 'afani.",
+     "terjemahan": "Aku memohon ampunan-Mu. Segala puji bagi Allah yang telah menghilangkan apa yang menyakitkan aku dan menyisakan apa yang bermanfaat bagiku.",
+     "sumber": "HR Bukhari 144 & HR Ibnu as-Sunni"
     },
     {
      "id": "doa_berpakaian",
      "judul": "Doa memakai pakaian",
-     "arab": "اَلْحَمْدُ لِلّٰهِ الَّذِيْ كَسَانِيْ هٰذَا الثَّوْبَ وَرَزَقَنِيْهِ مِنْ غَيْرِ حَوْلٍ مِنِّيْ وَلَا قُوَّةٍ",
-     "latin": "Alhamdulillahilladzi kasaani hadzats tsaub wa razaqanihi min ghairi haulin minni wa la quwwah.",
+     "arab": "اَلْحَمْدُ لِلّٰهِ الَّذِيْ كَسَانِيْ هٰذَا وَرَزَقَنِيْهِ مِنْ غَيْرِ حَوْلٍ مِنِّيْ وَلَا قُوَّةٍ",
+     "latin": "Alhamdulillahilladzi kasaani hadza wa razaqanihi min ghairi haulin minni wa la quwwah.",
      "terjemahan": "Segala puji bagi Allah yang telah memakaikan pakaian ini kepadaku dan mengaruniakannya kepadaku tanpa daya dan kekuatan dariku.",
      "sumber": "HR Abu Dawud 4023 (hasan)"
     },
@@ -368,17 +368,17 @@
     {
      "id": "doa_setubuh",
      "judul": "Doa ketika hendak bersetubuh",
-     "arab": "اَللّٰهُمَّ جَنِّبْنَا الشَّيْطَانَ وَجَنِّبِ الشَّيْطَانَ مَا رَزَقْتَنَا",
-     "latin": "Allahumma jannibnasysy syaithana wa jannibisysy syaithana ma razaqtana.",
-     "terjemahan": "Ya Allah, jauhkanlah kami dari gangguan setan, dan jauhkanlah setan dari rezki (keturunan) yang akan Engkau anugerahkan kepada kami.",
+     "arab": "بِسْمِ اللّٰهِ، اَللّٰهُمَّ جَنِّبْنَا الشَّيْطَانَ وَجَنِّبِ الشَّيْطَانَ مَا رَزَقْتَنَا",
+     "latin": "Bismillahi, Allahumma jannibnasysy syaithana wa jannibisysy syaithana ma razaqtana.",
+     "terjemahan": "Dengan nama Allah. Ya Allah, jauhkanlah kami dari gangguan setan, dan jauhkanlah setan dari rezki (bayi) yang akan Engkau anugerahkan kepada kami.",
      "sumber": "HR Bukhari"
     },
     {
      "id": "doa_masuk_pasar",
      "judul": "Doa masuk pasar",
-     "arab": "اللّٰهُمَّ إِنِّيْ أَسْأَلُكَ خَيْرَ هٰذِهِ السُّوْقِ وَخَيْرَ مَا فِيْهَا، أَعُوْذُ بِكَ مِنْ شَرِّهَا وَشَرِّ مَا فِيْهَا، اللّٰهُمَّ إِنِّيْ أَعُوْذُ بِكَ أَنْ أُصِيْبَ فِيْهَا يَمِيْنًا فَاجِرَةً أَوْ صَفْقَةً خَاسِرَةً",
-     "latin": "Allahumma inni as'aluka khaira hadzihis suqi wa khaira ma fiha, a'udzu bika min syarriha wa syarri ma fiha, Allahumma inni a'udzu bika an ushiba fiha yaminan fajiratan au shafqatan khasirah.",
-     "terjemahan": "Ya Allah, sesungguhnya aku mohon kepada-Mu kebaikan pasar ini dan kebaikan yang ada di dalamnya; aku berlindung kepada-Mu dari keburukannya dan keburukan yang ada di dalamnya; ya Allah, sesungguhnya aku berlindung kepada-Mu dari sumpah palsu dan transaksi yang merugikan.",
+     "arab": "بِسْمِ اللّٰهِ، اللّٰهُمَّ إِنِّيْ أَسْأَلُكَ خَيْرَ هٰذِهِ السُّوْقِ وَخَيْرَ مَا فِيْهَا، أَعُوْذُ بِكَ مِنْ شَرِّهَا وَشَرِّ مَا فِيْهَا، اللّٰهُمَّ إِنِّيْ أَعُوْذُ بِكَ أَنْ أُصِيْبَ فِيْهَا يَمِيْنًا فَاجِرَةً أَوْ صَفْقَةً خَاسِرَةً",
+     "latin": "Bismillahi, Allahumma inni as'aluka khaira hadzihis suqi wa khaira ma fiha, a'udzu bika min syarriha wa syarri ma fiha, Allahumma inni a'udzu bika an ushiba fiha yaminan fajiratan au shafqatan khasirah.",
+     "terjemahan": "Dengan nama Allah. Ya Allah, sesungguhnya aku mohon kepada-Mu kebaikan pasar ini dan kebaikan yang ada di dalamnya; aku berlindung kepada-Mu dari keburukannya dan keburukan yang ada di dalamnya; ya Allah, sesungguhnya aku berlindung kepada-Mu dari sumpah palsu dan transaksi yang merugikan.",
      "sumber": "HR Hakim"
     },
     {
@@ -412,6 +412,30 @@
      "latin": "Allahumma ahinihi ma kanatil hayatu khairan lahu, wa tawaffahu idza kanatil wafatu khairan lahu.",
      "terjemahan": "Ya Allah, hidupkanlah ia seandainya hidup itu baik baginya, dan wafatkanlah ia seandainya wafat itu baik baginya.",
      "sumber": "HR Bukhari"
+    },
+    {
+     "id": "doa_tiba_tujuan",
+     "judul": "Doa tiba di tempat tujuan",
+     "arab": "اَلْحَمْدُ لِلّٰهِ الَّذِيْ سَلَمَنِيْ وَالَّذِيْ آوَانِيْ وَالَّذِيْ جَمَعَ الشَّمْلَ بِيْ",
+     "latin": "Alhamdulillahilladzi salamani wal ladzi awani wal ladzi jama'asysy syamla bi.",
+     "terjemahan": "Segala puji bagi Allah, yang telah menyelamatkan aku, yang telah melindungiku, dan yang mengumpulkanku dengan keluargaku.",
+     "sumber": "HR Ibnu as-Sunni"
+    },
+    {
+     "id": "doa_duduk_setelah_tidur",
+     "judul": "Doa ketika duduk setelah tidur",
+     "arab": "لَا اِلَٰهَ اِلَّا اَنْتَ سُبْحَانَكَ، اَللّٰهُمَّ زِدْنِيْ عِلْمًا وَلَا تُزِغْ قَلْبِيْ بَعْدَ اِذْ هَدَيْتَنِيْ، وَهَبْ لِيْ مِنْ لَدُنْكَ رَحْمَةً اِنَّكَ اَنْتَ الْوَهَّابُ",
+     "latin": "La ilaha illa anta subhanaka, Allahumma zidni 'ilma, wa la tuzig qalbi ba'da idz hadaitani, wa hab li min ladunka rahmah, innaka antal wahhab.",
+     "terjemahan": "Tidak ada Tuhan melainkan Engkau, maha suci Engkau. Ya Allah, tambahkanlah ilmuku, janganlah Engkau gelincirkan hatiku setelah Engkau memberi petunjuk kepadaku, dan karuniakanlah rahmat daripada-Mu, sesungguhnya Engkaulah Maha Pemberi.",
+     "sumber": "HR Abu Dawud"
+    },
+    {
+     "id": "doa_sesudah_wudhu",
+     "judul": "Doa sesudah wudhu",
+     "arab": "اَشْهَدُ اَنْ لَا اِلَٰهَ اِلَّا اللّٰهُ وَحْدَهُ لَا شَرِيْكَ لَهُ وَاَشْهَدُ اَنَّ مُحَمَّدًا عَبْدُهُ وَرَسُوْلُهُ، اَللّٰهُمَّ اجْعَلْنِيْ مِنَ التَّوَّابِيْنَ وَاجْعَلْنِيْ مِنَ الْمُتَطَهِّرِيْنَ وَاجْعَلْنِيْ مِنْ عِبَادِكَ الصَّالِحِيْنَ",
+     "latin": "Asyhadu an la ilaha illallah wahdahu la syarika lah, wa asyhadu anna Muhammadan 'abduhu wa rasuluh. Allahummaj'alni minat tawwabin waj'alni minal mutathahhirin waj'alni min 'ibadikash shalihin.",
+     "terjemahan": "Aku bersaksi bahwa tiada tuhan selain Allah Yang Maha Esa, tiada sekutu bagi-Nya, dan aku bersaksi bahwa Nabi Muhammad adalah hamba-Nya dan utusan-Nya. Ya Allah, jadikanlah aku termasuk orang-orang yang bertaubat, jadikanlah aku termasuk orang-orang yang suci, dan jadikanlah aku termasuk hamba-hamba-Mu yang shaleh.",
+     "sumber": "HR Muslim 234 & Ibnu as-Sunni"
     }
    ],
    "judul": "Doa harian"
