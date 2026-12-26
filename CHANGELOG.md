@@ -14,6 +14,7 @@ Versi mengikuti [Semantic Versioning](https://semver.org/lang/id/).
 
 
 ### Diubah
+- **Menu Ibadah: baris Tahlil kini tampil layar pilihan susunan dulu** (permintaan pengguna, 2026-12-23: *"menu di ibadah itu juga tampil sub menu seperti aksi cepat menu di klik, ga langsung ke last yang dipilih"*). Ketukan Tahlil di Menu Ibadah membuka kisi pilihan susunan (Yasin dan Tahlil / Lengkap / Ringkas) — persis perilaku ubin Aksi cepat Beranda dan layar web. Rute `tahlil` polos tetap sah untuk notifikasi/widget (RuteKonten) dan tombol favorit yang memang menyasar susunan tersimpan.
 - **Seluruh gambar aplikasi digambar ulang sebagai PNG baru** (permintaan pengguna, 2026-12-24):
   93 gambar lama berformat vektor (44 ilustrasi posisi Android `res/drawable/posisi_*.xml`,
   44 salinan web `web/img/posisi/*.svg`, ikon peluncur 3 layer, ikon web `icons/ikon.svg`,
