@@ -8,6 +8,7 @@ Versi mengikuti [Semantic Versioning](https://semver.org/lang/id/).
 ## [1.30.0] - 2026-12-26
 
 ### Ditambah
+- **22 doa kegiatan sehari-hari baru di Dzikir & Doa → kelompok "Doa harian"** (permintaan pengguna, 2026-12-26: menambah doa dari "Kumpulan Doa Sehari-hari" Kementerian Agama RI — Cetakan III 2013, tanpa menyebut sumber webnya di aplikasi; atribusi tiap entri tetap rujukan riwayat/surah sesuai aturan konten): mimpi baik & buruk, masuk/keluar kamar mandi + istinja, memakai & melepas pakaian, bercermin, naik kendaraan darat (QS Az-Zukhruf 13-14) & laut (QS Hud 41), terkejut bangun tidur, menjelang Subuh, menyambut pagi & petang, mohon ilmu bermanfaat, menuju masjid, bersetubuh, masuk pasar, agar tidak pikun, susah tidur, dan doa pasien tanpa harapan sembuh (dibaca pasien & dari orang lain). Rujukan yang tidak tercetak di salinannya dilengkapi dari atribusi lazim entri itu (Bukhari 142/144, Abu Dawud 4023, Ibnu Majah 925 — diverifikasi). Doa baru ini ikut rotasi kartu "Info Islami harian" di beranda.
 - **Tombol Tasbih Digital dapat dipindah** (permintaan pengguna, 2026-12-24): tekan dan tahan
   lingkaran tasbih lalu seret ke posisi yang diinginkan di dalam arena gesernya, di Android
   maupun web. Ketukan biasa tetap menambah hitungan, pelepasan setelah menggeser tidak ikut
