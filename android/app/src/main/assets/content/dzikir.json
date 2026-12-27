@@ -769,6 +769,14 @@
      "latin": "Allahumma inni as'alukats tsabata fil amri, wa as'alukal 'azhimata firusy syud, wa as'aluka syukra ni'matika wa husna 'ibadatika, wa as'aluka lisanan shadiqan wa qalban saliman, wa a'udzu bika min syarri ma ta'lam, wa as'aluka min khairi ma ta'lam, wa astaghfiruka mimma ta'lam, innaka anta 'allamul ghuyub.",
      "terjemahan": "Ya Allah, aku memohon kepada-Mu ketegaran dalam menghadapi segala permasalahan. Aku memohon dengan sangat kepada-Mu untuk berkenan memberikan curahan petunjuk, serta aku memohon kepada-Mu dapat mensyukuri nikmat dan rajin melakukan ibadah. Aku memohon kepada-Mu lisan yang jujur dan hati yang lurus. Aku berlindung kepada-Mu dari kejelekan yang Engkau ketahui, dan aku memohon kepada-Mu kebaikan yang Engkau ketahui, serta aku memohon kepada-Mu curahan ampunan dari segala dosa yang Engkau ketahui. Sebab hanya Engkaulah Yang Maha Mengetahui segala yang ghaib.",
      "sumber": "HR Tirmidzi 3553"
+    },
+    {
+     "id": "doa_mujibati_rahmat",
+     "judul": "Doa mohon rahmat & ampunan",
+     "arab": "اَللّٰهُمَّ اِنِّيْ اَسْاَلُكَ مُوْجِبَاتِ رَحْمَتِكَ وَعَزَاﺋِمَ مَغْفِرَتِكَ، وَالْعِصْمَةَ مِنْ كُلِّ اِثْمٍ، وَالْغَنِيْمَةَ مِنْ كُلِّ بِرٍّ، وَاَلسَّلَامَةَ مِنْ كُلِّ اِثْمٍ، وَالْجَنَّةَ وَالنَّجَاةَ مِنَ النَّارِ",
+     "latin": "Allahumma inni as'aluka mujibati rahmatika wa 'aza'ima maghfiratika, wal 'ishmata min kulli itsmin, wal ghanimata min kulli birrin, was salamata min kulli itsmin, wal jannata wan najata minan nar.",
+     "terjemahan": "Ya Allah, aku mohon kepada-Mu segala hal yang mendatangkan rahmat-Mu dan keteguhan ampunan-Mu, selamat dari segala dosa dan beruntung dengan mendapat berbagai kebaikan, beruntung memperoleh surga, dan terhindar dari siksa neraka.",
+     "sumber": "HR Abu Dawud 1516"
     }
    ]
   },
@@ -899,14 +907,6 @@
      "rujukan_file": "dzikir.json#subhanallahi_wa_bihamdih",
      "sumber": "HR Bukhari-Muslim",
      "ulangi": 100
-    },
-    {
-     "id": "doa_mujibati_rahmat",
-     "judul": "Doa mohon rahmat & ampunan",
-     "arab": "اَللّٰهُمَّ اِنِّيْ اَسْاَلُكَ مُوْجِبَاتِ رَحْمَتِكَ وَعَزَاﺋِمَ مَغْفِرَتِكَ، وَالْعِصْمَةَ مِنْ كُلِّ اِثْمٍ، وَالْغَنِيْمَةَ مِنْ كُلِّ بِرٍّ، وَاَلسَّلَامَةَ مِنْ كُلِّ اِثْمٍ، وَالْجَنَّةَ وَالنَّجَاةَ مِنَ النَّارِ",
-     "latin": "Allahumma inni as'aluka mujibati rahmatika wa 'aza'ima maghfiratika, wal 'ishmata min kulli itsmin, wal ghanimata min kulli birrin, was salamata min kulli itsmin, wal jannata wan najata minan nar.",
-     "terjemahan": "Ya Allah, aku mohon kepada-Mu segala hal yang mendatangkan rahmat-Mu dan keteguhan ampunan-Mu, selamat dari segala dosa dan beruntung dengan mendapat berbagai kebaikan, beruntung memperoleh surga, dan terhindar dari siksa neraka.",
-     "sumber": "HR Abu Dawud 1516"
     }
    ]
   }
