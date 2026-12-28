@@ -297,7 +297,7 @@ class NamaAntarmukaSatuTempatTest {
      * Tiap layar yang punya kendali layar penuh memakai salah satu dari dua nama bersama — dan yang
      * benar untuk layar itu. Nama yang tertukar di sini bukan sekadar beda kata: pada Sholat Ghaib
      * kendali itu sekaligus menyalakan panduan mode imam, sehingga nama "Layar penuh" biasa di sana
-     * menjanjikan hal yang tidak terjadi. Pada layar Yasin, Tahlil, dan kelompok dzikir kendali itu
+     * menjanjikan hal yang tidak terjadi. Pada layar Yasin, Tahlil, dan rincian doa kendali itu
      * berupa tombol **berikon** — namanya tetap dibaca pembaca layar lewat `contentDescription`.
      */
     @Test
@@ -314,7 +314,9 @@ class NamaAntarmukaSatuTempatTest {
         listOf(
             "feature/yasin/YasinScreen.kt",
             "feature/tahlil/TahlilScreen.kt",
-            "feature/dzikir/DzikirGroupScreen.kt",
+            // Layar rinci doa (2026-12-28): kendali layar penuh pindah ke sini dari layar
+            // kelompok, karena membaca jauh terjadi pada isi doa, bukan pada daftar namanya.
+            "feature/dzikir/DzikirBacaanScreen.kt",
         ).forEach { berkas ->
             assertTrue("$berkas tidak memakai nama layar penuh bersama pada tombol berikonnya",
                 layar(berkas).contains("NamaAntarmuka.LAYAR_PENUH"))

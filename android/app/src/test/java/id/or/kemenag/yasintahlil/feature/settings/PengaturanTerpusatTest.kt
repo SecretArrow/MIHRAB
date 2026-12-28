@@ -112,7 +112,9 @@ class PengaturanTerpusatTest {
 
         listOf(
             "feature/tahlil/TahlilScreen.kt",
-            "feature/dzikir/DzikirGroupScreen.kt",
+            // Layar rinci doa (2026-12-28): penghitung ulangan pindah ke sini dari layar
+            // kelompok, karena menghitung tasbih menempel pada bacaan, bukan daftar namanya.
+            "feature/dzikir/DzikirBacaanScreen.kt",
         ).forEach { rel ->
             val layar = kode(rel)
             assertTrue("$rel tidak lagi mengikuti preferensi penghitung ulangan",

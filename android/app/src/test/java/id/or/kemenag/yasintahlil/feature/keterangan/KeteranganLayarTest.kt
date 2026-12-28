@@ -40,6 +40,8 @@ class KeteranganLayarTest {
         "tahlil/TahlilScreen.kt",
         "dzikir/DzikirScreen.kt",
         "dzikir/DzikirGroupScreen.kt",
+        // Layar rinci doa (2026-12-28) — kepala layar rincinya membawa TombolInfo yang sama.
+        "dzikir/DzikirBacaanScreen.kt",
         "sholat/SholatScreen.kt",
         "sholat/SholatDetailScreen.kt",
         "sholat/WudhuScreen.kt",

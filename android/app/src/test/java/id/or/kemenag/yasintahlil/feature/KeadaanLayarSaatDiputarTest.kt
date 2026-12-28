@@ -35,7 +35,9 @@ class KeadaanLayarSaatDiputarTest {
 
     /** Keadaan yang harus bertahan: berkas → nama variabel → alasan singkat. */
     private val wajibBertahan: List<Triple<String, String, String>> = listOf(
-        Triple("feature/dzikir/DzikirGroupScreen.kt", "fullscreen", "mode layar penuh"),
+        // Layar rinci doa (2026-12-28): mode layar penuh pindah ke sini dari layar kelompok.
+        Triple("feature/dzikir/DzikirBacaanScreen.kt", "fullscreen", "mode layar penuh"),
+        Triple("feature/dzikir/DzikirScreen.kt", "kueri", "kata kunci cari doa yang sedang diketik"),
         Triple("feature/sholat/SholatScreen.kt", "cara", "cara pengelompokan yang dipilih"),
         Triple("feature/sholat/SholatDetailScreen.kt", "ringkas", "mode ringkas/pemula"),
         Triple("feature/sholat/SholatDetailScreen.kt", "selesai", "tanda sudah selesai"),
