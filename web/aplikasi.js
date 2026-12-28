@@ -46,16 +46,24 @@ const Router = {
     const temaHalaman = PENGATURAN.temaHalaman || "ikut";
     if (temaHalaman === "krem") wadah.classList.add("halaman-krem");
     if (temaHalaman === "gelap") wadah.classList.add("halaman-gelap");
-    // Render layar: pola param didahulukan ("dzikir/<id>" → Layar["dzikir/:id"]),
-    // baru kunci eksak ("tahlil"). Bila param ada tetapi polanya tak terdaftar, jatuh ke kunci.
+    // Render layar: pola param didahulukan ("dzikir/<id>" → Layar["dzikir/:id"], dan dua-param
+    // "dzikir/<grup>/<no>" → Layar["dzikir/:id/:no"] untuk layar rinci doa), baru kunci eksak
+    // ("tahlil"). Bila param ada tetapi polanya tak terdaftar, jatuh ke kunci.
     wadah.textContent = "";
-    const pembuka = (param && Layar[`${kunci}/:id`]) || Layar[kunci];
+    const [param1, param2] = param ? param.split("/") : [param];
+    const pembuka =
+      (param2 !== undefined && Layar[`${kunci}/:id/:no`]) ||
+      (param && Layar[`${kunci}/:id`]) ||
+      Layar[kunci];
     if (!pembuka) {
       wadah.appendChild(kosong("Layar tidak dikenal: " + rute));
       return;
     }
     try {
-      await pembuka(wadah, { id: param });
+      await pembuka(wadah,
+        param2 !== undefined && pembuka === Layar[`${kunci}/:id/:no`]
+          ? { id: param1, no: param2 }
+          : { id: param });
     } catch (e) {
       wadah.textContent = "";
       wadah.appendChild(el("p", "galat", "Konten gagal dimuat: " + e.message +

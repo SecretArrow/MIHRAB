@@ -40,6 +40,7 @@ import id.or.kemenag.yasintahlil.feature.adzan.LafazAdzanScreen
 import id.or.kemenag.yasintahlil.feature.alat.AlatScreen
 import id.or.kemenag.yasintahlil.feature.almarhum.AlmarhumScreen
 import id.or.kemenag.yasintahlil.feature.asmaul.AsmaulHusnaScreen
+import id.or.kemenag.yasintahlil.feature.dzikir.DzikirBacaanScreen
 import id.or.kemenag.yasintahlil.feature.dzikir.DzikirGroupScreen
 import id.or.kemenag.yasintahlil.feature.dzikir.DzikirScreen
 import id.or.kemenag.yasintahlil.feature.favorit.FavoritScreen
@@ -155,9 +156,10 @@ fun AppNav(pendingRoute: String? = null, onRouteConsumed: () -> Unit = {}) {
                 composable(Routes.KIBLAT) { KiblatScreen(go = { nav.navigate(it) }) }
                 composable(Routes.JADWAL) { JadwalScreen(go = { nav.navigate(it) }) }
                 composable(Routes.DZIKIR) { DzikirScreen(go = { nav.navigate(it) }) }
-                // Satu kelompok dzikir: seluruh bacaannya mengalir bersambung di layar ini.
-                // Id-nya datang dari menu Dzikir, indeks Pencarian, atau tombol "Buka" favorit —
-                // selalu dari bundel, tidak pernah dieja di sini.
+                // Satu kelompok dzikir kini daftar nama doanya (submenu, permintaan 2026-12-28);
+                // isi tiap doa ada di layar rinci berikutnya. Id-nya datang dari menu Dzikir,
+                // indeks Pencarian, atau tombol "Buka" favorit — selalu dari bundel, tidak
+                // pernah dieja di sini.
                 composable(
                     "${Routes.DZIKIR}/{id}",
                     arguments = listOf(navArgument("id") { type = NavType.StringType }),
@@ -167,6 +169,22 @@ fun AppNav(pendingRoute: String? = null, onRouteConsumed: () -> Unit = {}) {
                     // memang berakhir pada `go`.
                     DzikirGroupScreen(
                         id = it.arguments?.getString("id").orEmpty(),
+                        go = { r -> nav.navigate(r) },
+                    )
+                }
+                // Isi satu doa: kuncinya id entri bundel (cadangan bundel lama: judul ter-encode).
+                // Dua segmen tak tertukar dengan rute kelompok: Navigation mencocokkan pola
+                // berdasarkan jumlah segmennya.
+                composable(
+                    "${Routes.DZIKIR}/{grup}/{kunci}",
+                    arguments = listOf(
+                        navArgument("grup") { type = NavType.StringType },
+                        navArgument("kunci") { type = NavType.StringType },
+                    ),
+                ) {
+                    DzikirBacaanScreen(
+                        grupId = it.arguments?.getString("grup").orEmpty(),
+                        kunci = it.arguments?.getString("kunci").orEmpty(),
                         go = { r -> nav.navigate(r) },
                     )
                 }

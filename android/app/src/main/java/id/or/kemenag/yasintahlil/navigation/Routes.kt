@@ -81,11 +81,22 @@ object Routes {
      * Rute layar satu kelompok dzikir, mis. `dzikir/pagi_petang`.
      *
      * Menu Dzikir & Doa ([DZIKIR]) kini berupa deretan kelompok — sama bentuknya dengan menu
-     * Ibadah — dan tiap kelompok membuka bacaannya di layar sendiri yang mengalir bersambung.
-     * Id kelompoknya selalu datang dari bundel konten; rutenya disusun di satu tempat ini
+     * Ibadah — dan tiap kelompok membuka daftar nama doanya ([dzikirBacaan] membuka isi satu
+     * doa). Id kelompoknya selalu datang dari bundel konten; rutenya disusun di satu tempat ini
      * supaya pemetaan "Buka" (RuteKonten) dan indeks Pencarian tidak dapat mengejanya berbeda.
      */
     fun dzikirGrup(id: String): String = "$DZIKIR/$id"
+
+    /**
+     * Rute layar isi satu doa, mis. `dzikir/harian/doa_keluar_wc`.
+     *
+     * Permintaan pengguna (2026-12-28): *"doa setiap aksi … ditampilkan masing-masing sub menu …
+     * nama doanya > konten doa"* — kelompok kini submenu nama doa, dan tiap nama membuka layar
+     * rinci ini. Kuncinya id entri bundel; bundel lama yang belum ber-id dicadangkan dengan
+     * judul yang **harus di-encode** ([android.net.Uri.encode]) karena judul boleh memuat spasi
+     * dan tanda baca — dua segmen rute tidak boleh terpecah oleh isinya.
+     */
+    fun dzikirBacaan(grup: String, kunci: String): String = "$DZIKIR/$grup/$kunci"
 
     /**
      * Rute yang boleh dituju langsung dari luar layar (mis. ketukan notifikasi pengingat).

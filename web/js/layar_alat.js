@@ -876,7 +876,8 @@ const IndeksCari = {
     }));
     (dzikir.kelompok || []).forEach((g) => (g.items || []).forEach((it) => dok.push({
       id: `dzikir:${it.id}`, judul: it.judul, teks: [it.terjemahan, it.latin, it.arab].filter(Boolean),
-      rute: `dzikir/${g.id}`,
+      // Buka doanya langsung (nama doanya > konten doa, 2026-12-28) — bukan kelompoknya.
+      rute: `dzikir/${g.id}/${encodeURIComponent(it.id || it.judul)}`,
     })));
     [...daftar.wajib, ...daftar.sunnah].forEach((s) => dok.push({
       id: `sholat:${s.id}`, judul: s.nama,

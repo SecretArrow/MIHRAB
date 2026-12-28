@@ -1,5 +1,6 @@
 package id.or.kemenag.yasintahlil.feature.search
 
+import android.net.Uri
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
@@ -205,10 +206,17 @@ private fun bangunIndeks(repo: ContentRepo): List<SearchDoc> = buildList {
         add(SearchDoc(JenisBacaan.id(JenisBacaan.TAHLIL, t.id), "Tahlil: ${t.judul}", listOf(t.judul, t.terjemahan, t.latin, t.arab), Routes.TAHLIL))
     }
 
-    // Pustaka doa & dzikir — hasilnya membuka kelompoknya langsung, bukan sekadar menu induknya.
+    // Pustaka doa & dzikir — hasilnya membuka doanya langsung (nama doanya > konten doa,
+    // permintaan pengguna 2026-12-28), bukan kelompoknya dan bukan sekadar menu induknya.
     repo.dzikir().forEach { grup ->
         grup.items.forEach { d ->
-            add(SearchDoc(JenisBacaan.id(JenisBacaan.DZIKIR, d.judul), "Doa: ${d.judul}", listOf(d.judul, d.terjemahan, d.latin, d.arab), Routes.dzikirGrup(grup.id)))
+            add(
+                SearchDoc(
+                    JenisBacaan.id(JenisBacaan.DZIKIR, d.judul), "Doa: ${d.judul}",
+                    listOf(d.judul, d.terjemahan, d.latin, d.arab),
+                    Routes.dzikirBacaan(grup.id, Uri.encode(d.id.ifBlank { d.judul })),
+                )
+            )
         }
     }
 

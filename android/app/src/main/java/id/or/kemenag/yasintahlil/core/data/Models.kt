@@ -77,6 +77,13 @@ data class DzikirItem(
     val rujukan: List<String> = emptyList(),
     /** Kategori sumber bacaan ([SumberKategori]); kosong = tidak diklaim. */
     val kategori: String = "",
+    /**
+     * Id entri dari bundel (mis. `doa_keluar_wc`) — alamat layar rinci per-doa yang stabil
+     * meski urutan entri berubah. Sejak layar rinci per-doa ada (permintaan pengguna
+     * 2026-12-28), rute tidak lagi bisa memakai judul saja; bundel lama yang belum ber-id
+     * dicadangkan dengan judul yang ter-encode di pemanggil rute. Kosong = bundel lama.
+     */
+    val id: String = "",
 )
 
 data class DzikirGroup(val id: String, val judul: String, val items: List<DzikirItem>)

@@ -326,7 +326,7 @@ class ContentRepo(private val ctx: Context) {
                         o.optString("latin", jl), o.optString("terjemahan", jt),
                         o.optInt("ulangi", 1), o.optString("sumber"),
                         all.firstOrNull(), all.drop(1),
-                        o.optString("kategori", defKategori))
+                        o.optString("kategori", defKategori), o.optString("id"))
                 })
         }
     }

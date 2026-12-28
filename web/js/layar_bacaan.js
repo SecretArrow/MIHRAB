@@ -295,18 +295,60 @@ Layar["tahlil/:id"] = async (wadah, { id }) => {
 };
 
 /* ═══ Dzikir & DzikirGroup (feature/dzikir) ═══════════════════════════════════════════════ */
+/* Permintaan pengguna (2026-12-28): "doa setiap aksi … ditampilkan masing-masing sub menu …
+   nama doanya > konten doa, juga di Doa beri kolom Search" — kelompok jadi submenu nama doa,
+   isi tiap doa satu layar, dan menu Dzikir punya kotak cari lintas kelompok. Kunci rute detail
+   = id entri bundel; cadangan bundel lama yang belum ber-id: judul ter-encode. Kunci kartu
+   favorit/penghitung TETAP `id kelompok:judul` seperti dahulu — hitungan lama tidak pindah. */
 
 const IKON_DZIKIR = ["✨", "❤", "📣", "🕐", "🧎", "🤲", "⭐", "👥"];
+
+/** Rute layar rinci satu doa — id entri bila ada, cadangan judul ter-encode (bundel lama). */
+const ruteDzikirBacaan = (g, it) =>
+  `dzikir/${g.id}/${encodeURIComponent(it.id || it.judul)}`;
+
+/** Medan cari kotak Doa — sama dengan indeks layar Pencarian: judul, latin, terjemahan, Arab. */
+const cocokDzikir = (it, kueri) =>
+  [it.judul, it.latin, it.terjemahan, it.arab].some((t) =>
+    String(t || "").toLowerCase().includes(kueri));
 
 Layar.dzikir = async (wadah) => {
   const d = await Konten.baca("dzikir.json");
   kepalaLayar(wadah, "Dzikir & Doa", { info: "dzikir" });
   const kolom = kolomLayar(wadah);
-  (d.kelompok || []).forEach((g, i) => {
-    kolom.appendChild(menuBaris(IKON_DZIKIR[i % IKON_DZIKIR.length], g.judul,
-      `${(g.items || []).length} bacaan`, () => Router.go(`dzikir/${g.id}`)));
-  });
-  if (!(d.kelompok || []).length) kolom.appendChild(kosong("Konten dzikir tidak tersedia."));
+
+  const cari = el("input", "isian-cari");
+  cari.type = "search";
+  cari.placeholder = "Cari nama doa…";
+  cari.setAttribute("aria-label", "Cari doa");
+  kolom.appendChild(cari);
+  const daftar = el("div");
+  kolom.appendChild(daftar);
+
+  const kelompok = d.kelompok || [];
+  const tampilkan = () => {
+    daftar.textContent = "";
+    const kueri = cari.value.trim().toLowerCase();
+    if (!kueri) {
+      kelompok.forEach((g, i) => {
+        daftar.appendChild(menuBaris(IKON_DZIKIR[i % IKON_DZIKIR.length], g.judul,
+          `${(g.items || []).length} bacaan`, () => Router.go(`dzikir/${g.id}`)));
+      });
+      return;
+    }
+    const hasil = [];
+    kelompok.forEach((g) => (g.items || []).forEach((it) => {
+      if (cocokDzikir(it, kueri)) hasil.push([g, it]);
+    }));
+    if (!hasil.length) { daftar.appendChild(kosong("Tidak ada doa yang cocok.")); return; }
+    hasil.forEach(([g, it], i) => {
+      daftar.appendChild(menuBaris(IKON_DZIKIR[i % IKON_DZIKIR.length], it.judul, g.judul,
+        () => Router.go(ruteDzikirBacaan(g, it))));
+    });
+  };
+  cari.addEventListener("input", tampilkan);
+  tampilkan();
+  if (!kelompok.length) kolom.appendChild(kosong("Konten dzikir tidak tersedia."));
 };
 
 Layar["dzikir/:id"] = async (wadah, { id }) => {
@@ -315,15 +357,30 @@ Layar["dzikir/:id"] = async (wadah, { id }) => {
   if (!g) { wadah.appendChild(kosong("Kelompok dzikir tidak dikenal.")); return; }
   kepalaLayar(wadah, g.judul, { info: "dzikir" });
   const kolom = kolomLayar(wadah);
+  (g.items || []).forEach((it, i) => {
+    kolom.appendChild(menuBaris(IKON_DZIKIR[i % IKON_DZIKIR.length], it.judul,
+      it.sumber || null, () => Router.go(ruteDzikirBacaan(g, it))));
+  });
+};
+
+/* Layar rinci satu doa — pasangan Android DzikirBacaanScreen. Mode layar penuh pindah ke sini
+   dari layar kelompok, karena membaca jauh terjadi pada isi doa, bukan pada daftar namanya. */
+Layar["dzikir/:id/:no"] = async (wadah, { id, no }) => {
+  const d = await Konten.baca("dzikir.json");
+  const g = (d.kelompok || []).find((k) => k.id === id);
+  const kunci = decodeURIComponent(no || "");
+  const it = g && (g.items || []).find((x) =>
+    (x.id || x.judul) === kunci || x.judul === kunci);
+  if (!g || !it) { wadah.appendChild(kosong("Doa tidak dikenal.")); return; }
+  kepalaLayar(wadah, it.judul, { info: "dzikir" });
+  const kolom = kolomLayar(wadah);
   const chip = el("div", "chip");
   chip.appendChild(filterChip("Layar penuh", document.body.classList.contains("layar-penuh"), () => {
     layarPenuh(!document.body.classList.contains("layar-penuh"));
     Router.segar();
   }));
   kolom.appendChild(chip);
-  (g.items || []).forEach((it) => {
-    kolom.appendChild(Kartu.buat({ ...it, id: `${g.id}:${it.judul}` }));
-  });
+  kolom.appendChild(Kartu.buat({ ...it, id: `${g.id}:${it.judul}` }));
 };
 
 /* ═══ Surat Yasin (feature/yasin) — ayat, penanda, bookmark, murottal, mode fokus ═════════ */

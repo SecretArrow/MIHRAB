@@ -9,18 +9,22 @@ import java.io.File
  * `plan.txt` §"UI/UX dan Navigasi" meminta *"Sediakan pencarian dan akses cepat pada halaman yang
  * memiliki banyak konten"*.
  *
- * Dua halaman terpadat — Pustaka Dzikir (31 entri dalam 5 kelompok) dan Panduan Sholat (puluhan
- * entri) — dahulu menjawabnya dengan kotak penyaring sendiri di tiap tab. Tab-tab itu kini
- * dibubarkan (permintaan pengguna, 2026-10-15: tampilan setelah menu dibuka harus seperti menu
- * Ibadah, bukan tabs), sehingga kotak penyaring per-tab ikut hilang bersama tabnya — dan uji ini
- * menjaga penggantinya:
+ * Dua halaman terpadat — Pustaka Dzikir (ratusan entri dalam beberapa kelompok) dan Panduan
+ * Sholat (puluhan entri) — dahulu menjawabnya dengan kotak penyaring sendiri di tiap tab. Tab-tab
+ * itu kini dibubarkan (permintaan pengguna, 2026-10-15: tampilan setelah menu dibuka harus seperti
+ * menu Ibadah, bukan tabs), sehingga kotak penyaring per-tab ikut hilang bersama tabnya — dan uji
+ * ini menjaga penggantinya:
  *
- * 1. **Pencarian terpadu** kini satu-satunya jalan mencari; ia menelusuri seluruh entri dzikir
- *    lintas kelompok dan seluruh daftar + bacaan sholat — lebih luas daripada penyaring per-tab
- *    yang hanya melihat satu kelompok/tab pada satu waktu.
- * 2. **Akses cepat** dijaga bentuk menunya: kelompok dzikir menjadi baris menu, sholat wajib dan
- *    sunnah dikelompokkan pada satu halaman — tidak ada lagi isi yang tersembunyi di balik tab.
- * 3. Keadaan kosong tetap dijelaskan: kelompok dzikir yang tak dikenal (id-nya bisa hilang bila
+ * 1. **Pencarian terpadu** menelusuri seluruh entri dzikir lintas kelompok dan seluruh daftar +
+ *    bacaan sholat — lebih luas daripada penyaring per-tab yang hanya melihat satu kelompok/tab
+ *    pada satu waktu. Hasil dzikirnya membuka **doanya langsung** sejak layar rinci per-doa ada.
+ * 2. **Kotak cari di menu Dzikir** kembali ada (permintaan pengguna, 2026-12-28: *"juga di Doa
+ *    beri kolom Search"*) — menyaring entri lintas kelompok di menu itu sendiri, hasilnya membuka
+ *    doanya langsung.
+ * 3. **Akses cepat** dijaga bentuk menunya: kelompok dzikir menjadi baris menu yang membuka
+ *    **submenu nama doa** (2026-12-28: *"nama doanya > konten doa"*), sholat wajib dan sunnah
+ *    dikelompokkan pada satu halaman — tidak ada isi yang tersembunyi di balik tab.
+ * 4. Keadaan kosong tetap dijelaskan: kelompok dzikir yang tak dikenal (id-nya bisa hilang bila
  *    bundel konten diganti) diberitahukan, bukan dibiarkan sebagai layar buntu.
  */
 class PenyaringHalamanTest {
@@ -40,9 +44,9 @@ class PenyaringHalamanTest {
         assertTrue("indeks Pencarian tidak membaca pustaka dzikir", s.contains("repo.dzikir()"))
         assertTrue("indeks Pencarian tidak membaca daftar sholat", s.contains("repo.sholatWajib()"))
         assertTrue("indeks Pencarian tidak membaca bacaan sholat", s.contains("repo.sholatBacaan()"))
-        // Hasil dzikir membuka kelompoknya langsung, bukan sekadar menu induknya.
-        assertTrue("hasil dzikir tidak membuka kelompoknya",
-            s.contains("Routes.dzikirGrup(grup.id)"))
+        // Hasil dzikir membuka doanya langsung — nama doanya > konten doa (2026-12-28).
+        assertTrue("hasil dzikir tidak membuka doanya",
+            s.contains("Routes.dzikirBacaan(grup.id"))
     }
 
     /**
@@ -72,5 +76,43 @@ class PenyaringHalamanTest {
         val s = layar("dzikir", "DzikirGroupScreen")
         assertTrue("layar kelompok dzikir tidak menampilkan keadaan kosong",
             s.contains("EmptyState("))
+    }
+
+    /**
+     * Submenu nama doa + kotak cari di menu Dzikir (permintaan pengguna 2026-12-28: *"doa setiap
+     * aksi … ditampilkan masing-masing sub menu … nama doanya > konten doa, juga di Doa beri
+     * kolom Search"*).
+     *
+     * Bentuknya dijaga di tempat yang sama dengan bentuk yang dijaga uji di atas: menu tetap
+     * memakai baris menu bersama, kotak carinya komponen teks biasa (bukan layar terpisah), dan
+     * setiap jalur — hasil cari maupun baris nama doa — berakhir di layar rinci per-doa.
+     */
+    @Test
+    fun menuDzikirPunyaKotakCariDanKelompoknyaSubmenuNamaDoa() {
+        val menu = layar("dzikir", "DzikirScreen")
+        assertTrue("menu Dzikir tidak punya kotak cari", menu.contains("OutlinedTextField"))
+        assertTrue("hasil cari menu Dzikir tidak membuka doanya",
+            menu.contains("Routes.dzikirBacaan("))
+        assertTrue("hasil cari menu Dzikir tidak menyebut kelompoknya",
+            menu.contains("keterangan = g.judul"))
+
+        val grup = layar("dzikir", "DzikirGroupScreen")
+        assertTrue("kelompok dzikir tidak menampilkan nama doa lewat baris menu",
+            grup.contains("MenuBaris("))
+        assertTrue("baris nama doa tidak membuka layar rinci doa",
+            grup.contains("Routes.dzikirBacaan("))
+        assertFalse("kelompok dzikir masih mengalirkan BacaanCard di daftar namanya",
+            grup.contains("BacaanCard("))
+    }
+
+    /** Layar rinci per-doa ada dan mengunci isi bacaannya pada kartu yang sama dengan dahulu. */
+    @Test
+    fun layarRinciDoaAda() {
+        val s = layar("dzikir", "DzikirBacaanScreen")
+        assertTrue("layar rinci doa tidak menampilkan keadaan kosong", s.contains("EmptyState("))
+        // Kunci kartu tetap `id kelompok:judul` — hitungan dan favorit lama tidak boleh terpisah.
+        assertTrue("kunci kartu layar rinci tidak memakai JenisBacaan.id(grup, judul)",
+            s.contains("JenisBacaan.id(grup.id, item.judul)"))
+        assertTrue("layar rinci doa tidak punya penghitung ulangan", s.contains("CounterRow("))
     }
 }
