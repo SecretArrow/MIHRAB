@@ -5,6 +5,8 @@ Versi mengikuti [Semantic Versioning](https://semver.org/lang/id/).
 
 ## [Unreleased]
 
+## [1.34.0] - 2026-12-28
+
 ### Diubah
 
 - **Dzikir & Doa kini submenu nama doa + kotak cari** (permintaan pengguna 2026-12-28: "doa setiap aksi seperti Keluar WC, Memakai pakaian ditampilkan masing-masing sub menu … nama doanya > konten doa, juga di Doa beri kolom Search"):
@@ -12,6 +14,8 @@ Versi mengikuti [Semantic Versioning](https://semver.org/lang/id/).
   - Tiap kelompok (Doa dari Al-Qur'an, Doa dari Hadits, harian, dst.) kini membuka **daftar nama doa** (keterangan barisnya = sumber entri), dan tiap nama membuka layar rinci berisi lafaz lengkap — penghitung ulangan (opt-in) dan mode layar penuh pindah ke layar rinci itu.
   - Kunci rute layar rinci = id entri bundel (`dzikir/<kelompok>/<id>`, cadangan bundel lama: judul ter-encode); kunci kartu favorit/penghitung **tetap** `id kelompok:judul` sehingga hitungan dan favorit lama tak terpisah dari pemiliknya. Hasil pencarian (layar Pencarian Android & web, dan indeks pencarian web) kini juga membuka doanya langsung, bukan kelompoknya.
   - Web diberi perilaku yang sama persis (router dua-param `dzikir/:id/:no`, submenu, kotak cari, layar rinci), dijaga uji paritas web ≡ Android; `PenyaringHalamanTest` diperbarui untuk desain baru + dua uji penjaga (kotak cari & submenu, layar rinci).
+
+**Rilis otomatis** dari commit `45d79862fdc1cdd846fb81468bb8dba23eb6b596`: seluruh pipeline push `main` (CI lint+unit+build, E2E emulator, workflow-lint) telah lulus sebelum versi dinaikkan. Versi dan changelog ditulis oleh `tools/naik_versi.py` melalui `.github/workflows/auto-release.yml`; catatan lengkap perubahan dihasilkan otomatis pada GitHub Release tag `v1.34.0`.
 
 ## [1.33.0] - 2026-12-27
 
