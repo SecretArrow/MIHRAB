@@ -235,9 +235,11 @@ Layar["tahlil/:id"] = async (wadah, { id }) => {
   const head = kepalaLayar(wadah, "Tahlil", { info: "tahlil" });
   const kolom = kolomLayar(wadah);
   const namaSusunan = (TahlilWeb.susunan.find((s) => s.id === id) || {}).nama || "";
-  // Nama susunan Lengkap/Ringkas sudah memuat kata "Tahlil" ("Tahlil Ringkas") — jangan
-  // digandakan; nama "Yasin dan Tahlil" tidak dimulai kata "Tahlil", perlu prefiks layar.
-  const judulLayar = /^Tahlil/.test(namaSusunan) ? namaSusunan : `Tahlil ${namaSusunan}`;
+  // Nama susunan yang sudah memuat kata "Tahlil" di mana pun — "Tahlil Ringkas", "Tahlil
+  // Lengkap", maupun "Yasin dan Tahlil" (permintaan pengguna 2026-12-29: "'Tahlil yasin dan
+  // tahlil' ini salah dan harusnya hanya 'Yasin dan Tahlil' gitu saja") — dipakai apa adanya;
+  // prefiks layar hanya untuk nama yang sama sekali tak menyebutnya.
+  const judulLayar = /Tahlil/.test(namaSusunan) ? namaSusunan : `Tahlil ${namaSusunan}`;
   head.querySelector(".judul-layar").textContent = `${judulLayar} — ${items.length} bagian`;
 
   const barisChips = el("div", "chip");
@@ -357,6 +359,23 @@ Layar["dzikir/:id"] = async (wadah, { id }) => {
   if (!g) { wadah.appendChild(kosong("Kelompok dzikir tidak dikenal.")); return; }
   kepalaLayar(wadah, g.judul, { info: "dzikir" });
   const kolom = kolomLayar(wadah);
+  // Kelompok ber-flag "tampil": "gabung" (mis. "Dzikir setelah sholat") membuka SATU konten
+  // utuh — seluruh bacaannya mengalir bersambung dalam satu halaman gulir (permintaan
+  // pengguna 2026-12-29: "Doa sesudah sholat bukannya malah yang bener digabung jadi 1
+  // konten itu?? bukan malah submenu???") — bukan submenu nama doa. Kunci kartu sama dengan
+  // layar rinci per-doa (`id kelompok:judul`) sehingga favorit/hitungan lama tak terpisah.
+  if (g.tampil === "gabung") {
+    const chip = el("div", "chip");
+    chip.appendChild(filterChip("Layar penuh", document.body.classList.contains("layar-penuh"), () => {
+      layarPenuh(!document.body.classList.contains("layar-penuh"));
+      Router.segar();
+    }));
+    kolom.appendChild(chip);
+    (g.items || []).forEach((it) => {
+      kolom.appendChild(Kartu.buat({ ...it, id: `${g.id}:${it.judul}` }));
+    });
+    return;
+  }
   (g.items || []).forEach((it, i) => {
     kolom.appendChild(menuBaris(IKON_DZIKIR[i % IKON_DZIKIR.length], it.judul,
       it.sumber || null, () => Router.go(ruteDzikirBacaan(g, it))));
@@ -486,14 +505,12 @@ Layar.yasin = async (wadah) => {
   });
 };
 
-/* ═══ Sholat (feature/sholat) — wajib + sunnah terkelompok + bacaan (lembar) ══════════════ */
+/* ═══ Sholat (feature/sholat) — wajib + sunnah terkelompok ═══════════════════════════════ */
 
 const SholatKhusus = { ghaib: "sholat-ghaib", jenazah: "sholat-jenazah" };
 
 Layar.sholat = async (wadah) => {
-  const [daftar, bacaan] = await Promise.all([
-    Konten.baca("sholat_daftar.json"), Konten.baca("sholat_bacaan.json"),
-  ]);
+  const daftar = await Konten.baca("sholat_daftar.json");
   kepalaLayar(wadah, "Sholat", { info: "sholat" });
   const kolom = kolomLayar(wadah);
   if (daftar.panduan) kolom.appendChild(kartuKeterangan(`Sumber panduan: ${daftar.panduan}`));
@@ -556,16 +573,16 @@ Layar.sholat = async (wadah) => {
   kolom.appendChild(barisChip);
   kolom.appendChild(wadahGrup);
   gambarGrup();
-
-  bagianJudul("Bacaan sholat", kolom);
-  bacaan.bacaan.forEach((b) => {
-    kolom.appendChild(menuBaris("📖", b.judul, b.kapan, () => Router.go(`sholat-bacaan/${b.id}`)));
-  });
 };
 
 /* Layar penuh satu bacaan sholat (permintaan pengguna 2026-12-21: konten beropsi banyak
  * tampil sebagai menu → konten penuh, bukan popup). Tekan lama kartu tetap membuka lembar
- * aksi Salin/Bagikan/Bacakan/Favorit — aksi, bukan pilihan konten. */
+ * aksi Salin/Bagikan/Bacakan/Favorit — aksi, bukan pilihan konten.
+ *
+ * Sejak permintaan pengguna 2026-12-29 baris "Bacaan sholat" di layar Sholat dihapus
+ * ("Bacaan sholat harusnya kan didalam konten masing2 sholat bukan malah jadi sub menu???"):
+ * seluruh lafaznya tampil sebagai langkah di layar sholat masing-masing. Rute ini tetap hidup
+ * untuk favorit/tautan lama yang menunjuk `sholat-bacaan/<id>`. */
 Layar["sholat-bacaan/:id"] = async (wadah, { id }) => {
   const bacaan = await Konten.baca("sholat_bacaan.json");
   const item = bacaan.bacaan.find((b) => b.id === id);
