@@ -5,6 +5,15 @@ Versi mengikuti [Semantic Versioning](https://semver.org/lang/id/).
 
 ## [Unreleased]
 
+### Diubah
+
+- **Kelompok "Dzikir setelah sholat" kini terbuka sebagai satu konten utuh** (permintaan pengguna 2026-12-29: *"Doa sesudah sholat bukannya malah yang bener digabung jadi 1 konten itu?? bukan malah submenu???"*): kelompok ber-flag `"tampil": "gabung"` pada `dzikir.json` tidak lagi membuka submenu nama doa — seluruh wiridnya (Istighfar → Doa keselamatan → Tahlil → Tasbih → Tahmid → Takbir → Ayat Kursi → Doa kecukupan → Doa pertolongan ibadah) mengalir bersambung dalam satu halaman, dengan penghitung ulangan (opt-in) dan mode layar penuh di layar itu. Kelompok lain tetap submenu **nama doa > konten doa** (permintaan 2026-12-28). Kunci kartu favorit/penghitung tetap `id kelompok:judul`, sehingga hitungan lama tidak terpisah dari pemiliknya. Web diberi perilaku yang sama (layar `dzikir/<kelompok>` bercabang pada flag bundelnya); `PenyaringHalamanTest` diperbarui untuk desain ini.
+- **Bacaan sholat tidak lagi berbaris sebagai sub menu di menu Sholat** (permintaan pengguna 2026-12-29: *"Bacaan sholat harusnya kan didalam konten masing2 sholat bukan malah jadi sub menu???"*): seluruh lafaznya memang sudah tampil sebagai langkah ("Langkah 1 — Niat", "Langkah 2 — Takbiratul ihram", dst.) di layar rinci tiap sholat, sehingga deretan baris bacaan di menu hanya menggandakan tempat yang sama — bagian itu (beserta lembar bawahnya) dihapus di Android dan web; rute web `sholat-bacaan/<id>` tetap hidup untuk tautan/favorit lama.
+
+### Diperbaiki
+
+- **Judul layar Tahlil tidak lagi digandakan** untuk susunan "Yasin dan Tahlil" (permintaan pengguna 2026-12-29: *"'Tahlil yasin dan tahlil' ini salah dan harusnya hanya 'Yasin dan Tahlil' gitu saja"*): prefiks "Tahlil" kini hanya ditempel pada nama susunan yang sama sekali tidak menyebut kata itu, sehingga "Yasin dan Tahlil", "Tahlil Lengkap", dan "Tahlil Ringkas" tampil apa adanya di kepala layar (Android + web).
+
 ## [1.34.0] - 2026-12-28
 
 ### Diubah

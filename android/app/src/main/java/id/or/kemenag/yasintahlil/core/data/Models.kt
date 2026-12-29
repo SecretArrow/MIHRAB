@@ -86,7 +86,19 @@ data class DzikirItem(
     val id: String = "",
 )
 
-data class DzikirGroup(val id: String, val judul: String, val items: List<DzikirItem>)
+/**
+ * Satu kelompok pada menu Dzikir & Doa.
+ *
+ * [gabung] dibaca dari bundel (`"tampil": "gabung"`, mis. kelompok "Dzikir setelah sholat"):
+ * kelompok ber-flag itu membuka **satu konten utuh** — seluruh bacaannya mengalir bersambung
+ * dalam satu halaman (permintaan pengguna 2026-12-29: *"Doa sesudah sholat bukannya malah yang
+ * bener digabung jadi 1 konten itu?? bukan malah submenu???"*) — bukan submenu nama doa. Tanpa
+ * flag, kelompok tetap membuka daftar nama doanya satu layar per doa (permintaan 2026-12-28).
+ */
+data class DzikirGroup(
+    val id: String, val judul: String, val items: List<DzikirItem>,
+    val gabung: Boolean = false,
+)
 
 data class AdzanLafaz(
     val arab: String, val latin: String, val terjemahan: String = "", val ulangi: Int = 1,

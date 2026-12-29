@@ -327,7 +327,10 @@ class ContentRepo(private val ctx: Context) {
                         o.optInt("ulangi", 1), o.optString("sumber"),
                         all.firstOrNull(), all.drop(1),
                         o.optString("kategori", defKategori), o.optString(BentukKonten.ID))
-                })
+                },
+                // Flag tampilan kelompok dari bundel: "gabung" = satu konten utuh mengalir
+                // (mis. "Dzikir setelah sholat", permintaan pengguna 2026-12-29), bukan submenu.
+                gabung = g.optString("tampil", "") == "gabung")
         }
     }
 
