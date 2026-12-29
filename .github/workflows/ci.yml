@@ -36,6 +36,10 @@ jobs:
         run: |
           python3 tools/check_kotlin_lex.py --uji-diri
           python3 tools/check_kotlin_lex.py android/app/src
+      - name: "Sintaks JS web (situs Pages statis tanpa tahap bangun — kutip hilang mematikan halaman)"
+        run: |
+          python3 tools/check_web_js.py --uji-diri
+          python3 tools/check_web_js.py web
       - name: "Higiene teks (akhir baris LF, tanpa spasi ekor, tepat satu baris baru di akhir)"
         run: python3 tools/format_teks.py .
       - name: "Validasi gate bundel pembaruan konten (fixture sah lolos, cacat ditolak)"

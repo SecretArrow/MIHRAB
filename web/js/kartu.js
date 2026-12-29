@@ -181,7 +181,7 @@ const PosturesWeb = {
     qunut: ["qunut", "Berdiri, telapak menengadah", "Berdiri tegak setelah i'tidal rakaat " +
       "terakhir; kedua tangan diangkat setinggi dada dengan telapak menengadah ke atas, " +
       "jari rapat, pandangan ke tempat sujud."],
-    salam: ["salam_kanan", "Duduk, menoleh", Masih duduk tasyahud akhir, wajah menoleh penuh ke " +
+    salam: ["salam_kanan", "Duduk, menoleh", "Masih duduk tasyahud akhir, wajah menoleh penuh ke " +
       "kanan lalu ke kiri hingga pipi terlihat dari belakang."],
   },
   /** Grid ilustrasi untuk id bacaan; salam dua varian (kanan/kiri). */
