@@ -41,7 +41,7 @@ jobs:
       - name: "Gerbang sintaks JS (halaman tak boleh mati diam-diam hanya navbar)"
         run: python3 tools/check_web_js.py web
       - uses: actions/configure-pages@v5
-      - uses: actions/upload-pages-artifact@v3
+      - uses: actions/upload-pages-artifact@v5
         with:
           path: web
       - id: deployment
