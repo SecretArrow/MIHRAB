@@ -22,8 +22,14 @@ import java.io.File
  *    beri kolom Search"*) — menyaring entri lintas kelompok di menu itu sendiri, hasilnya membuka
  *    doanya langsung.
  * 3. **Akses cepat** dijaga bentuk menunya: kelompok dzikir menjadi baris menu yang membuka
- *    **submenu nama doa** (2026-12-28: *"nama doanya > konten doa"*), sholat wajib dan sunnah
- *    dikelompokkan pada satu halaman — tidak ada isi yang tersembunyi di balik tab.
+ *    **submenu nama doa** (2026-12-28: *"nama doanya > konten doa"*) — KECUALI kelompok
+ *    ber-flag `"tampil": "gabung"` pada bundel ("Dzikir setelah sholat") yang membuka **satu
+ *    konten utuh mengalir** (2026-12-29: *"Doa sesudah sholat bukannya malah yang bener
+ *    digabung jadi 1 konten itu?? bukan malah submenu???"*); sholat wajib dan sunnah
+ *    dikelompokkan pada satu halaman — tidak ada isi yang tersembunyi di balik tab. Bacaan
+ *    sholat tidak berbaris di menu Sholat lagi (2026-12-29: *"Bacaan sholat harusnya kan
+ *    didalam konten masing2 sholat bukan malah jadi sub menu???"*) — seluruh lafaznya tampil
+ *    sebagai langkah di layar rinci tiap sholat.
  * 4. Keadaan kosong tetap dijelaskan: kelompok dzikir yang tak dikenal (id-nya bisa hilang bila
  *    bundel konten diganti) diberitahukan, bukan dibiarkan sebagai layar buntu.
  */
@@ -31,7 +37,10 @@ class PenyaringHalamanTest {
 
     private fun sumber(relatif: String): String {
         val root = listOf(File("."), File("app")).first { File(it, "src/main").isDirectory }
-        return File(root, relatif).readText()
+        // Komentar dibuang dahulu (aturan yang sama dengan penjaga lain, lihat `KodeSumber`):
+        // KDoc yang mengutip permintaan pengguna memuat persis tulisan yang dijaga — kutipan yang
+        // bagus tidak boleh membuat penjaganya gagal.
+        return KodeSumber.kodeTanpaKomentar(File(root, relatif).readText())
     }
 
     private fun layar(paket: String, nama: String): String =
@@ -53,7 +62,9 @@ class PenyaringHalamanTest {
      * Tab yang dibubarkan tidak boleh tersembunyi isinya: keduanya kini menu terbuka.
      *
      * Menu Dzikir memakai baris menu bersama ([MenuBaris]) — bentuk yang sama dengan menu
-     * Ibadah — dan Panduan Sholat menyusun ketiga bagiannya pada satu halaman yang digulir.
+     * Ibadah — dan Panduan Sholat menyusun kedua bagiannya pada satu halaman yang digulir.
+     * Bacaan sholat tidak lagi menjadi bagian ketiga (permintaan pengguna 2026-12-29: ia
+     * milik konten tiap sholat, bukan sub menu) — keberadaannya dijaga di layar rinci.
      */
     @Test
     fun bekasTabKiniMenuTerbukaTanpaTab() {
@@ -64,10 +75,15 @@ class PenyaringHalamanTest {
         val sholat = layar("sholat", "SholatScreen")
         assertTrue("menu Sholat tidak memakai baris menu bersama", sholat.contains("MenuBaris("))
         assertFalse("menu Sholat masih memakai tab", sholat.contains("TabRow"))
-        // Ketiga bekas tabnya tetap utuh sebagai bagian: wajib, sunnah, bacaan.
-        listOf("Sholat wajib", "Sholat sunnah", "Bacaan sholat").forEach { bagian ->
+        listOf("Sholat wajib", "Sholat sunnah").forEach { bagian ->
             assertTrue("bagian \"$bagian\" hilang dari menu Sholat", sholat.contains(bagian))
         }
+        // Bacaan sholat tidak berbaris sebagai sub menu di menu Sholat (permintaan pengguna
+        // 2026-12-29) — seluruh lafaznya tampil sebagai langkah di layar rinci tiap sholat.
+        assertFalse("menu Sholat masih berbaris Bacaan sholat", sholat.contains("Bacaan sholat"))
+        val rinci = layar("sholat", "SholatDetailScreen")
+        assertTrue("layar rinci sholat tidak menyusun bacaan sebagai langkah",
+            rinci.contains("Langkah ${'$'}{i + 1}"))
     }
 
     /** Kelompok dzikir yang tak dikenal harus dijelaskan, bukan layar buntu tanpa sebab. */
@@ -81,11 +97,16 @@ class PenyaringHalamanTest {
     /**
      * Submenu nama doa + kotak cari di menu Dzikir (permintaan pengguna 2026-12-28: *"doa setiap
      * aksi … ditampilkan masing-masing sub menu … nama doanya > konten doa, juga di Doa beri
-     * kolom Search"*).
+     * kolom Search"*) — dengan pengecualian kelompok gabung (2026-12-29).
      *
      * Bentuknya dijaga di tempat yang sama dengan bentuk yang dijaga uji di atas: menu tetap
      * memakai baris menu bersama, kotak carinya komponen teks biasa (bukan layar terpisah), dan
      * setiap jalur — hasil cari maupun baris nama doa — berakhir di layar rinci per-doa.
+     * Kelompok ber-flag `"tampil": "gabung"` pada bundel ("Dzikir setelah sholat") adalah
+     * pengecualiannya (permintaan pengguna 2026-12-29: *"Doa sesudah sholat bukannya malah yang
+     * bener digabung jadi 1 konten itu?? bukan malah submenu???"*): layar kelompok bercabang
+     * pada `group.gabung` dan mengalirkan seluruh bacaannya sebagai satu konten utuh —
+     * BacaanCard hanya hidup di cabang gabung itu, bukan di submenu nama doa.
      */
     @Test
     fun menuDzikirPunyaKotakCariDanKelompoknyaSubmenuNamaDoa() {
@@ -101,8 +122,15 @@ class PenyaringHalamanTest {
             grup.contains("MenuBaris("))
         assertTrue("baris nama doa tidak membuka layar rinci doa",
             grup.contains("Routes.dzikirBacaan("))
-        assertFalse("kelompok dzikir masih mengalirkan BacaanCard di daftar namanya",
+        // Cabang kelompok gabung (satu konten utuh) dijaga di layar yang sama — bercabang pada
+        // flag bundel, dan isinya mengalir lewat BacaanCard (permintaan pengguna 2026-12-29).
+        assertTrue("layar kelompok tidak bercabang pada flag gabung bundel",
+            grup.contains("group.gabung"))
+        assertTrue("kelompok gabung tidak mengalirkan isi bacaannya",
             grup.contains("BacaanCard("))
+        // Submenu nama doa tetap bentuk bawaan: percabangannya menutup BacaanCard dari jalur itu.
+        assertTrue("cabang submenu nama doa tidak dipisah sebagai bentuknya sendiri",
+            grup.contains("DzikirGroupSubmenu"))
     }
 
     /** Layar rinci per-doa ada dan mengunci isi bacaannya pada kartu yang sama dengan dahulu. */

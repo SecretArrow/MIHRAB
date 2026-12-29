@@ -37,6 +37,9 @@ class KeadaanLayarSaatDiputarTest {
     private val wajibBertahan: List<Triple<String, String, String>> = listOf(
         // Layar rinci doa (2026-12-28): mode layar penuh pindah ke sini dari layar kelompok.
         Triple("feature/dzikir/DzikirBacaanScreen.kt", "fullscreen", "mode layar penuh"),
+        // Kelompok gabung "Dzikir setelah sholat" (2026-12-29): satu konten utuh mengalir kembali
+        // membawa mode layar penuhnya — sama seperti ketika seluruh kelompok dahulu mengalir.
+        Triple("feature/dzikir/DzikirGroupScreen.kt", "fullscreen", "mode layar penuh kelompok gabung"),
         Triple("feature/dzikir/DzikirScreen.kt", "kueri", "kata kunci cari doa yang sedang diketik"),
         Triple("feature/sholat/SholatScreen.kt", "cara", "cara pengelompokan yang dipilih"),
         Triple("feature/sholat/SholatDetailScreen.kt", "ringkas", "mode ringkas/pemula"),
