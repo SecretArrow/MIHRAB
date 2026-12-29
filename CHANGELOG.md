@@ -5,9 +5,13 @@ Versi mengikuti [Semantic Versioning](https://semver.org/lang/id/).
 
 ## [Unreleased]
 
+## [1.34.2] - 2026-12-29
+
 ### Diperbaiki
 
 - **Situs web kembali tampil utuh — sebelumnya hanya navbar** (laporan pengguna 2026-12-29: *"kok hanya navbar???"*): satu tanda kutip pembuka yang hilang pada deskripsi posisi salam (`"Masih duduk tasyahud akhir…"`) di `web/js/kartu.js` membuat berkas itu gagal di-parse di browser; karena `Layar` didefinisikan di berkas yang sama, seluruh layar mati diam-diam dan halaman hanya menyisakan tab navigasi. Kutipnya dipulihkan, dan gerbang baru `tools/check_web_js.py` (parser resmi `node --check` atas seluruh JS web, dengan uji-diri) kini berjalan di CI dan di workflow Pages sehingga galat sejenis menolak deploy sebelum terbit.
+
+**Rilis otomatis** dari commit `f20bc120ed9760bd1712481de2ad33a2291958ac`: seluruh pipeline push `main` (CI lint+unit+build, E2E emulator, workflow-lint) telah lulus sebelum versi dinaikkan. Versi dan changelog ditulis oleh `tools/naik_versi.py` melalui `.github/workflows/auto-release.yml`; catatan lengkap perubahan dihasilkan otomatis pada GitHub Release tag `v1.34.2`.
 
 ## [1.34.1] - 2026-12-29
 
