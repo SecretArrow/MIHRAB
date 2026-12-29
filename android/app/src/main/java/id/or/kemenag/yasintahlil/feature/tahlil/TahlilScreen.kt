@@ -147,13 +147,16 @@ fun TahlilScreen(
                 horizontalArrangement = Arrangement.spacedBy(8.dp),
             ) {
                 // Judul layar memakai nama susunan aktif — aturan yang sama dengan layar web
-                // (layar_bacaan.js): nama bundel Lengkap/Ringkas sudah diawali nama layar, nama
-                // "Yasin dan Tahlil" tidak sehingga diberi prefiks nama layar; "Susunan saya"
-                // kembali ke nama layar biasa. Nama layar hanya dari NamaLayar — tidak disalin.
+                // (layar_bacaan.js): nama bundel yang sudah memuat nama layarnya (mis. "Tahlil
+                // Lengkap", "Tahlil Ringkas") atau yang memuat kata "Tahlil" di mana pun —
+                // "Yasin dan Tahlil" (permintaan pengguna 2026-12-29: *"Tahlil yasin dan tahlil'
+                // ini salah dan harusnya hanya 'Yasin dan Tahlil' gitu saja"*) — dipakai apa
+                // adanya; prefiks nama layar hanya untuk nama yang sama sekali tak menyebutnya.
+                // "Susunan saya" kembali ke nama layar biasa. Nama layar hanya dari NamaLayar.
                 val namaAktif = s.susunan.firstOrNull { it.id == s.susunanId }?.nama ?: ""
                 val judulLayar = when {
                     s.susunanId == SusunanSaya.ID || namaAktif.isBlank() -> NamaLayar.TAHLIL
-                    namaAktif.startsWith(NamaLayar.TAHLIL) -> namaAktif
+                    namaAktif.contains(NamaLayar.TAHLIL) -> namaAktif
                     else -> "${NamaLayar.TAHLIL} $namaAktif"
                 }
                 Text("$judulLayar — ${s.items.size} bagian",
