@@ -104,9 +104,11 @@ class TeksBacaanSatuTempatTest {
         )
         // Penjaga yang berhenti menemukan apa pun akan hijau tanpa memeriksa apa-apa: jumlah
         // penelusur yang diharapkan dipaku supaya perubahan bentuk pemanggilan tidak
-        // membuatnya buta diam-diam.
-        assertEquals("penjaga tidak lagi menemukan kelima layar yang menelusuri rujukan — " +
-            "polanya salah", 5, penelusur.size)
+        // membuatnya buta diam-diam. Dahulu lima: layar Panduan Sholat ikut menelusuri rujukan
+        // untuk lembar bawah "Bacaan sholat" — barisnya dihapus bersama bagian itu
+        // (permintaan pengguna 2026-12-29: bacaan cukup di langkah layar rinci tiap sholat).
+        assertEquals("penjaga tidak lagi menemukan keempat layar yang menelusuri rujukan — " +
+            "polanya salah", 4, penelusur.size)
     }
 
     /**
