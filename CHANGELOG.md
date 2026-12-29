@@ -5,6 +5,8 @@ Versi mengikuti [Semantic Versioning](https://semver.org/lang/id/).
 
 ## [Unreleased]
 
+## [1.34.1] - 2026-12-29
+
 ### Diubah
 
 - **Kelompok "Dzikir setelah sholat" kini terbuka sebagai satu konten utuh** (permintaan pengguna 2026-12-29: *"Doa sesudah sholat bukannya malah yang bener digabung jadi 1 konten itu?? bukan malah submenu???"*): kelompok ber-flag `"tampil": "gabung"` pada `dzikir.json` tidak lagi membuka submenu nama doa — seluruh wiridnya (Istighfar → Doa keselamatan → Tahlil → Tasbih → Tahmid → Takbir → Ayat Kursi → Doa kecukupan → Doa pertolongan ibadah) mengalir bersambung dalam satu halaman, dengan penghitung ulangan (opt-in) dan mode layar penuh di layar itu. Kelompok lain tetap submenu **nama doa > konten doa** (permintaan 2026-12-28). Kunci kartu favorit/penghitung tetap `id kelompok:judul`, sehingga hitungan lama tidak terpisah dari pemiliknya. Web diberi perilaku yang sama (layar `dzikir/<kelompok>` bercabang pada flag bundelnya); `PenyaringHalamanTest` diperbarui untuk desain ini.
@@ -13,6 +15,8 @@ Versi mengikuti [Semantic Versioning](https://semver.org/lang/id/).
 ### Diperbaiki
 
 - **Judul layar Tahlil tidak lagi digandakan** untuk susunan "Yasin dan Tahlil" (permintaan pengguna 2026-12-29: *"'Tahlil yasin dan tahlil' ini salah dan harusnya hanya 'Yasin dan Tahlil' gitu saja"*): prefiks "Tahlil" kini hanya ditempel pada nama susunan yang sama sekali tidak menyebut kata itu, sehingga "Yasin dan Tahlil", "Tahlil Lengkap", dan "Tahlil Ringkas" tampil apa adanya di kepala layar (Android + web).
+
+**Rilis otomatis** dari commit `5fd7c3e2e7d6ea7731d7ee7843e43b07b443aa67`: seluruh pipeline push `main` (CI lint+unit+build, E2E emulator, workflow-lint) telah lulus sebelum versi dinaikkan. Versi dan changelog ditulis oleh `tools/naik_versi.py` melalui `.github/workflows/auto-release.yml`; catatan lengkap perubahan dihasilkan otomatis pada GitHub Release tag `v1.34.1`.
 
 ## [1.34.0] - 2026-12-28
 
