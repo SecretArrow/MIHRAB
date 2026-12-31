@@ -41,8 +41,9 @@ class PengingatDoaAdzanTest {
         // sengaja tidak terdaftar LANGSUNG dengan alasan yang sama dengan ONBOARDING.
         val tanpaNotifikasi = setOf("ONBOARDING", "TASBIH_RIWAYAT", "TASBIH_INFO", "SUMBER")
         // Layar pilihan susunan Tahlil (2026-12-13) hanya dituju dari ubin Beranda — bukan
-        // tujuan notifikasi; tidak terdaftar LANGSUNG dengan alasan yang sama.
-        val tanpaNotifikasiLagi = setOf("TAHLIL_PILIH")
+        // tujuan notifikasi; tidak terdaftar LANGSUNG dengan alasan yang sama. Konten bersuci
+        // (2026-12-31) juga hanya dituju dari menu Wudhu & Tayamum, bukan notifikasi.
+        val tanpaNotifikasiLagi = setOf("TAHLIL_PILIH", "WUDHU_CARA", "TAYAMUM")
         val kurang = semua.filterNot {
             it in berargumen || it in tanpaNotifikasi || it in tanpaNotifikasiLagi || blok.contains(it)
         }

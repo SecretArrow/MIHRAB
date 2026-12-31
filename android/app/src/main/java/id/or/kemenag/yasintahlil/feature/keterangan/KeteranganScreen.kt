@@ -286,7 +286,7 @@ private fun bagian(repo: ContentRepo, asal: String): List<BagianKeterangan> = wh
         buildList {
             add(
                 BagianKeterangan(
-                    "Menjawab adzan",
+                    NamaLayar.MENJAWAB_ADZAN,
                     // Aturannya dibaca dari bundel (`menjawab_adzan.catatan`) — satu sumber dengan
                     // pasangan kartunya di layar, termasuk catatan adzan Subuh yang tidak dibaca
                     // ulang tangan di sini. Badan layarnya sengaja bersih (permintaan pengguna

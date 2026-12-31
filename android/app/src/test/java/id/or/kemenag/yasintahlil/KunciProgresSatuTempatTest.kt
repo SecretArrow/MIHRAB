@@ -102,6 +102,7 @@ class KunciProgresSatuTempatTest {
                 "TAHLIL_POSISI" to KunciProgres.TAHLIL_POSISI,
                 "TAHLIL_HITUNGAN" to KunciProgres.TAHLIL_HITUNGAN,
                 "WUDHU" to KunciProgres.WUDHU,
+                "TAYAMUM" to KunciProgres.TAYAMUM,
             ))
         assertEquals("kunci progres tidak unik",
             4, setOf(KunciProgres.TAHLIL_POSISI, KunciProgres.TAHLIL_HITUNGAN, KunciProgres.WUDHU,
