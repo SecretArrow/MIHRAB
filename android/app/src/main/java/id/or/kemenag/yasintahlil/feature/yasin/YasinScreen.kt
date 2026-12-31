@@ -314,7 +314,7 @@ fun YasinScreen(go: (String) -> Unit = {}, vm: YasinViewModel = hiltViewModel())
                 ) { Text("Lompat") }
             },
             dismissButton = {
-                TextButton(onClick = { bukaIsianAyat = false }) { Text("Batal") }
+                TextButton(onClick = { bukaIsianAyat = false }) { Text(NamaAntarmuka.BATAL) }
             },
         )
         // Isian langsung siap ketik: papan angka terbuka begitu dialog muncul, tanpa ketukan
