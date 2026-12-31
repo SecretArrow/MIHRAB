@@ -5,6 +5,8 @@ Versi mengikuti [Semantic Versioning](https://semver.org/lang/id/).
 
 ## [Unreleased]
 
+## [1.35.0] - 2026-12-31
+
 ### Diubah
 
 - **Dzikir pagi & petang kini satu konten utuh** (permintaan pengguna 2026-12-31: *"Dzikir pagi & petang itu 1 konten bukan sub menu"*): kelompok ini diberi flag `"tampil": "gabung"` pada `dzikir.json` — seluruh bacaannya (Ayat Kursi + tiga qul, Sayyidul Istighfar, doa pagi/petang, dst.) mengalir bersambung dalam satu halaman dengan penghitung ulangan dan mode layar penuh, seperti kelompok "Dzikir setelah sholat"; kelompok lain tetap submenu nama doa.
@@ -19,6 +21,8 @@ Versi mengikuti [Semantic Versioning](https://semver.org/lang/id/).
 - **Asmaul Husna diberi kolom pencarian** (permintaan pengguna: *"di Asmaul Husna beri kolom search"*): satu isian yang sama menampung dua maksud — angka menyaring nomor namanya, selain itu mencocokkan nama Latin dan artinya; daftarnya menyaring langsung saat diketik. Isian "Nama ke-" + tombol "Ke nama" yang lama dibubarkan (Android + web).
 - **Tombol Tasbih Digital dibuat menarik dengan cincin kemajuan** (permintaan pengguna: *"buat tombol Tasbih Digital yang menarik"*): bilah emas mengitari tombol sesuai hitungan terhadap target putaran yang sedang berjalan — penuh tepat saat target dicapai, lalu mulai lagi untuk putaran berikutnya (Nx) — dengan warna tombol yang tetap berganti saat target tercapai (Android + web). Tata letak mobile-nya juga dirapikan (permintaan yang sama: *"perbauiki layout untuk mobile view"*): judul dan ikon belnya satu baris, chip target tetap satu deretan, serta tombol Reset dan Riwayat menjadi deretan aksi kecil.
 - **Arah Kiblat diberi gambar Ka'bah** (permintaan pengguna: *"gambar Arah Kiblat perbaiki berikan logo/gambar kakbahnya png"*): Ka'bah kini berdiri di pusat kompas — jarum emasnya berhenti di tepi Ka'bah, menunjuk kepadanya — dan menjadi penanda tujuan rute pada peta lingkaran besar, menggantikan bintang geometris (berkas `kabah.png`, digambar ulang sebagai kubus kiswah dengan hizam dan pintu emas; Android + web). Label "Anda" pada peta web juga dijepit ke dalam kanvas agar tak lagi terpotong tepi.
+
+**Rilis otomatis** dari commit `bbd547f989320e2475920c2b8f2de2c78984e439`: seluruh pipeline push `main` (CI lint+unit+build, E2E emulator, workflow-lint) telah lulus sebelum versi dinaikkan. Versi dan changelog ditulis oleh `tools/naik_versi.py` melalui `.github/workflows/auto-release.yml`; catatan lengkap perubahan dihasilkan otomatis pada GitHub Release tag `v1.35.0`.
 
 ## [1.34.2] - 2026-12-29
 
