@@ -5,11 +5,15 @@ Versi mengikuti [Semantic Versioning](https://semver.org/lang/id/).
 
 ## [Unreleased]
 
+## [1.38.0] - 2026-12-31
+
 ### Diubah
 
 - **Isi Tahlil Lengkap dan Ringkas kini 100% sama dengan Tahlil-App** (permintaan pengguna, 2026-12-31: *"untuk tahlil lengkap dan ringkas buat sama 100% dengan Tahlil-App isi kontentnya"*): judul bagian, subjudul, teks Arab/Latin/terjemahan tiap blok, catatan blok, urutan, dan tanda ulangan diambil persis dari sumbernya (`tahlil-content.ts` + `tahlil-content-ringkas.ts`) — judul tidak lagi dirapikan ("Pembuka — Basmalah dan Syahadat", "Surah Al-Ikhlas", "Tahlil — La Ilaha Illallah"), blok penunjuk Al-Fatihah sebelum doa penutup kini tampil utuh, dan lencana ulangan mengikuti repeat blok pertama seksi (Al-Ikhlas ×3, istighfar pengantar ×3, sholawat Habib ×2 — selaras lencana Tahlil-App).
 - **Catatan blok dan subjudul seksi kini sampai ke pembaca** — dua rumah baru pada bundel (`catatan` per blok, `subjudul` per seksi) yang dibaca `TahlilItem`, dirender kartu bacaan (subjudul kecil di bawah judul; catatan kotak ◆ di bawah terjemahan, terang/gelap) di Android dan web. Dahulu catatan blok ditumpuk ke `sumber` yang tak pernah dicetak — keterangan seperti *"Dibaca 2× setelah tahlil 100× (sumber MUI)"* tidak pernah sampai ke pengguna.
 - **Susunan Ringkas ditutup bagian "Penutup — Taqabbalallahu"** — persis Tahlil-App terbaru (`rk-penutup`), menggantikan Salam Penutup yang dahulu menutupnya; tawassul arwah versi Ringkas ("Tawassul Arwah Khusus") menjadi bagian tersendiri `ta_rk_tawassul_arwah` (judulnya beda dari versi Lengkap) dan Daftar Arwah kini tampil di keduanya. Susunan Lengkap (32) dan Yasin dan Tahlil (33) tidak berubah urutannya.
+
+**Rilis otomatis** dari commit `c1618f21a580f6dcdb67a7458850d9c8d77fb7b0`: seluruh pipeline push `main` (CI lint+unit+build, E2E emulator, workflow-lint) telah lulus sebelum versi dinaikkan. Versi dan changelog ditulis oleh `tools/naik_versi.py` melalui `.github/workflows/auto-release.yml`; catatan lengkap perubahan dihasilkan otomatis pada GitHub Release tag `v1.38.0`.
 
 ## [1.37.1] - 2026-12-31
 
