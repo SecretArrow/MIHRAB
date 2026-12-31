@@ -147,6 +147,13 @@ body.arab-tebal .arab { font-weight: 700; }
 }
 .latin { font-style: italic; color: var(--latin-teks); margin: 6px 0; white-space: pre-line; }
 .terjemahan { color: var(--teks-lembut); margin: 6px 0 0; white-space: pre-line; }
+/* Subjudul seksi bacaan (mis. tahlil) — teks kecil redup di bawah judul kartu */
+.subjudul-bacaan { margin: 2px 0 0; font-size: 0.82rem; color: var(--teks-lembut); }
+/* Catatan per-blok bacaan (mis. tahlil) — kotak kecil bercerak ◆, gaya catatan blok Tahlil-App */
+.catatan-bacaan { display: flex; gap: 8px; margin: 8px 0 0; padding: 7px 10px; border-radius: 10px; background: rgba(0, 0, 0, 0.045); font-size: 0.78rem; color: var(--teks-lembut); }
+.catatan-bacaan .catatan-tanda { color: var(--hijau-tua); flex: none; }
+body.gelap .catatan-bacaan { background: rgba(255, 255, 255, 0.07); }
+body.gelap .catatan-bacaan .catatan-tanda { color: #6ee7b7; }
 
 /* ---- Warna teks Arab: kata, tajwid, waqaf, hamza (terang & gelap, nilai aplikasi sumber) ---- */
 .kata-a { color: #000000; }

@@ -9,7 +9,7 @@
 
 const KUNCI_SUSUNAN = "tahlil_susunan";
 const KUNCI_ARWAH = "daftar_arwah";
-const ID_ARWAH_UTAMA = ["ta_tawassul_arwah"];
+const ID_ARWAH_UTAMA = ["ta_tawassul_arwah", "ta_rk_tawassul_arwah"];
 const ID_ARWAH_DOA = ["ta_doa_pahala", "ta_rk_doa", "ta_doa_ahlulqubur"];
 const MAKS_ARWAH = 30;
 

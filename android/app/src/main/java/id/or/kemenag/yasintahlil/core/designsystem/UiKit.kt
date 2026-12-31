@@ -182,6 +182,10 @@ fun BacaanCard(
     kategori: String = "",
     aksiEkstra: List<AksiBacaan> = emptyList(),
     lencanaKanan: String = "",
+    /** Keterangan kecil di bawah judul (mis. subjudul seksi tahlil) — kosong = tidak ada. */
+    subjudul: String = "",
+    /** Catatan per-blok bacaan (mis. catatan blok tahlil) — kosong = tidak ada. */
+    catatan: List<String> = emptyList(),
 ) {
     val ctx = LocalContext.current
     val userData = rememberUserData()
@@ -318,6 +322,15 @@ fun BacaanCard(
                         if (lencanaKanan.isNotBlank()) Lencana(lencanaKanan)
                     }
                 }
+                // Subjudul seksi — keterangan kecil di bawah judul, gaya sama dengan subjudul
+                // seksi Tahlil-App (teks kecil redup); sumbernya menyertakannya pada tiap seksi
+                // (mis. "Surat ke-112, keesaan Allah") dan tanpa baris ini keterangan itu hilang.
+                if (subjudul.isNotBlank()) Text(
+                    subjudul,
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    modifier = Modifier.padding(top = 2.dp),
+                )
                 // Kertas bacaan Arab: permukaan pasir lembut dengan sudut membulat, sehingga
                 // baris Arab terbaca sebagai satu bidang mushaf — bukan teks mengambang. Pada
                 // tema halaman krem/gelap, `surfaceVariant` sudah diganti skemaHalaman menjadi
@@ -342,6 +355,22 @@ fun BacaanCard(
                     terjemahan, fontSize = ukuranLatin.sp,
                     modifier = Modifier.padding(top = 4.dp),
                 )
+                // Catatan per-blok bacaan — kotak kecil bercerak seperti catatan blok
+                // Tahlil-App (◆ + teks redup); urutannya mengikuti urutan blok bacaannya.
+                catatan.forEach { c ->
+                    Surface(
+                        shape = MaterialTheme.shapes.small,
+                        color = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.6f),
+                        modifier = Modifier.fillMaxWidth().padding(top = 8.dp),
+                    ) {
+                        Row(Modifier.padding(horizontal = 10.dp, vertical = 8.dp)) {
+                            Text("◆  ", style = MaterialTheme.typography.labelSmall,
+                                color = MaterialTheme.colorScheme.primary)
+                            Text(c, style = MaterialTheme.typography.labelSmall,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant)
+                        }
+                    }
+                }
                 // Rincian "ayat demi ayat" yang dahulu mengulang isi surat di bawah teks utuhnya
                 // dihapus (permintaan pengguna, 2026-10-17): kartu kini menampilkan satu salinan
                 // bacaan — Arab utuh, latin, terjemahan — tanpa pengulangan dobel.

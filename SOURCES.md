@@ -46,10 +46,7 @@ Dokumen ini adalah satu-satunya daftar sumber yang sah untuk konten aplikasi.
   tidak lengkap.
 - `istighfar` (HR Muslim 591) dan `doa_mayit` (HR Muslim) dipertahankan dari sunnah.com karena
   dirujuk modul lain (`dzikir.json`, `sholat_mayit.json`); NU Online membaca bentuk ringkasnya.
-- Berkas: `app/src/main/assets/content/tahlil_full.json` (63 bagian: 41 susunan NU Online +
-  22 bagian khusus `bi_*` susunan Buku Imam) + `tahlil.json` (deskriptor 3 susunan —
-  **Lengkap** 41 bagian, **Ringkas** 28 bagian dengan urutan asli tab "Ringkas" di
-  halamannya, dan **Buku Imam** 22 bagian dari dokumen jamaah "Tahlil dan doa IMAM"
+- Berkas: `app/src/main/assets/content/tahlil_full.json` (48 bagian: 32 seksi Lengkap + 7 khas Ringkas + 1 penunjuk Surat Yasin + 8 entri warisan tanpa susunan) + `tahlil.json` (deskriptor 3 susunan — **Yasin dan Tahlil** 33 bagian, **Lengkap** 32 bagian, **Ringkas** 16 bagian; isi 100% sama dengan Tahlil-App, permintaan pengguna 2026-12-31
   [2026-10-18; metadata dokumen: NU Online] yang harakat Arabnya dilengkapi dan transliterasi
   Latinnya disederhanakan polos — permintaan pengguna 2026-10-19).
 

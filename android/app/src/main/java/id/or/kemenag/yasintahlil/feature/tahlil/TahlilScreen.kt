@@ -261,6 +261,7 @@ fun TahlilScreen(
                                 s.showLatin, s.showTrans, UkuranBacaan.arabBacaJauh(s.arabSize, bacaJauh),
                                 ulangi = it.ulangi, sumber = it.sumber,
                                 showArab = s.showArab, kategori = it.kategori,
+                                subjudul = it.subjudul, catatan = it.catatan,
                                 aksiEkstra = listOf(
                                     AksiBacaan(
                                         if (e.i == s.idx) "✓ Penanda terakhir dibaca" else "Tandai terakhir dibaca",
@@ -270,10 +271,12 @@ fun TahlilScreen(
                             )
                         // Daftar Arwah — data pengguna, bukan teks bundel: sumber menulis titik-titik
                         // pada tawassul arwah (tempat penyebutan nama arwah yang dituju) dan aplikasi
-                        // menyediakan tempatnya; lafaz bacaan di atas tetap persis sumbernya. Panel
+                        // menyediakan tempatnya; lafaz bacaan di atas tetap persis sumbernya. Kini ada
+                        // di dua susunan: versi Lengkap (ta_tawassul_arwah) dan versi Ringkas yang
+                        // judulnya sendiri (ta_rk_tawassul_arwah, "Tawassul Arwah Khusus"). Panel
                         // pengingat yang sama tampil di kartu doa pahala (Ringkas memakai wirid/doa
                         // versi ringkasnya), titik di mana banyak majelis biasa menyebut nama.
-                        if (it.id == "ta_tawassul_arwah") {
+                        if (it.id == "ta_tawassul_arwah" || it.id == "ta_rk_tawassul_arwah") {
                             KartuDaftarArwah(s.arwah, onTambah = vm::tambahArwah, onHapus = vm::hapusArwah)
                         }
                         if ((it.id == "ta_doa_pahala" || it.id == "ta_rk_doa" || it.id == "ta_doa_ahlulqubur")

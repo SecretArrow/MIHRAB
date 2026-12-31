@@ -375,6 +375,15 @@ const Kartu = {
     }
     kartu.appendChild(atas);
 
+    // Subjudul seksi (mis. tahlil: "Surat ke-112, keesaan Allah") — teks kecil redup di
+    // bawah judul, gaya sama dengan subjudul seksi Tahlil-App.
+    if (item.subjudul) {
+      const p = document.createElement("p");
+      p.className = "subjudul-bacaan";
+      p.textContent = item.subjudul;
+      kartu.appendChild(p);
+    }
+
     if (item.arab && PENGATURAN.arab) {
       const p = document.createElement("p");
       p.className = "arab";
@@ -392,6 +401,19 @@ const Kartu = {
       p.className = "terjemahan";
       p.textContent = item.terjemahan;
       kartu.appendChild(p);
+    }
+    // Catatan per-blok bacaan (mis. tahlil: "Dibaca 2× setelah tahlil 100× (sumber MUI).")
+    // — kotak kecil bercerak ◆ di bawah terjemahan, gaya catatan blok Tahlil-App.
+    for (const c of item.catatan || []) {
+      const div = document.createElement("div");
+      div.className = "catatan-bacaan";
+      const tanda = document.createElement("span");
+      tanda.className = "catatan-tanda";
+      tanda.textContent = "◆";
+      const teks = document.createElement("span");
+      teks.textContent = c;
+      div.append(tanda, teks);
+      kartu.appendChild(div);
     }
     if (item.sumber) {
       const det = document.createElement("details");

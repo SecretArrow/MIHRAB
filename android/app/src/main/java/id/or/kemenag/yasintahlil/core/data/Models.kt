@@ -24,6 +24,23 @@ data class TahlilItem(
     val ulangi: Int = 1, val rujukanFile: String? = null, val sumber: String = "",
     /** Kategori sumber bacaan ([SumberKategori]); kosong = tidak diklaim. */
     val kategori: String = "",
+    /**
+     * Keterangan singkat di bawah judul bagian — `subjudul` pada bundel.
+     *
+     * Isi tahlil kini 100% sama dengan Tahlil-App (permintaan pengguna 2026-12-31), dan
+     * sumbernya menyertakan subjudul tiap seksi (mis. *"Surat ke-112, keesaan Allah"*);
+     * tanpa rumahnya di sini keterangan itu hilang diam-diam dari tiap kartu.
+     */
+    val subjudul: String = "",
+    /**
+     * Catatan per-blok bacaan — `catatan` pada bundel, urut bloknya.
+     *
+     * Tahlil-App menampilkannya sebagai baris catatan bercerak di bawah bloknya (mis.
+     * *"Dibaca 2× setelah tahlil 100× (sumber MUI)."*); dahulu generator menumpukkannya ke
+     * `sumber`, yang tak pernah dicetak di kartu — catatan sama sekali tak sampai ke
+     * pengguna. Kosong = seksi tanpa catatan.
+     */
+    val catatan: List<String> = emptyList(),
 )
 
 /**

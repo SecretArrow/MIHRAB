@@ -167,6 +167,10 @@ class ContentRepo(private val ctx: Context) {
                 rujukan,
                 o.optString("sumber", ""),
                 o.optString("kategori", def),
+                o.optString("subjudul", ""),
+                o.optJSONArray("catatan")?.let { c ->
+                    (0 until c.length()).map { j -> c.optString(j, "") }.filter { it.isNotBlank() }
+                } ?: emptyList(),
             )
         }
         if (susunanId == null) return all
