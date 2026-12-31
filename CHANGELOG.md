@@ -5,6 +5,8 @@ Versi mengikuti [Semantic Versioning](https://semver.org/lang/id/).
 
 ## [Unreleased]
 
+## [1.36.0] - 2026-12-31
+
 ### Diubah
 
 - **Navigasi penuh Activity — tanpa dialog/popup** (permintaan pengguna 2026-12-31: *"Semua halaman, pengaturan, pemilihan opsi, informasi tambahan, dan input harus menggunakan Activity. Jangan menggunakan Dialog, AlertDialog, BottomSheet, atau popup dialog"*): seluruh sisa `AlertDialog` dan `ModalBottomSheet` di aplikasi dibongkar — isian data membuka layarnya sendiri, konfirmasi destruktif (hapus bagian data, kosongkan riwayat Tasbih, kembalikan konten bawaan) kini kartu **inline** di badan layar, dan lembar aksi tekan-lama kartu bacaan menjadi **halaman aksi penuh** dengan tombol kembali yang digambar di atas segalanya (`LembarAksiHalaman`). Penjaga baru `NavigasiAktivitasTest` menolak kembalinya komponen popup ke `src/main`.
@@ -22,6 +24,8 @@ Versi mengikuti [Semantic Versioning](https://semver.org/lang/id/).
 
 - **Layar penyusun "Susunan saya" kini menyegarkan layar Tahlil**: menyimpan susunan di layarnya kini langsung memuat ulang keadaan layar Tahlil yang masih hidup di tumpukan (`TahlilViewModel.muatUlang`), sehingga pilihan terbaru tampil tanpa membuka ulang aplikasi.
 - **Keterangan layar kiblat ikut sinkron** dengan tampilan kompas baru ("Ikon Ka'bah menempel di ujung jarum emas") — tidak ada lagi dua penjelasan untuk satu jarum.
+
+**Rilis otomatis** dari commit `1cf7c6f24e1f2d92f73406da975e3d890c930a3f`: seluruh pipeline push `main` (CI lint+unit+build, E2E emulator, workflow-lint) telah lulus sebelum versi dinaikkan. Versi dan changelog ditulis oleh `tools/naik_versi.py` melalui `.github/workflows/auto-release.yml`; catatan lengkap perubahan dihasilkan otomatis pada GitHub Release tag `v1.36.0`.
 
 ## [1.35.0] - 2026-12-31
 
