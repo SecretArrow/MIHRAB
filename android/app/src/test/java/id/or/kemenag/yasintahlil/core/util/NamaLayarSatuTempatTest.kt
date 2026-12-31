@@ -83,6 +83,10 @@ class NamaLayarSatuTempatTest {
         "KALENDER" to ("feature/kalender/KalenderScreen.kt" to "KALENDER"),
         "KHATAMAN" to ("feature/khataman/KhatamanScreen.kt" to "KHATAMAN"),
         "ALMARHUM" to ("feature/almarhum/AlmarhumScreen.kt" to "ALMARHUM"),
+        // Layar kendali baru (permintaan pengguna 2026-12-31): judulnya memakai nama bersama dan
+        // seluruh penunjuknya menyebut nama yang sama — Syarat & persiapan sholat dijaga di sini
+        // sebab tautannya (keterangan rincian sholat) menyebut namanya.
+        "SYARAT_SHOLAT" to ("feature/sholat/SyaratSholatScreen.kt" to "SYARAT_SHOLAT"),
     )
 
     /**

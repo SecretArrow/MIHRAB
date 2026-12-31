@@ -32,6 +32,9 @@ class SyaratSholatTest {
 
     private fun root(): File = listOf(File("."), File("app")).first { File(it, "src/main").isDirectory }
 
+    /** Isi berkas sumber relatif terhadap akar repo — mis. `src/main/java/…/KeteranganScreen.kt`. */
+    private fun sumber(relatif: String): String = File(root(), relatif).readText()
+
     private fun berkas(): JSONObject =
         JSONObject(File(root(), "src/main/assets/content/sholat_syarat.json").readText())
 
