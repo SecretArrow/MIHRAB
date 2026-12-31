@@ -5,6 +5,10 @@ Versi mengikuti [Semantic Versioning](https://semver.org/lang/id/).
 
 ## [Unreleased]
 
+### Diperbaiki
+
+- **Doa susunan Lengkap kini memuat frasa khusus Syaikh Abdul Qadir al-Jilani** (permintaan pengguna, 2027-01-01: *"harusnya setelah 'wal-malâ'ikatil-muqarrabîn, ' ada ini juga 'khusûshan ilâ sayyidinâsy-syaikh 'Abdil-Qâdir al-Jîlânî radhiyallâhu 'anhu'. perbaiki bagian doa yang lengkap, kalau versi ringkas kayaknya sudah ada"*): pada bagian "Doa Tahlil — Menyampaikan Pahala Bacaan", setelah *"wal-malâ'ikatil-muqarrabîn"* kini tersambung *"khusûshan ilâ sayyidinâsy-syaikh 'Abdil-Qâdir al-Jîlânî radhiyallâhu 'anhu"* — teks Arab, transliterasi Latin, dan terjemahannya berjalan serentak (*"khususnya kepada junjungan kami Syekh Abdul Qadir Al-Jailani — semoga Allah meridhainya"*), menyamai versi Ringkas yang sudah memuatnya. Salinan web tersinkron byte-per-byte; catatan provenansinya (`sumber_umum`, `catatan_verifikasi`) ikut mencatat koreksi ini — sumber Tahlil-App sendiri belum memuat frasa tersebut pada doa versi Lengkap.
+
 ## [1.38.0] - 2026-12-31
 
 ### Diubah
