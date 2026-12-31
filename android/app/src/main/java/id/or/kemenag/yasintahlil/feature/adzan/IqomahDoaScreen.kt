@@ -9,6 +9,7 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.material.icons.filled.Fullscreen
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
@@ -23,6 +24,7 @@ import id.or.kemenag.yasintahlil.core.util.NamaLayar
 import id.or.kemenag.yasintahlil.core.util.PengingatAdzan
 import id.or.kemenag.yasintahlil.core.util.UkuranBacaan
 import id.or.kemenag.yasintahlil.navigation.FullscreenEffect
+import id.or.kemenag.yasintahlil.navigation.KeadaanLayarPenuh
 import id.or.kemenag.yasintahlil.navigation.Routes
 import kotlinx.coroutines.delay
 
@@ -69,6 +71,12 @@ fun IqomahScreen(go: (String) -> Unit = {}) {
         showTrans = store.get(Store.SHOW_TRANS, BawaanPreferensi.TAMPIL_TERJEMAHAN)
     }
     FullscreenEffect(fullscreen)
+    // Hasil layar "Mode layar penuh": saklarnya diterapkan begitu layar ini muncul kembali.
+    LaunchedEffect(KeadaanLayarPenuh.permintaan) {
+        val minta = KeadaanLayarPenuh.permintaan
+        if (minta?.first == KeadaanLayarPenuh.IQOMAH) fullscreen = minta.second
+        KeadaanLayarPenuh.permintaan = null
+    }
 
     // Hitung mundur nyata per detik; getar sekali saat habis.
     LaunchedEffect(remaining) {
@@ -90,6 +98,11 @@ fun IqomahScreen(go: (String) -> Unit = {}) {
         ) {
             Text(NamaLayar.IQOMAH, style = MaterialTheme.typography.titleLarge,
                 modifier = Modifier.weight(1f))
+            // Ikon layar penuh di kiri ikon Info (permintaan pengguna, 2026-12-31): membuka layar
+            // "Mode layar penuh"-nya — chip yang dahulu menumpuk di baris tombol dihapus.
+            IconButton(onClick = { go(Routes.layarPenuh(KeadaanLayarPenuh.IQOMAH, fullscreen)) }) {
+                Icon(Icons.Filled.Fullscreen, contentDescription = NamaAntarmuka.LAYAR_PENUH)
+            }
             TombolInfo { go(Routes.keterangan("iqomah")) }
         }
         Text("Timer opsional setelah masuk waktu (± $mins mnt) — durasi dan pengingatnya diatur " +
@@ -112,7 +125,6 @@ fun IqomahScreen(go: (String) -> Unit = {}) {
         BarisChip {
             Button(onClick = { remaining = total }, enabled = !running) { Text("Mulai") }
             OutlinedButton(onClick = { remaining = -1 }) { Text(if (running) NamaAntarmuka.BATAL else NamaAntarmuka.RESET) }
-            FilterChip(fullscreen, { fullscreen = !fullscreen }, { Text(NamaAntarmuka.LAYAR_PENUH) })
         }
         // `plan.txt` §"Fitur Iqomah": *"Tambahkan pengatur waktu Iqomah opsional setelah pengingat
         // masuk waktu sholat."* Timer di atas hanya hidup selama layar terbuka; pengingat yang

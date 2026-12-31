@@ -5,6 +5,7 @@ import android.os.Build
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.junit4.v2.createAndroidComposeRule
 import androidx.compose.ui.test.onAllNodesWithText
+import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
@@ -137,7 +138,9 @@ class NavSmokeTest {
         lewatiPengantar()
         rule.onNodeWithText(NamaLayar.IBADAH).performClick()
         rule.onNodeWithText(NamaLayar.YASIN).performClick()
-        // Penanda khas layar Yasin.
-        rule.onNodeWithText("Ke ayat").assertIsDisplayed()
+        // Penanda khas layar Yasin: ikon "Ke ayat" di kepala layar (isian nomornya kini layar
+        // tersendiri — permintaan pengguna 2026-12-31), sehingga yang dicari label
+        // aksesibilitasnya, bukan teks tombol.
+        rule.onNodeWithContentDescription(NamaLayar.KE_AYAT).assertIsDisplayed()
     }
 }

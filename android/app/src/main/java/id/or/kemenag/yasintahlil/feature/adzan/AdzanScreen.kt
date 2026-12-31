@@ -52,7 +52,6 @@ fun AdzanScreen(go: (String) -> Unit = {}) {
     var on by remember { mutableStateOf(PengingatAdzan.parseOn(PengingatAdzan.ON_DEFAULT)) }
     var uri by remember { mutableStateOf(BawaanPreferensi.BERKAS_ADZAN) }
     var sounds by remember { mutableStateOf(DaftarSuaraAdzan.parse(BawaanPreferensi.DAFTAR_SUARA_ADZAN)) }
-    var ubahNama by remember { mutableStateOf<SuaraAdzan?>(null) }
     var vol by remember { mutableStateOf(PengingatAdzan.volume(PengingatAdzan.VOL_DEFAULT)) }
     var preMin by remember { mutableStateOf(PengingatAdzan.preMenit(PengingatAdzan.PRE_MIN_DEFAULT)) }
     var doaReminder by remember { mutableStateOf(BawaanPreferensi.PENGINGAT_DOA_ADZAN) }
@@ -214,7 +213,7 @@ fun AdzanScreen(go: (String) -> Unit = {}) {
                     }
                 }
                 Row {
-                    TextButton(onClick = { ubahNama = s }) { Text("Ubah nama") }
+                    TextButton(onClick = { go(Routes.ubahNamaSuara(s.uri)) }) { Text("Ubah nama") }
                     TextButton(
                         // Jenis suara terakhir tidak dapat dihapus: menghapusnya menyisakan layar
                         // tanpa berkas apa pun yang bisa dipilih atau dipratinjau.
@@ -313,32 +312,6 @@ fun AdzanScreen(go: (String) -> Unit = {}) {
         // Ibadah (2026-10-16): layar ini cukup membawa pengaturannya — bacaan tinggal bersama
         // bacaan, bukan menumpuk di bawah daftar saklar dan izin.
     }
-
-    ubahNama?.let { s ->
-        var namaBaru by remember(s) { mutableStateOf(s.nama) }
-        AlertDialog(
-            onDismissRequest = { ubahNama = null },
-            title = { Text("Ubah nama jenis suara") },
-            text = {
-                Column {
-                    Text("Nama ini hanya penanda pilihan Anda — bukan nama muadzin atau masjid " +
-                            "tertentu.", style = MaterialTheme.typography.labelSmall)
-                    OutlinedTextField(namaBaru, { namaBaru = it }, label = { Text("Nama") },
-                        singleLine = true, modifier = Modifier.fillMaxWidth())
-                }
-            },
-            confirmButton = {
-                TextButton(onClick = {
-                    // Nama dikosongkan = kembali ke nama bawaan dari nama berkas, bukan entri tanpa
-                    // label yang tak dapat dibedakan dari yang lain.
-                    simpanSuara(DaftarSuaraAdzan.ubahNama(daftarSuara, s.uri, namaBaru), uri)
-                    ubahNama = null
-                }) { Text("Simpan") }
-            },
-            dismissButton = { TextButton(onClick = { ubahNama = null }) { Text(NamaAntarmuka.BATAL) } },
-        )
-    }
-
 }
 
 private fun openNotificationSettings(ctx: android.content.Context) {

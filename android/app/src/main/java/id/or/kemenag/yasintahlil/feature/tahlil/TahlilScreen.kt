@@ -30,6 +30,7 @@ import id.or.kemenag.yasintahlil.core.util.NamaLayar
 import id.or.kemenag.yasintahlil.core.util.PesanKonten
 import id.or.kemenag.yasintahlil.core.util.UkuranBacaan
 import id.or.kemenag.yasintahlil.navigation.FullscreenEffect
+import id.or.kemenag.yasintahlil.navigation.KeadaanLayarPenuh
 import id.or.kemenag.yasintahlil.navigation.Routes
 import kotlinx.coroutines.launch
 
@@ -82,11 +83,11 @@ fun TahlilScreen(
     if (susunanAwal.isNotBlank()) vm.pilihAwal(susunanAwal)
     val repo = rememberRepo()
     val store = rememberStore()
-    // rememberSaveable: pilihan tampilan (layar penuh, panel susunan) tidak hilang saat layar
-    // diputar ulang. Isian "Bagian" yang dahulu ikut dijaga di sini dihapus bersama kolomnya
-    // (2026-10-17) — tidak ada lagi nomor yang diketik di layar ini.
+    // rememberSaveable: pilihan tampilan (layar penuh) tidak hilang saat layar diputar ulang.
+    // Isian "Bagian" yang dahulu ikut dijaga di sini dihapus bersama kolomnya (2026-10-17) —
+    // tidak ada lagi nomor yang diketik di layar ini; penyusun "Susunan saya" juga kini layar
+    // tersendiri (permintaan pengguna, 2026-12-31), bukan panel di layar ini.
     var fullscreen by rememberSaveable { mutableStateOf(false) }
-    var susun by rememberSaveable { mutableStateOf(false) }
     val listState = rememberLazyListState()
     // Penghitung ulangan dibaca reaktif dari preferensi terpusat: menyalakannya di tab Pengaturan
     // langsung memunculkannya di sini tanpa membuka ulang layar.
@@ -98,6 +99,17 @@ fun TahlilScreen(
         .collectAsStateWithLifecycle(BawaanPreferensi.PENANDA_YASIN)
     val scope = rememberCoroutineScope()
     FullscreenEffect(fullscreen)
+    // Hasil layar "Mode layar penuh": saklarnya diterapkan begitu layar ini muncul kembali.
+    LaunchedEffect(KeadaanLayarPenuh.permintaan) {
+        val minta = KeadaanLayarPenuh.permintaan
+        if (minta?.first == KeadaanLayarPenuh.TAHLIL) fullscreen = minta.second
+        KeadaanLayarPenuh.permintaan = null
+    }
+    // Penyusun "Susunan saya" kini layar tersendiri: ketika pilihannya tersimpan di sana,
+    // aliran preferensinya berubah dan layar ini memuat ulang keadaannya tanpa dibuka ulang.
+    LaunchedEffect(Unit) {
+        store.flow(Store.TAHLIL_CUSTOM, BawaanPreferensi.SUSUNAN_SAYA).collect { vm.muatUlang() }
+    }
 
     if (s.items.isEmpty()) {
         EmptyState("Konten tahlil tidak tersedia",
@@ -164,14 +176,12 @@ fun TahlilScreen(
                     modifier = Modifier.weight(1f))
                 // Penyusun "Susunan saya": satu-satunya pengatur susunan yang memang milik
                 // bacaan ini — memilih bagian dan menatanya, bukan memilih susunan jadi
-                // (yang terpusat di layar pilih susunan bersama pilihan ibadah lainnya). Dahulu ia dan
-                // ikon layar penuh menumpuk di baris isian "Bagian"/"Ke bagian"; kedua ikon itu
-                // pindah ke kepala layar, di kiri ikon Info (permintaan pengguna, 2026-10-17),
-                // sebab baris isian itu sendiri dihapus.
-                IconButton(onClick = { susun = true }) {
+                // (yang terpusat di layar pilih susunan bersama pilihan ibadah lainnya). Sejak
+                // 2026-12-31 penyusunnya halaman sendiri — dibuka dari ikon ini, tanpa popup.
+                IconButton(onClick = { go(Routes.SUSUNAN_SAYA) }) {
                     Icon(Icons.Filled.Tune, contentDescription = "Atur susunan")
                 }
-                IconButton(onClick = { fullscreen = true }) {
+                IconButton(onClick = { go(Routes.layarPenuh(KeadaanLayarPenuh.TAHLIL, fullscreen)) }) {
                     Icon(Icons.Filled.Fullscreen, contentDescription = NamaAntarmuka.LAYAR_PENUH)
                 }
                 TombolInfo { go(Routes.keterangan("tahlil")) }
@@ -275,17 +285,6 @@ fun TahlilScreen(
             }
         }
     }
-
-    if (susun) {
-        SusunanSayaSheet(
-            semua = s.semuaBagian,
-            awal = s.items.map { it.id },
-            ada = s.adaSusunanSaya || s.pilihan.isNotEmpty(),
-            onDismiss = { susun = false },
-            onSimpan = { vm.simpanSusunanSaya(it); susun = false },
-            onHapus = { vm.hapusSusunanSaya(); susun = false },
-        )
-    }
 }
 
 /** Id bagian penanda Surat Yasin pada bundel (`tahlil_full.json`) — satu-satunya bagian yang dirender per ayat. */
@@ -324,74 +323,6 @@ private fun entriTahlil(items: List<TahlilItem>, yasin: Surah): List<EntriTahlil
             yasin.verses.forEach { v -> add(EntriTahlil.AyatYasin(v, yasin.kategori)) }
         } else {
             add(EntriTahlil.Bagian(i, it))
-        }
-    }
-}
-
-/**
- * Penyusun "Susunan saya" (`plan.txt`: *"Sediakan susunan bacaan yang dapat dikonfigurasi"*):
- * pengguna memilih bagian mana yang ikut dibaca dan mengatur urutannya. Yang berubah hanya
- * pilihan dan urutan — teks tiap bagian tetap dibaca dari berkas sumbernya beserta atribusinya,
- * sehingga tidak ada teks keagamaan yang disusun ulang di sini.
- */
-@OptIn(ExperimentalMaterial3Api::class)
-@Composable
-private fun SusunanSayaSheet(
-    semua: List<TahlilItem>,
-    awal: List<String>,
-    ada: Boolean,
-    onDismiss: () -> Unit,
-    onSimpan: (List<String>) -> Unit,
-    onHapus: () -> Unit,
-) {
-    var kerja by remember(awal) { mutableStateOf(awal) }
-    val byId = remember(semua) { semua.associateBy { it.id } }
-    val terpilih = kerja.mapNotNull { byId[it] }
-    val belum = semua.filterNot { kerja.contains(it.id) }
-
-    fun tukar(i: Int, j: Int) {
-        if (i in kerja.indices && j in kerja.indices) {
-            kerja = kerja.toMutableList().also { it[i] = kerja[j]; it[j] = kerja[i] }
-        }
-    }
-
-    ModalBottomSheet(onDismissRequest = onDismiss, sheetState = rememberModalBottomSheetState()) {
-        Column(Modifier.fillMaxWidth().padding(start = 20.dp, end = 20.dp, bottom = 28.dp)) {
-            Text(SusunanSaya.NAMA, style = MaterialTheme.typography.titleMedium)
-            Text("Pilih bagian yang dibaca lalu atur urutannya. Teks tiap bagian tetap diambil dari " +
-                    "sumbernya; susunan ini buatan Anda sendiri, bukan klaim satu-satunya susunan " +
-                    "yang benar dan bukan pula susunan suatu tradisi.",
-                style = MaterialTheme.typography.labelSmall)
-            Row(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.padding(top = 8.dp)) {
-                Button(onClick = { onSimpan(kerja) }, enabled = kerja.isNotEmpty()) { Text("Simpan susunan") }
-                if (ada) OutlinedButton(onClick = onHapus) { Text("Kembalikan ke susunan lazim") }
-            }
-            if (kerja.isEmpty()) {
-                Text("Belum ada bagian dipilih — tambahkan dari daftar di bawah.",
-                    style = MaterialTheme.typography.labelMedium, modifier = Modifier.padding(top = 8.dp))
-            }
-            LazyColumn(Modifier.fillMaxWidth().heightIn(max = 380.dp).padding(top = 8.dp)) {
-                itemsIndexed(terpilih) { i, it ->
-                    Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-                        Text("${i + 1}. ${it.judul}", modifier = Modifier.weight(1f))
-                        TextButton(onClick = { tukar(i, i - 1) }, enabled = i > 0) { Text("▲") }
-                        TextButton(onClick = { tukar(i, i + 1) }, enabled = i < terpilih.size - 1) { Text("▼") }
-                        TextButton(onClick = { kerja = kerja - it.id }) { Text("Buang") }
-                    }
-                }
-                if (belum.isNotEmpty()) {
-                    item {
-                        Text("Belum dipakai:", style = MaterialTheme.typography.titleSmall,
-                            modifier = Modifier.padding(top = 8.dp))
-                    }
-                    itemsIndexed(belum) { _, it ->
-                        Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-                            Text(it.judul, modifier = Modifier.weight(1f))
-                            TextButton(onClick = { kerja = kerja + it.id }) { Text("Tambah") }
-                        }
-                    }
-                }
-            }
         }
     }
 }

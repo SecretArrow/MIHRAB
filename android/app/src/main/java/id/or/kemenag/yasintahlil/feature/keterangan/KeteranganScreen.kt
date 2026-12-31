@@ -10,25 +10,35 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
+import androidx.compose.material3.FilterChip
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import id.or.kemenag.yasintahlil.core.data.AtribusiTeks
 import id.or.kemenag.yasintahlil.core.data.BerkasKonten
 import id.or.kemenag.yasintahlil.core.data.ContentRepo
+import id.or.kemenag.yasintahlil.core.data.Store
 import id.or.kemenag.yasintahlil.core.designsystem.BagianJudul
+import id.or.kemenag.yasintahlil.core.designsystem.BarisChip
 import id.or.kemenag.yasintahlil.core.designsystem.EmptyState
 import id.or.kemenag.yasintahlil.core.designsystem.NamaAntarmuka
 import id.or.kemenag.yasintahlil.core.designsystem.rememberRepo
+import id.or.kemenag.yasintahlil.core.designsystem.rememberStore
 import id.or.kemenag.yasintahlil.core.sholat.TampilanSholatKhusus
 import id.or.kemenag.yasintahlil.core.util.NamaLayar
 import id.or.kemenag.yasintahlil.core.util.PengingatAdzan
+import id.or.kemenag.yasintahlil.navigation.Routes
+import kotlinx.coroutines.launch
 
 /**
  * Layar keterangan (activity terpisah) — rumah baru bagi keterangan panjang yang dahulu menumpuk
@@ -39,15 +49,25 @@ import id.or.kemenag.yasintahlil.core.util.PengingatAdzan
  * rumah, dan memperbarui berkas kontennya ikut memperbarui layar ini tanpa perubahan kode.
  * Yang dioper hanya `asal` — id layar yang keterangannya diminta.
  *
+ * Untuk keterangan rincian sholat (`sholat:<id>`), layar ini juga menjadi rumah materi "Sebelum
+ * sholat" (permintaan pengguna, 2026-12-31): tautan Wudhu & Tayamum, Arah Kiblat, Syarat &
+ * persiapan sholat (layarnya sendiri), plus pemilih mode panduan langkah (Pemula/Ringkas) —
+ * semuanya yang dahulu menumpuk di badan layar rincian. [go] dipakai membuka layar-layar itu.
+ *
  * Layar ini tidak dibuka langsung dari notifikasi (`Routes.KETERANGAN` bukan anggota
  * `Routes.LANGSUNG`): keterangan hanya bermakna bersama layar asalnya, dan ketukan notifikasi
  * tidak pernah dimaksudkan mendarat di sini.
  */
 @Composable
-fun KeteranganScreen(asal: String, kembali: () -> Unit) {
+fun KeteranganScreen(asal: String, go: (String) -> Unit, kembali: () -> Unit) {
     val repo = rememberRepo()
+    val store = rememberStore()
+    val scope = rememberCoroutineScope()
     val nama = remember(asal) { namaAsal(repo, asal) }
     val bagian = remember(asal) { bagian(repo, asal) }
+    // Mode panduan langkah sholat (Pemula/Ringkas) — preferensi tersimpan yang dibaca reaktif
+    // layar rincian sholat; kendalinya di sini untuk keterangan rincian sholat.
+    val ringkas by store.flow(Store.SHOLAT_RINGKAS, false).collectAsStateWithLifecycle(false)
 
     Column(Modifier.fillMaxSize().padding(12.dp).verticalScroll(rememberScrollState())) {
         Row(verticalAlignment = Alignment.CenterVertically) {
@@ -77,6 +97,40 @@ fun KeteranganScreen(asal: String, kembali: () -> Unit) {
                     modifier = Modifier.padding(bottom = 4.dp),
                 )
             }
+        }
+        // --- Sebelum sholat (rincian sholat saja) ----------------------------------------------
+        // Materi yang dahulu menumpuk di badan layar rincian sholat (permintaan pengguna,
+        // 2026-12-31): tautannya tinggal di sini — Wudhu & Kiblat layarnya sudah ada, syarat &
+        // persiapan membuka layar khususnya, dan mode panduan langkahnya menjadi chip di bawah.
+        if (asal.startsWith(PREFIX_SHOLAT)) {
+            BagianJudul("Sebelum sholat")
+            Text(
+                "Dipenuhi sebelum langkah pertama: bersuci, arah kiblat, dan syarat & " +
+                    "persiapannya.",
+                style = MaterialTheme.typography.bodyMedium,
+            )
+            BarisChip(Modifier.padding(top = 8.dp)) {
+                OutlinedButton(onClick = { go(Routes.WUDHU) }) { Text(NamaLayar.WUDHU) }
+                OutlinedButton(onClick = { go(Routes.KIBLAT) }) { Text(NamaLayar.KIBLAT) }
+                OutlinedButton(onClick = { go(Routes.SYARAT_SHOLAT) }) { Text(NamaLayar.SYARAT_SHOLAT) }
+            }
+            BagianJudul("Mode panduan langkah")
+            BarisChip {
+                // Chip Pemula/Ringkas yang dahulu menumpuk di badan layar rincian sholat: pilihannya
+                // tersimpan dan langsung berlaku di layar rincian — tanpa perlu dibuka ulang.
+                FilterChip(!ringkas, {
+                    scope.launch { store.set(Store.SHOLAT_RINGKAS, false) }
+                }, { Text("Pemula") })
+                FilterChip(ringkas, {
+                    scope.launch { store.set(Store.SHOLAT_RINGKAS, true) }
+                }, { Text("Ringkas") })
+            }
+            Text(
+                "Pemula menampilkan seluruh langkah; Ringkas memuat langkah pokoknya saja. " +
+                    "Pilihannya tersimpan dan menjadi tampilan layar rincian sholat.",
+                style = MaterialTheme.typography.labelSmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
         }
     }
 }
@@ -129,9 +183,10 @@ private fun bagian(repo: ContentRepo, asal: String): List<BagianKeterangan> = wh
             add(
                 BagianKeterangan(
                     "Cara membaca",
-                    "Ketuk \"Ke ayat\" untuk melompat ke nomor ayat; tombol berikon di sebelahnya " +
-                        "membuka mode layar penuh yang menyembunyikan bilah bawah dan memperbesar " +
-                        "teks Arab agar nyaman dibaca dari jauh. Tekan lama kartu ayat untuk salin, " +
+                    "Ikon \"Ke ayat\" dan ikon layar penuh di kepala layar (di kiri ikon Info) " +
+                        "membuka layar khususnya masing-masing: lompat ke nomor ayat, dan pengaturan " +
+                        "mode layar penuh yang menyembunyikan bilah bawah serta memperbesar teks Arab " +
+                        "agar nyaman dibaca dari jauh. Tekan lama kartu ayat untuk salin, " +
                         "bagikan, memfavoritkan, menandai terakhir dibaca, atau mem-bookmarknya. " +
                         "Baris \"Terakhir dibaca\" di atas daftar sekaligus menjadi tombol lompat " +
                         "ke ayat penanda Anda.",
@@ -218,8 +273,9 @@ private fun bagian(repo: ContentRepo, asal: String): List<BagianKeterangan> = wh
 
     "sholat" -> {
         buildList {
-            val panduan = repo.sholatPanduan()
-            if (panduan.isNotBlank()) add(BagianKeterangan("Sumber panduan", panduan))
+            // Kartu "Sumber panduan" yang dahulu tampil di layar menu sholat dihapus seluruhnya
+            // atas permintaan pengguna (2026-12-31) — tanpa pengganti sumber lain; atribusi
+            // seluruh sumber tetap terkumpul di layar Sumber Konten (Pengaturan).
             val mazhab = repo.sholatCatatanMazhab()
             if (mazhab.isNotBlank()) add(BagianKeterangan("Catatan mazhab", mazhab))
             add(
@@ -381,10 +437,10 @@ private fun bagian(repo: ContentRepo, asal: String): List<BagianKeterangan> = wh
             add(
                 BagianKeterangan(
                     "Kompas & peta",
-                    "Jarum emas pada kompas menunjuk kiblat dan garis abu menunjuk utara; " +
-                        "akurasinya tidak dijamin dan dipengaruhi casing magnetik, benda logam, " +
-                        "serta medan magnet di sekitar. Peta skematik di bawahnya bekerja tanpa " +
-                        "internet dan menjadi acuan bila perangkat tak punya magnetometer atau " +
+                    "Ikon Ka'bah menempel di ujung jarum emas yang menunjuk kiblat, dan garis abu " +
+                        "menunjuk utara; akurasinya tidak dijamin dan dipengaruhi casing magnetik, " +
+                        "benda logam, serta medan magnet di sekitar. Peta skematik di bawahnya bekerja " +
+                        "tanpa internet dan menjadi acuan bila perangkat tak punya magnetometer atau " +
                         "kompasnya belum terkalibrasi.",
                 ),
             )

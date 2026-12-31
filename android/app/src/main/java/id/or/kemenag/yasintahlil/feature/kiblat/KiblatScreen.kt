@@ -9,6 +9,8 @@ import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Fullscreen
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -31,7 +33,6 @@ import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import id.or.kemenag.yasintahlil.core.designsystem.BarisChip
 import id.or.kemenag.yasintahlil.core.designsystem.ErrorState
-import id.or.kemenag.yasintahlil.core.designsystem.KartuKeterangan
 import id.or.kemenag.yasintahlil.core.designsystem.LoadingState
 import id.or.kemenag.yasintahlil.core.designsystem.NamaAntarmuka
 import id.or.kemenag.yasintahlil.core.designsystem.TampilanKompas
@@ -42,6 +43,7 @@ import id.or.kemenag.yasintahlil.core.sensor.StatusKompas
 import id.or.kemenag.yasintahlil.R
 import id.or.kemenag.yasintahlil.core.util.NamaLayar
 import id.or.kemenag.yasintahlil.navigation.FullscreenEffect
+import id.or.kemenag.yasintahlil.navigation.KeadaanLayarPenuh
 import id.or.kemenag.yasintahlil.navigation.Routes
 import kotlin.math.cos
 import kotlin.math.roundToInt
@@ -84,6 +86,13 @@ fun KiblatScreen(go: (String) -> Unit = {}, vm: KiblatViewModel = hiltViewModel(
     // berbeda pendapat soal apa arti "mil".
     val azimutTeks = TampilanKompas.formatAzimut(kiblat, s.unit)
 
+    // Hasil layar "Mode layar penuh": saklarnya diterapkan begitu layar ini muncul kembali.
+    LaunchedEffect(KeadaanLayarPenuh.permintaan) {
+        val minta = KeadaanLayarPenuh.permintaan
+        if (minta?.first == KeadaanLayarPenuh.KIBLAT) fullscreen = minta.second
+        KeadaanLayarPenuh.permintaan = null
+    }
+
     Column(Modifier.fillMaxSize().padding(12.dp).verticalScroll(rememberScrollState())) {
         Row(
             Modifier.fillMaxWidth(),
@@ -92,6 +101,11 @@ fun KiblatScreen(go: (String) -> Unit = {}, vm: KiblatViewModel = hiltViewModel(
         ) {
             Text(NamaLayar.KIBLAT, style = MaterialTheme.typography.titleLarge,
                 modifier = Modifier.weight(1f))
+            // Ikon layar penuh di kiri ikon Info (permintaan pengguna, 2026-12-31): membuka layar
+            // "Mode layar penuh"-nya — chip yang dahulu menumpuk di bawah layar dihapus.
+            IconButton(onClick = { go(Routes.layarPenuh(KeadaanLayarPenuh.KIBLAT, fullscreen)) }) {
+                Icon(Icons.Filled.Fullscreen, contentDescription = NamaAntarmuka.LAYAR_PENUH)
+            }
             TombolInfo { go(Routes.keterangan("kiblat")) }
         }
         // Azimut adalah jawaban utama layar ini, jadi ia tampil besar di depan; kompas dan peta di
@@ -186,10 +200,11 @@ fun KiblatScreen(go: (String) -> Unit = {}, vm: KiblatViewModel = hiltViewModel(
         // salah padahal tampak meyakinkan — plan.txt meminta perangkat tanpa magnetometer dilayani
         // lewat peta/sudut hasil perhitungan, bukan kompas yang mengarang arah.
         //
-        // Pusat kompas memuat gambar Ka'bah (permintaan pengguna, 2026-12-31: *"gambar Arah Kiblat
-        // perbaiki berikan logo/gambar kakbahnya png"*) — menggantikan titik merah polos — dan jarum
-        // emasnya berhenti di tepi Ka'bah, bukan menembusnya: ia menunjuk KE Ka'bah, sebagaimana
-        // arah kiblat memang bermakna "menuju Ka'bah".
+        // Ikon Ka'bah menempel **di ujung jarum** (permintaan pengguna, 2026-12-31: *"icon kiblat
+        // di Arah Kiblat salah, harusnya di ujung garis penandanya"*) — bukan di pusat kompas:
+        // jarum emas menunjuk KE arah kiblat, dan ikonnya berada tepat di ujung garisnya, sebagaimana
+        // mata membaca "garis penunjuk dengan ikon di ujungnya". Ujungnya disingkat sepanjang setengah
+        // ikon supaya ikon tidak menembus tepi lingkaran.
         val gambarJarum = TampilanKompas.gambarJarum(s.tampilan, s.hasCompass)
         if (gambarJarum) {
             val kabah = ImageBitmap.imageResource(ctx.resources, R.drawable.kabah)
@@ -197,6 +212,7 @@ fun KiblatScreen(go: (String) -> Unit = {}, vm: KiblatViewModel = hiltViewModel(
                 Canvas(
                     Modifier.size(240.dp).semantics {
                         contentDescription = "Kompas arah kiblat: kiblat $azimutTeks ke arah $arah, " +
+                            "ikon Ka'bah menempel di ujung jarum penunjuknya, " +
                             "perangkat menghadap ${"%.0f".format(s.azimuth)} derajat. " +
                             "Akurasi sensor tidak dijamin."
                     }
@@ -211,23 +227,23 @@ fun KiblatScreen(go: (String) -> Unit = {}, vm: KiblatViewModel = hiltViewModel(
                     drawLine(Color.Gray, c, c + Offset(-sin(a).toFloat() * r, (-cos(a)).toFloat() * r), 4f)
                     // Arah kiblat relatif terhadap layar = azimut kiblat − arah hadap perangkat.
                     val rel = q - a
-                    // Sisi Ka'bah pada lingkaran (jarum berhenti di tepinya, tidak menembus).
-                    val sisiKabah = 64.dp.toPx()
-                    val ujung = Offset(
-                        sin(rel).toFloat() * (r - sisiKabah / 2 - 6),
-                        (-cos(rel)).toFloat() * (r - sisiKabah / 2 - 6),
-                    )
+                    // Ujung jarumnya: ikon Ka'bah di sana — garisnya berhenti sebelum ikon, dan ikon
+                    // dipusatkan tepat pada ujung garisnya sehingga keduanya (beserta sudut azimut)
+                    // memakai hitungan `sin(rel)/cos(rel)` yang sama.
+                    val sisiKabah = 48.dp.toPx()
+                    val jarak = r - sisiKabah / 2 - 4
+                    val ujung = Offset(sin(rel).toFloat() * jarak, (-cos(rel)).toFloat() * jarak)
                     drawLine(Color(0xFFC9A227), c, c + ujung, 10f)
-                    // Ka'bah di pusat kompas — penanda tujuan yang ditunjuk jarum.
                     drawImage(
                         kabah,
                         dstOffset = IntOffset(
-                            (c.x - sisiKabah / 2).toInt(), (c.y - sisiKabah / 2).toInt()),
+                            (c.x + ujung.x - sisiKabah / 2).toInt(),
+                            (c.y + ujung.y - sisiKabah / 2).toInt()),
                         dstSize = IntSize(sisiKabah.toInt(), sisiKabah.toInt()),
                     )
                 }
             }
-            Text("Jarum emas menunjuk Ka'bah di pusat • garis abu = utara.",
+            Text("Ikon Ka'bah menempel di ujung jarum emas • garis abu = utara.",
                 style = MaterialTheme.typography.labelSmall)
         } else {
             Text("Gunakan angka azimut di atas bersama peta di bawah.",
@@ -237,7 +253,7 @@ fun KiblatScreen(go: (String) -> Unit = {}, vm: KiblatViewModel = hiltViewModel(
             modifier = Modifier.padding(top = 8.dp))
         KiblatMap(s.lat, s.lon, s.bearing, Modifier.padding(top = 4.dp))
 
-        BarisChip(Modifier.padding(top = 8.dp)) {
+        Row(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.padding(top = 8.dp)) {
             FilterChip(s.useGps, {
                 if (!s.hasPermission) {
                     permLauncher.launch(LocationProvider.IZIN.toTypedArray())
@@ -245,7 +261,6 @@ fun KiblatScreen(go: (String) -> Unit = {}, vm: KiblatViewModel = hiltViewModel(
                     vm.setUseGps(!s.useGps)
                 }
             }, { Text("Pakai GPS") })
-            FilterChip(fullscreen, { fullscreen = !fullscreen }, { Text(NamaAntarmuka.LAYAR_PENUH) })
             OutlinedButton(onClick = { vm.refreshLocation() }, enabled = s.hasPermission) { Text("Perbarui lokasi") }
         }
         // Satuan azimut dan tampilan kompas (jarum & peta, atau angka & peta) tidak lagi punya

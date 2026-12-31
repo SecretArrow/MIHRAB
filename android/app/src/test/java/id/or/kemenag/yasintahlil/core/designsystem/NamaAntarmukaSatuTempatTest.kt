@@ -295,37 +295,41 @@ class NamaAntarmukaSatuTempatTest {
 
     /**
      * Tiap layar yang punya kendali layar penuh memakai salah satu dari dua nama bersama — dan yang
-     * benar untuk layar itu. Nama yang tertukar di sini bukan sekadar beda kata: pada Sholat Ghaib
-     * kendali itu sekaligus menyalakan panduan mode imam, sehingga nama "Layar penuh" biasa di sana
-     * menjanjikan hal yang tidak terjadi. Pada layar Yasin, Tahlil, dan rincian doa kendali itu
-     * berupa tombol **berikon** — namanya tetap dibaca pembaca layar lewat `contentDescription`.
+     * benar untuk layar itu. Sejak 2026-12-31 seluruh kendalinya **ikon** di kepala layar (di kiri
+     * ikon Info) yang membuka layar "Mode layar penuh" bersama — namanya dibaca pembaca layar lewat
+     * `contentDescription`, dan ikon pada Sholat Ghaib menyebut varian imamnya.
      */
     @Test
     fun tiapLayarKendaliLayarPenuhMemakaiNamaYangBenar() {
-        val berchip = listOf(
+        listOf(
             "feature/adzan/IqomahDoaScreen.kt",
             "feature/kiblat/KiblatScreen.kt",
             "feature/sholat/JenazahScreen.kt",
-        )
-        berchip.forEach { berkas ->
-            assertTrue("$berkas tidak memakai nama chip layar penuh bersama",
-                layar(berkas).contains("Text(NamaAntarmuka.LAYAR_PENUH)"))
-        }
-        listOf(
             "feature/yasin/YasinScreen.kt",
             "feature/tahlil/TahlilScreen.kt",
             // Layar rinci doa (2026-12-28): kendali layar penuh pindah ke sini dari layar
             // kelompok, karena membaca jauh terjadi pada isi doa, bukan pada daftar namanya.
             "feature/dzikir/DzikirBacaanScreen.kt",
+            "feature/dzikir/DzikirGroupScreen.kt",
         ).forEach { berkas ->
-            assertTrue("$berkas tidak memakai nama layar penuh bersama pada tombol berikonnya",
-                layar(berkas).contains("NamaAntarmuka.LAYAR_PENUH"))
+            assertTrue("$berkas tidak memakai nama layar penuh bersama pada ikonnya",
+                layar(berkas).contains("contentDescription = NamaAntarmuka.LAYAR_PENUH"))
         }
         val ghaib = layar("feature/sholat/GhaibScreen.kt")
-        assertTrue("Sholat Ghaib tidak memakai varian chip mode imam",
-            ghaib.contains("Text(NamaAntarmuka.LAYAR_PENUH_IMAM)"))
-        assertFalse("Sholat Ghaib memakai chip layar penuh biasa padahal ada varian imam",
-            ghaib.contains("Text(NamaAntarmuka.LAYAR_PENUH)"))
+        assertTrue("Sholat Ghaib tidak memakai varian ikon mode imam",
+            ghaib.contains("contentDescription = NamaAntarmuka.LAYAR_PENUH_IMAM"))
+        assertFalse("Sholat Ghaib memakai nama layar penuh biasa padahal ada varian imam",
+            ghaib.contains("contentDescription = NamaAntarmuka.LAYAR_PENUH)"))
+        // Seluruh ikon itu membuka layar "Mode layar penuh" yang sama — bukan toggle diam-diam.
+        listOf(
+            "feature/yasin/YasinScreen.kt", "feature/tahlil/TahlilScreen.kt",
+            "feature/adzan/IqomahDoaScreen.kt", "feature/kiblat/KiblatScreen.kt",
+            "feature/sholat/JenazahScreen.kt", "feature/sholat/GhaibScreen.kt",
+            "feature/dzikir/DzikirBacaanScreen.kt", "feature/dzikir/DzikirGroupScreen.kt",
+        ).forEach { berkas ->
+            assertTrue("$berkas ikon layar penuhnya tidak membuka layar Mode layar penuh",
+                layar(berkas).contains("Routes.layarPenuh("))
+        }
     }
 
     /**
@@ -410,12 +414,14 @@ class NamaAntarmukaSatuTempatTest {
     fun kataTindakanBakuMemakaiNamaBersama() {
         val pemakaian = mapOf(
             "BATAL" to listOf(
-                "feature/adzan/AdzanScreen.kt", "feature/adzan/IqomahDoaScreen.kt",
+                "feature/adzan/IqomahDoaScreen.kt",
+                "feature/adzan/UbahNamaSuaraScreen.kt",
                 "feature/settings/ContentUpdateScreen.kt", "feature/settings/SettingsScreen.kt",
+                "feature/tasbih/TasbihScreen.kt", "feature/almarhum/AlmarhumScreen.kt",
             ),
             "HAPUS" to listOf(
                 "feature/adzan/AdzanScreen.kt", "feature/favorit/FavoritScreen.kt",
-                "feature/settings/SettingsScreen.kt",
+                "feature/settings/SettingsScreen.kt", "feature/almarhum/AlmarhumScreen.kt",
             ),
             "RESET" to listOf("feature/adzan/IqomahDoaScreen.kt"),
             "BUKA" to listOf(

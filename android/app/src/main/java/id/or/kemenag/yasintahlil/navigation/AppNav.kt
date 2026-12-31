@@ -1,5 +1,6 @@
 package id.or.kemenag.yasintahlil.navigation
 
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
@@ -30,8 +31,10 @@ import androidx.navigation.navArgument
 import id.or.kemenag.yasintahlil.core.data.BawaanPreferensi
 import id.or.kemenag.yasintahlil.core.data.Store
 import id.or.kemenag.yasintahlil.core.designsystem.KolomKonten
+import id.or.kemenag.yasintahlil.core.designsystem.LembarAksiHalaman
 import id.or.kemenag.yasintahlil.core.designsystem.rememberStore
 import id.or.kemenag.yasintahlil.core.util.NamaLayar
+import id.or.kemenag.yasintahlil.feature.adzan.UbahNamaSuaraScreen
 import id.or.kemenag.yasintahlil.feature.adzan.AdzanScreen
 import id.or.kemenag.yasintahlil.feature.adzan.MenjawabAdzanScreen
 import id.or.kemenag.yasintahlil.feature.adzan.DoaSesudahAdzanScreen
@@ -39,7 +42,9 @@ import id.or.kemenag.yasintahlil.feature.adzan.IqomahScreen
 import id.or.kemenag.yasintahlil.feature.adzan.LafazAdzanScreen
 import id.or.kemenag.yasintahlil.feature.alat.AlatScreen
 import id.or.kemenag.yasintahlil.feature.almarhum.AlmarhumScreen
+import id.or.kemenag.yasintahlil.feature.almarhum.AlmarhumTambahScreen
 import id.or.kemenag.yasintahlil.feature.asmaul.AsmaulHusnaScreen
+import id.or.kemenag.yasintahlil.feature.bacaan.LayarPenuhScreen
 import id.or.kemenag.yasintahlil.feature.dzikir.DzikirBacaanScreen
 import id.or.kemenag.yasintahlil.feature.dzikir.DzikirGroupScreen
 import id.or.kemenag.yasintahlil.feature.dzikir.DzikirScreen
@@ -57,18 +62,23 @@ import id.or.kemenag.yasintahlil.feature.settings.ContentUpdateScreen
 import id.or.kemenag.yasintahlil.feature.settings.SettingsScreen
 import id.or.kemenag.yasintahlil.feature.sholat.GhaibScreen
 import id.or.kemenag.yasintahlil.feature.sholat.JenazahScreen
+import id.or.kemenag.yasintahlil.feature.sholat.MazhabScreen
 import id.or.kemenag.yasintahlil.feature.sholat.SholatDetailScreen
 import id.or.kemenag.yasintahlil.feature.sholat.SholatScreen
+import id.or.kemenag.yasintahlil.feature.sholat.SyaratSholatScreen
 import id.or.kemenag.yasintahlil.feature.sholat.TayamumScreen
 import id.or.kemenag.yasintahlil.feature.sholat.WudhuCaraScreen
 import id.or.kemenag.yasintahlil.feature.sholat.WudhuScreen
+import id.or.kemenag.yasintahlil.feature.tahlil.SusunanSayaScreen
 import id.or.kemenag.yasintahlil.feature.tahlil.TahlilPilihScreen
 import id.or.kemenag.yasintahlil.feature.tahlil.TahlilScreen
 import id.or.kemenag.yasintahlil.feature.tasbih.TasbihInfoScreen
 import id.or.kemenag.yasintahlil.feature.tasbih.TasbihRiwayatScreen
 import id.or.kemenag.yasintahlil.feature.tasbih.TasbihScreen
+import id.or.kemenag.yasintahlil.feature.tasbih.TasbihTargetScreen
 import id.or.kemenag.yasintahlil.feature.tentang.TentangScreen
 import id.or.kemenag.yasintahlil.feature.sumber.SumberScreen
+import id.or.kemenag.yasintahlil.feature.yasin.KeAyatScreen
 import id.or.kemenag.yasintahlil.feature.yasin.YasinScreen
 import id.or.kemenag.yasintahlil.feature.zakat.ZakatScreen
 import kotlinx.coroutines.launch
@@ -106,6 +116,7 @@ fun AppNav(pendingRoute: String? = null, onRouteConsumed: () -> Unit = {}) {
         Triple(Routes.SETTINGS, NamaLayar.PENGATURAN, Icons.Filled.Settings),
     )
     CompositionLocalProvider(LocalBottomBarVisible provides bottomBarVisible) {
+        Box(Modifier.fillMaxSize()) {
         Scaffold(bottomBar = {
             if (bottomBarVisible.value) NavigationBar {
                 val entry by nav.currentBackStackEntryAsState()
@@ -130,11 +141,42 @@ fun AppNav(pendingRoute: String? = null, onRouteConsumed: () -> Unit = {}) {
                 composable(Routes.ALAT) { AlatScreen { nav.navigate(it) } }
                 composable(Routes.SETTINGS) { SettingsScreen { nav.navigate(it) } }
                 composable(Routes.YASIN) { YasinScreen(go = { nav.navigate(it) }) }
+                // Layar kendali "Ke ayat" (permintaan pengguna 2026-12-31): isian nomor ayatnya
+                // halaman sendiri, bukan baris isian di badan layar Yasin. Hasilnya dibawa holder
+                // `KeadaanYasin` kembali ke layar Yasin di bawahnya.
+                composable(
+                    "${Routes.KE_AYAT}/{total}",
+                    arguments = listOf(navArgument("total") { type = NavType.IntType }),
+                ) {
+                    KeAyatScreen(
+                        total = it.arguments?.getInt("total") ?: 0,
+                        kembali = { nav.popBackStack() },
+                    )
+                }
+                // Layar "Mode layar penuh" — satu layar untuk semua layar bacaan: tujuannya dan
+                // keadaan awalnya oper argumen rute; pilihannya dibawa holder kembali ke layar
+                // pembukanya. Pengganti chip/tombol layar penuh yang dahulu menumpuk di badan layar.
+                composable(
+                    "${Routes.LAYAR_PENUH_HALAMAN}/{tujuan}/{aktif}",
+                    arguments = listOf(
+                        navArgument("tujuan") { type = NavType.StringType },
+                        navArgument("aktif") { type = NavType.IntType },
+                    ),
+                ) {
+                    LayarPenuhScreen(
+                        tujuan = it.arguments?.getString("tujuan").orEmpty(),
+                        aktifAwal = (it.arguments?.getInt("aktif") ?: 0) == 1,
+                        kembali = { nav.popBackStack() },
+                    )
+                }
                 composable(Routes.TAHLIL) { TahlilScreen(go = { nav.navigate(it) }) }
                 // Layar pilihan susunan (permintaan pengguna 2026-12-13: tanpa popup) dan
                 // rute berargumen yang memilih susunannya; nilai kosong berarti "pakai
                 // tersimpan" (tempat lain yang menunjuk `tahlil` polos tetap sah).
                 composable(Routes.TAHLIL_PILIH) { TahlilPilihScreen(go = { nav.navigate(it) }) }
+                // Penyusun "Susunan saya" — halaman sendiri (permintaan pengguna 2026-12-31),
+                // pengganti bottom sheet-nya; dibuka dari ikon Atur susunan di kepala layar Tahlil.
+                composable(Routes.SUSUNAN_SAYA) { SusunanSayaScreen(kembali = { nav.popBackStack() }) }
                 composable("${Routes.TAHLIL}/{susunan}",
                     arguments = listOf(navArgument("susunan") { type = NavType.StringType })) {
                     TahlilScreen(go = { nav.navigate(it) },
@@ -145,6 +187,12 @@ fun AppNav(pendingRoute: String? = null, onRouteConsumed: () -> Unit = {}) {
                     arguments = listOf(navArgument("id") { type = NavType.StringType })) {
                     SholatDetailScreen(it.arguments?.getString("id").orEmpty()) { r -> nav.navigate(r) }
                 }
+                // Layar pilihan mazhab + layar syarat & persiapan sholat (permintaan pengguna
+                // 2026-12-31): pilihan mazhab yang dahulu selalu menumpuk di badan layar rincian
+                // kini halaman sendiri (ikon Tune di kepala layar), dan materi "Sebelum sholat"
+                // tinggal di keterangan rincian yang menautkannya ke sini.
+                composable(Routes.MAZHAB) { MazhabScreen(kembali = { nav.popBackStack() }) }
+                composable(Routes.SYARAT_SHOLAT) { SyaratSholatScreen(kembali = { nav.popBackStack() }) }
                 composable(Routes.GHAIB) { GhaibScreen(go = { nav.navigate(it) }) }
                 composable(Routes.JENAZAH) { JenazahScreen(go = { nav.navigate(it) }) }
                 composable(Routes.WUDHU) { WudhuScreen(go = { nav.navigate(it) }) }
@@ -199,6 +247,8 @@ fun AppNav(pendingRoute: String? = null, onRouteConsumed: () -> Unit = {}) {
                 composable(Routes.SUMBER) { SumberScreen() }
                 // ---- Amalan & referensi --------------------------------------------------------------
                 composable(Routes.TASBIH) { TasbihScreen(go = { nav.navigate(it) }) }
+                // Layar target kustom Tasbih — pengganti dialog "Target lainnya"-nya.
+                composable(Routes.TASBIH_TARGET) { TasbihTargetScreen(kembali = { nav.popBackStack() }) }
                 // Dua layar pendamping Tasbih — riwayat 7 hari dan keterangannya — dibuka dari
                 // layar Tasbih sendiri, bukan dari menu: keduanya bermakna bersama alat hitungnya.
                 composable(Routes.TASBIH_RIWAYAT) { TasbihRiwayatScreen() }
@@ -208,6 +258,20 @@ fun AppNav(pendingRoute: String? = null, onRouteConsumed: () -> Unit = {}) {
                 composable(Routes.KALENDER) { KalenderScreen(go = { nav.navigate(it) }) }
                 composable(Routes.KHATAMAN) { KhatamanScreen(go = { nav.navigate(it) }) }
                 composable(Routes.ALMARHUM) { AlmarhumScreen(go = { nav.navigate(it) }) }
+                // Layar isian catatan almarhum — pengganti dialog tambahnya (permintaan pengguna
+                // 2026-12-31: isian data membuka layar khusus, bukan popup).
+                composable(Routes.ALMARHUM_TAMBAH) { AlmarhumTambahScreen(kembali = { nav.popBackStack() }) }
+                // Layar ubah nama jenis suara adzan — pengganti dialognya; URI berkasnya oper
+                // argumen rute (ter-encode karena memuat `://`).
+                composable(
+                    "${Routes.UBAH_NAMA_SUARA}/{uri}",
+                    arguments = listOf(navArgument("uri") { type = NavType.StringType }),
+                ) {
+                    UbahNamaSuaraScreen(
+                        uri = it.arguments?.getString("uri").orEmpty(),
+                        kembali = { nav.popBackStack() },
+                    )
+                }
                 // Layar pengantar sekali di awal: "Mulai" menyimpan penandanya lalu kembali ke
                 // beranda dengan tumpukan dibersihkan — tombol kembali dari beranda keluar aplikasi,
                 // bukan kembali ke pengantar yang sudah selesai.
@@ -226,11 +290,17 @@ fun AppNav(pendingRoute: String? = null, onRouteConsumed: () -> Unit = {}) {
                 ) {
                     KeteranganScreen(
                         it.arguments?.getString("asal").orEmpty(),
+                        go = { nav.navigate(it) },
                         kembali = { nav.popBackStack() },
                     )
                 }
             }
             }
+        }
+        // Halaman aksi kartu bacaan digambar di atas segalanya (termasuk bilah bawah): menekan
+        // lama kartu membukanya, tombol kembali menutupnya — pengganti bottom sheet (permintaan
+        // pengguna 2026-12-31: tanpa dialog/bottom-sheet, interaksi membuka halaman penuh).
+        LembarAksiHalaman()
         }
     }
 }

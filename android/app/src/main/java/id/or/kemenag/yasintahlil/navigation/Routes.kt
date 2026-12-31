@@ -49,6 +49,51 @@ object Routes {
     const val KIBLAT = "kiblat"
     const val JADWAL = "jadwal"
     const val DZIKIR = "dzikir"
+
+    // ---- Layar kendali (dibuka dari kepala layar konten; permintaan pengguna 2026-12-31) --------
+    //
+    // Semua interaksi tambahan membuka **layar khusus**, bukan dialog/popup. Layar-layar di
+    // bawah butuh konteks layar pembukanya (argumen rute atau layar penerima hasilnya), karena
+    // itu sengaja **bukan** anggota [LANGSUNG] — ketukan notifikasi tidak pernah dituju ke sana.
+
+    /** Layar "Ke ayat": isian nomor ayat untuk lompat di Surat Yasin. Argumen: total ayat. */
+    const val KE_AYAT = "yasin/ke_ayat"
+
+    /** Rute layar Ke ayat untuk Surat Yasin dengan [total] ayat — pemvalidasi isian layarnya. */
+    fun keAyat(total: Int): String = "$KE_AYAT/$total"
+
+    /**
+     * Layar "Mode layar penuh" untuk semua layar bacaan: saklar + penjelasan efeknya.
+     * Hasilnya dibawa [id.or.kemenag.yasintahlil.navigation.KeadaanLayarPenuh] kembali ke layar
+     * pembukanya; kuncinya membedakan penerima (lihat konstanta `KeadaanLayarPenuh.*`).
+     */
+    const val LAYAR_PENUH_HALAMAN = "bacaan/layar_penuh"
+
+    /** Rute layar mode layar penuh untuk tujuan [tujuan] dengan keadaan awal [aktif]. */
+    fun layarPenuh(tujuan: String, aktif: Boolean): String =
+        "$LAYAR_PENUH_HALAMAN/$tujuan/${if (aktif) 1 else 0}"
+
+    /** Layar pilihan mazhab panduan ibadah — defaultnya dibaca dari Settings (Store.MADHAB). */
+    const val MAZHAB = "sholat/mazhab"
+
+    /** Layar syarat & persiapan sholat — rumah materi "Sebelum sholat" di keterangan rincian. */
+    const val SYARAT_SHOLAT = "sholat/syarat"
+
+    /** Layar penyusun "Susunan saya" Tahlil — pengganti bottom sheet-nya. */
+    const val SUSUNAN_SAYA = "tahlil/susunan"
+
+    /** Layar isian target kustom Tasbih — pengganti dialog "Target lainnya"-nya. */
+    const val TASBIH_TARGET = "tasbih/target"
+
+    /** Layar isian catatan almarhum baru — pengganti dialog tambahnya. */
+    const val ALMARHUM_TAMBAH = "almarhum/tambah"
+
+    /** Layar ubah nama jenis suara adzan. Argumen: URI berkas yang namanya diubah (ter-encode). */
+    const val UBAH_NAMA_SUARA = "adzan/ubah_nama"
+
+    /** Rute ubah nama suara untuk URI [uri] — URI memuat `://`, jadi wajib di-encode. */
+    fun ubahNamaSuara(uri: String): String = "$UBAH_NAMA_SUARA/${android.net.Uri.encode(uri)}"
+
     const val SEARCH = "search"
     const val FAVORIT = "favorit"
     const val KONTEN_UPDATE = "settings/konten"

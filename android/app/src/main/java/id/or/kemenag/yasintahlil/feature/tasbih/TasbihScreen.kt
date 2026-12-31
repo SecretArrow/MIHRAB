@@ -24,9 +24,10 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.filled.Notifications
 import androidx.compose.material.icons.filled.Refresh
-import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.Button
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -100,10 +101,8 @@ fun TasbihScreen(go: (String) -> Unit) {
     val s by vm.state.collectAsStateWithLifecycle()
     val getar = LocalHapticFeedback.current
 
-    // rememberSaveable: dialog target dan angka yang sedang diketik tidak boleh hilang saat
-    // perangkat diputar — mengetik ulang angkanya adalah harga yang tidak perlu.
-    var targetKustom by rememberSaveable { mutableStateOf("") }
-    var dialogTerbuka by rememberSaveable { mutableStateOf(false) }
+    // Isian target kustom kini di layarnya sendiri (permintaan pengguna, 2026-12-31) — chip
+    // "Lainnya" membuka layar Target Tasbih, tanpa dialog.
     // Tanda menyeberangi target — sengaja tidak disimpan: hanya berumur selama ketukannya.
     var lewatTarget by remember { mutableStateOf(false) }
     // Pemain beep dibuat malas pada ketukan pertama bila mode Beep, dan dibebaskan saat layar
@@ -160,8 +159,9 @@ fun TasbihScreen(go: (String) -> Unit) {
                 FilterChip(s.target == t, { vm.aturTarget(t) }, { Text("$t") })
             }
             // "Lainnya" tampak terpilih saat target hari ini bukan salah satu chip di kirinya,
-            // supaya pengguna tidak mengira targetnya hilang dari pilihan.
-            FilterChip(s.target !in targetPilihan, { dialogTerbuka = true }, { Text("Lainnya") })
+            // supaya pengguna tidak mengira targetnya hilang dari pilihan. Ketukannya membuka
+            // layar isian target kustomnya — bukan dialog (permintaan pengguna, 2026-12-31).
+            FilterChip(s.target !in targetPilihan, { go(Routes.TASBIH_TARGET) }, { Text("Lainnya") })
         }
 
         // ---- Reset + riwayat — deretan aksi kecil, bukan tombol besar bertumpuk -----------------------
@@ -301,43 +301,69 @@ fun TasbihScreen(go: (String) -> Unit) {
             }
         }
     }
+}
 
-    if (dialogTerbuka) {
-        AlertDialog(
-            onDismissRequest = { dialogTerbuka = false },
-            title = { Text("Target lainnya") },
-            text = {
-                OutlinedTextField(
-                    targetKustom,
-                    { targetKustom = it },
-                    label = {
-                        Text(
-                            "Jumlah hitungan " +
-                                "(${TasbihViewModel.TARGET_MIN}-${TasbihViewModel.TARGET_MAKS})",
-                        )
-                    },
-                    singleLine = true,
-                    keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
-                    modifier = Modifier.fillMaxWidth(),
+/**
+ * Layar Target Tasbih (permintaan pengguna, 2026-12-31): isian target kustom yang dahulu dialog
+ * kini halaman sendiri — dibuka dari chip "Lainnya" di layar Tasbih, tanpa popup.
+ *
+ * ViewModelnya sendiri (satu instansi per layar), tetapi keduanya membaca-mulis baris hari ini
+ * di tabel Room yang sama: target yang diatur di sini langsung berlaku di layar Tasbih ketika
+ * kembali, tanpa salinan keadaan yang dapat menyimpang.
+ */
+@Composable
+fun TasbihTargetScreen(kembali: () -> Unit, vm: TasbihViewModel = hiltViewModel()) {
+    // Isian yang sedang diketik disimpan — mengetik ulang angka hanya karena memutar layar
+    // adalah kehilangan yang tak dapat dipulihkan sendiri.
+    var targetKustom by rememberSaveable { mutableStateOf("") }
+    val angka = targetKustom.toIntOrNull()
+    val sah = angka != null && angka in TasbihViewModel.TARGET_MIN..TasbihViewModel.TARGET_MAKS
+
+    Column(
+        Modifier.fillMaxSize().padding(16.dp).verticalScroll(rememberScrollState()),
+        verticalArrangement = Arrangement.spacedBy(12.dp),
+    ) {
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            IconButton(onClick = kembali) {
+                Icon(
+                    Icons.AutoMirrored.Filled.ArrowBack,
+                    contentDescription = NamaAntarmuka.KEMBALI,
+                )
+            }
+            Spacer(Modifier.width(4.dp))
+            Text(NamaLayar.TARGET_TASBIH, style = MaterialTheme.typography.titleLarge)
+        }
+        OutlinedTextField(
+            targetKustom,
+            { targetKustom = it },
+            label = {
+                Text(
+                    "Jumlah hitungan " +
+                        "(${TasbihViewModel.TARGET_MIN}-${TasbihViewModel.TARGET_MAKS})",
                 )
             },
-            confirmButton = {
-                TextButton(onClick = {
-                    // Di luar rentang yang sah, ketukan "Atur" diabaikan — dialog tetap
-                    // terbuka supaya salah ketik dapat langsung diperbaiki, bukan memulai
-                    // dialognya dari awal.
-                    val n = targetKustom.toIntOrNull()
-                    if (n != null && n in TasbihViewModel.TARGET_MIN..TasbihViewModel.TARGET_MAKS) {
-                        vm.aturTarget(n)
-                        targetKustom = ""
-                        dialogTerbuka = false
-                    }
-                }) { Text("Atur") }
-            },
-            dismissButton = {
-                TextButton(onClick = { dialogTerbuka = false }) { Text(NamaAntarmuka.BATAL) }
-            },
+            singleLine = true,
+            keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
+            modifier = Modifier.fillMaxWidth(),
         )
+        Text(
+            "Target tersimpan per hari; mengganti target tidak menghapus hitungan yang sudah " +
+                "berjalan.",
+            style = MaterialTheme.typography.labelSmall,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+        )
+        Button(
+            // Di luar rentang yang sah, ketukan "Atur" diabaikan — isian salah tetap di layar
+            // supaya dapat langsung diperbaiki, bukan memulai dari awal.
+            onClick = {
+                val n = angka ?: return@Button
+                if (n in TasbihViewModel.TARGET_MIN..TasbihViewModel.TARGET_MAKS) {
+                    vm.aturTarget(n)
+                    kembali()
+                }
+            },
+            enabled = sah,
+        ) { Text("Atur") }
     }
 }
 
@@ -467,30 +493,41 @@ fun TasbihRiwayatScreen() {
                 }
             }
         }
+        // Konfirmasi kosongkan hidup INLINE di badan layar (permintaan pengguna, 2026-12-31:
+        // tanpa dialog) — ketukan pertama menampakkan baris konfirmasinya, ketukan kedua yang
+        // benar-benar mengosongkan, dan Batal menutupnya tanpa melakukan apa pun.
+        if (konfirmasi) {
+            Surface(
+                shape = RoundedCornerShape(16.dp),
+                color = MaterialTheme.colorScheme.surface,
+                border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
+                modifier = Modifier.fillMaxWidth(),
+            ) {
+                Column(Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    Text(
+                        "Kosongkan riwayat tasbih?",
+                        style = MaterialTheme.typography.titleSmall,
+                    )
+                    Text(
+                        "Seluruh hitungan ${TasbihViewModel.RIWAYAT_HARI} hari terakhir — termasuk " +
+                            "hitungan hari ini — akan dihapus dari perangkat dan tidak dapat dikembalikan.",
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
+                    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                        Button(onClick = {
+                            konfirmasi = false
+                            vm.kosongkan()
+                        }) { Text(NamaAntarmuka.KOSONGKAN) }
+                        OutlinedButton(onClick = { konfirmasi = false }) { Text(NamaAntarmuka.BATAL) }
+                    }
+                }
+            }
+        }
         OutlinedButton(
-            onClick = { konfirmasi = true },
+            onClick = { konfirmasi = !konfirmasi },
             enabled = s.riwayat.isNotEmpty(),
             modifier = Modifier.align(Alignment.CenterHorizontally),
-        ) { Text(NamaAntarmuka.KOSONGKAN) }
-    }
-
-    if (konfirmasi) {
-        AlertDialog(
-            onDismissRequest = { konfirmasi = false },
-            title = { Text("Kosongkan riwayat tasbih?") },
-            text = {
-                Text("Seluruh hitungan ${TasbihViewModel.RIWAYAT_HARI} hari terakhir — termasuk " +
-                    "hitungan hari ini — akan dihapus dari perangkat dan tidak dapat dikembalikan.")
-            },
-            confirmButton = {
-                TextButton(onClick = {
-                    konfirmasi = false
-                    vm.kosongkan()
-                }) { Text(NamaAntarmuka.KOSONGKAN) }
-            },
-            dismissButton = {
-                TextButton(onClick = { konfirmasi = false }) { Text(NamaAntarmuka.BATAL) }
-            },
-        )
+        ) { Text(if (konfirmasi) NamaAntarmuka.BATAL else NamaAntarmuka.KOSONGKAN) }
     }
 }

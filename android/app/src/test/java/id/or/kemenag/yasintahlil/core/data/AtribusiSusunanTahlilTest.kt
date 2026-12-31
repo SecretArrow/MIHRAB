@@ -155,16 +155,23 @@ class AtribusiSusunanTahlilTest {
 
     /**
      * Susunan aktif tetap bisa terganti: pilihan susunan jadi terpusat di tab Pengaturan (bagian
-     * Ibadah & mazhab), sedangkan layar Tahlil tetap memegang penyusun "Susunan saya" — memilih
-     * bagian mana yang dibaca dan menatanya — yang langsung memindahkan susunan aktif ke sana.
+     * Ibadah & mazhab), sedangkan penyusun "Susunan saya" — memilih bagian mana yang dibaca dan
+     * menatanya — kini layar tersendiri yang langsung memindahkan susunan aktif ke sana (permintaan
+     * pengguna 2026-12-31: penyusunnya halaman sendiri, bukan sheet). Layar Tahlil memuat ulang
+     * keadaannya begitu pilihannya tersimpan (`TahlilViewModel.muatUlang`).
      */
     @Test
     fun susunanAktifTetapTergantiDariLayarTahlil() {
+        val penyusun = sumber("src/main/java/id/or/kemenag/yasintahlil/feature/tahlil/SusunanSayaScreen.kt")
+        assertTrue("layar penyusun tidak lagi menyimpan susunan buatan pengguna",
+            penyusun.contains("vm.simpanSusunanSaya("))
+        assertTrue("layar penyusun tidak lagi membuang susunan buatan pengguna",
+            penyusun.contains("vm.hapusSusunanSaya("))
         val layar = sumber("src/main/java/id/or/kemenag/yasintahlil/feature/tahlil/TahlilScreen.kt")
-        assertTrue("layar Tahlil tidak lagi menyimpan susunan buatannya sendiri",
-            layar.contains("vm.simpanSusunanSaya("))
-        assertTrue("layar Tahlil tidak lagi membuang susunan buatannya",
-            layar.contains("vm.hapusSusunanSaya("))
+        assertTrue("layar Tahlil kehilangan pintu penyusunnya",
+            layar.contains("go(Routes.SUSUNAN_SAYA)"))
+        assertTrue("layar Tahlil tidak lagi memuat ulang keadaannya setelah penyusunan tersimpan",
+            layar.contains("vm.muatUlang()"))
         val pengaturan = sumber("src/main/java/id/or/kemenag/yasintahlil/feature/settings/SettingsScreen.kt")
         assertTrue("Pengaturan tidak lagi menawarkan pilihan susunan jadi",
             pengaturan.contains("Store.TAHLIL_SUSUNAN"))

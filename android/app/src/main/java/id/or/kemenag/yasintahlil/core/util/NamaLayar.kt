@@ -125,6 +125,31 @@ object NamaLayar {
      */
     const val KIBLAT = "Arah Kiblat"
 
+    // ---- Layar kendali yang dibuka dari kepala layar konten ------------------------------------
+    //
+    // Layar-layar kecil ini dibuka lewat ikon di kiri ikon Info pada kepala layar konten
+    // (permintaan pengguna 2026-12-31: kendali seperti "Ke ayat" dan "Layar penuh" jangan
+    // menumpuk di badan layar — jadikan ikon yang membuka halaman khusus). Namanya dipakai
+    // judul layarnya sekaligus label aksesibilitas ikon pembukanya, sehingga tetap satu nama.
+
+    /** Layar lompat ke ayat tertentu pada Surat Yasin — dibuka lewat ikon di kiri ikon Info. */
+    const val KE_AYAT = "Ke ayat"
+
+    /** Layar pilihan mazhab panduan ibadah — dibuka lewat ikon di kiri ikon Info. */
+    const val MAZHAB = "Mazhab panduan"
+
+    /**
+     * Layar syarat & persiapan sholat — rumah materi "Sebelum sholat" yang dahulu menumpuk
+     * di badan layar rincian sholat; dibuka dari keterangan rincian sholat (ikon Info).
+     */
+    const val SYARAT_SHOLAT = "Syarat & persiapan sholat"
+
+    /** Layar pengaturan mode layar penuh sebuah layar bacaan (tujuannya oper argumen rute). */
+    const val LAYAR_PENUH_PANDUAN = "Mode layar penuh"
+
+    /** Layar target kustom Tasbih — dibuka dari chip "Lainnya" di layar Tasbih. */
+    const val TARGET_TASBIH = "Target Tasbih"
+
     // ---- Pencarian & simpanan ------------------------------------------------------------------
 
     /** "Pencarian", bukan "Cari": kartu beranda dahulu menulis "Cari" untuk layar yang sama. */
@@ -176,4 +201,10 @@ object NamaLayar {
 
     /** Layar peringatan tahlil untuk almarhum: hari ke-7, 40, 100, 1000, dan haul tahunan. */
     const val ALMARHUM = "Tahlil Almarhum"
+
+    /** Layar isian catatan almarhum baru — dibuka dari tombol "Tambah catatan" layar Tahlil Almarhum. */
+    const val TAMBAH_ALMARHUM = "Tambah catatan almarhum"
+
+    /** Layar mengubah nama penanda satu jenis suara adzan milik pengguna. */
+    const val UBAH_NAMA_SUARA = "Ubah nama jenis suara"
 }

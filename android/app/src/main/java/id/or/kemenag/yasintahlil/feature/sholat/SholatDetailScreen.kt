@@ -1,10 +1,11 @@
 package id.or.kemenag.yasintahlil.feature.sholat
 
-import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Tune
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -14,6 +15,7 @@ import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import id.or.kemenag.yasintahlil.core.data.BawaanPreferensi
 import id.or.kemenag.yasintahlil.core.data.Store
 import id.or.kemenag.yasintahlil.core.data.TeksBacaan
@@ -36,12 +38,14 @@ import kotlinx.coroutines.launch
  * di Room.
  *
  * [go] dipakai untuk hal yang **bukan** langkah bacaan tetapi tetap bagian panduan menurut
- * `plan.txt` §"Tata Cara Sholat Langkah demi Langkah": bersuci, penentuan arah kiblat, dan dzikir
- * setelah sholat. Ketiganya sudah punya layar sendiri berisi konten terverifikasi; menautkannya di
- * sini membuat pembaca langkah demi langkah tidak perlu menebak di mana mencarinya.
+ * `plan.txt` §"Tata Cara Sholat Langkah demi Langkah": dzikir setelah sholat, plus ikon mazhab
+ * dan ikon layar penuh di kepala layar (keduanya membuka layar khususnya — permintaan pengguna,
+ * 2026-12-31).
  *
- * Uraian panjang tiap sholat (deskripsi, ketentuan, tujuan) tinggal di layar keterangan — dibuka
- * lewat ikon Info di kepala layar — sehingga badan layar fokus pada urutan langkahnya.
+ * Materi "Sebelum sholat" (Wudhu & Tayamum, Arah Kiblat, Syarat & persiapan, mode Pemula/Ringkas)
+ * dipindahkan ke keterangan rincian sholat (ikon Info) dan layar Syarat & persiapan sholatnya —
+ * badan layar kembali murni urutan langkahnya. Uraian panjang tiap sholat (deskripsi, ketentuan,
+ * tujuan) tinggal di layar keterangan yang sama.
  */
 @Composable
 fun SholatDetailScreen(id: String, go: (String) -> Unit) {
@@ -50,31 +54,28 @@ fun SholatDetailScreen(id: String, go: (String) -> Unit) {
     val userData = rememberUserData()
     val scope = rememberCoroutineScope()
     val bacaan = remember { repo.sholatBacaan() }
-    val syarat = remember { repo.sholatSyarat() }
     val info = remember { (repo.sholatWajib() + repo.sholatSunnah()).find { it.id == id } }
     // Catatan mazhab tingkat modul dari bundel. Cadangannya tanpa klaim fiqh, supaya berkas yang
     // kehilangan kuncinya tidak membuat layar menyatakan pendirian yang tak ada sumbernya.
     val catatanMazhab = remember {
         repo.sholatCatatanMazhab().ifBlank { "Perbedaan pendapat dicatat apa adanya tanpa dicampuradukkan." }
     }
-    // rememberSaveable: mode ringkas dan tanda selesai tidak hilang saat layar diputar ulang —
-    // begitu pula daftar syarat yang sedang dibuka. Kehilangan `ringkas` berarti pengguna yang
-    // memilih tampilan ringkas terlempar kembali ke tampilan pemula hanya karena memutar
-    // perangkat.
-    var ringkas by rememberSaveable { mutableStateOf(false) }
+    // rememberSaveable: tanda selesai tidak hilang saat layar diputar ulang. Mode ringkas dan
+    // mazhab panduan kini preferensi tersimpan (Store) yang dibaca reaktif — kendalinya ada di
+    // keterangan rincian sholat (ikon Info) dan layar pilihan mazhabnya, dan pilihannya bertahan
+    // melewati penutupan layar maupun proses aplikasi.
+    var selesai by rememberSaveable { mutableStateOf(false) }
     var arabSize by remember { mutableStateOf(UkuranBacaan.ARAB_DEFAULT) }
     var showArab by remember { mutableStateOf(BawaanPreferensi.TAMPIL_ARAB) }
     var showLatin by remember { mutableStateOf(BawaanPreferensi.TAMPIL_LATIN) }
     var showTrans by remember { mutableStateOf(BawaanPreferensi.TAMPIL_TERJEMAHAN) }
-    var selesai by rememberSaveable { mutableStateOf(false) }
-    var mazhab by remember { mutableStateOf(Mazhab.DEFAULT) }
-    var syaratTerbuka by rememberSaveable { mutableStateOf(false) }
+    val ringkas by store.flow(Store.SHOLAT_RINGKAS, false).collectAsStateWithLifecycle(false)
+    val mazhab by store.flow(Store.MADHAB, Mazhab.DEFAULT).collectAsStateWithLifecycle(Mazhab.DEFAULT)
     LaunchedEffect(Unit) {
         arabSize = store.get(Store.ARAB_SIZE, UkuranBacaan.ARAB_DEFAULT)
         showArab = store.get(Store.SHOW_ARAB, BawaanPreferensi.TAMPIL_ARAB)
         showLatin = store.get(Store.SHOW_LATIN, BawaanPreferensi.TAMPIL_LATIN)
         showTrans = store.get(Store.SHOW_TRANS, BawaanPreferensi.TAMPIL_TERJEMAHAN)
-        mazhab = store.get(Store.MADHAB, Mazhab.DEFAULT)
     }
     // Progres belajar tersimpan di Room — tetap ada setelah keluar layar.
     LaunchedEffect(id) { userData.progress(KIND, id).collect { selesai = (it?.value ?: 0) > 0 } }
@@ -93,9 +94,9 @@ fun SholatDetailScreen(id: String, go: (String) -> Unit) {
                 (it.sholatScope.isEmpty() || id in it.sholatScope)
         }
     }
-    // Nama mazhab dari aturan bersama: rantai `when` di sini dahulu menyalin labelnya, sehingga
-    // mengubah satu label di layar Pengaturan tidak ikut mengubah kepala layar ini.
-    val mazhabLabel = Mazhab.label(mazhab)
+    // Nama mazhab dari aturan bersama — tidak lagi dicetak di badan layar: mazhab aktifnya
+    // ditunjukkan di layar pilihannya (ikon Tune di kepala layar), bukan sebagai baris teks yang
+    // menumpuk di sini (permintaan pengguna, 2026-12-31).
     Column(Modifier.fillMaxSize().padding(12.dp).verticalScroll(rememberScrollState())) {
         Row(
             Modifier.fillMaxWidth(),
@@ -104,6 +105,12 @@ fun SholatDetailScreen(id: String, go: (String) -> Unit) {
         ) {
             Text(info?.nama ?: id, style = MaterialTheme.typography.titleLarge,
                 modifier = Modifier.weight(1f))
+            // Ikon mazhab di kiri ikon Info (permintaan pengguna, 2026-12-31): membuka layar
+            // pilihan mazhabnya — pilihan yang dahulu selalu menumpuk sebagai chip di badan layar
+            // ini. Defaultnya mengikuti nilai Settings (kunci Store yang sama).
+            IconButton(onClick = { go(Routes.MAZHAB) }) {
+                Icon(Icons.Filled.Tune, contentDescription = NamaLayar.MAZHAB)
+            }
             TombolInfo { go(Routes.keterangan("sholat:$id")) }
         }
         Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
@@ -130,74 +137,6 @@ fun SholatDetailScreen(id: String, go: (String) -> Unit) {
             ket.forEach { k ->
                 Text("• $k", style = MaterialTheme.typography.bodySmall,
                     modifier = Modifier.padding(start = 4.dp))
-            }
-        }
-        // --- Sebelum langkah pertama ---------------------------------------------------------
-        // `plan.txt` §"Tata Cara Sholat Langkah demi Langkah" mendaftar "Syarat wajib dan syarat
-        // sah", "Persiapan sebelum sholat", "Wudhu dan hal yang membatalkannya", "Penutup aurat
-        // dan kebersihan tempat sholat", serta "Penentuan arah kiblat" sebagai bagian panduan ini.
-        // Karena itu semuanya disajikan di sini, di depan langkah pertama: pembaca yang menekan
-        // "Berikutnya" sampai takbir tanpa tahu syaratnya akan mengerjakan urutan yang belum tentu
-        // sah. Wudhu dan kiblat punya layar sendiri, jadi cukup ditautkan — kontennya tidak disalin.
-        Text("Sebelum sholat", style = MaterialTheme.typography.titleSmall,
-            modifier = Modifier.padding(top = 8.dp))
-        BarisChip {
-            OutlinedButton(onClick = { go(Routes.WUDHU) }) { Text(NamaLayar.WUDHU) }
-            OutlinedButton(onClick = { go(Routes.KIBLAT) }) { Text(NamaLayar.KIBLAT) }
-        }
-        if (syarat.jumlah > 0) {
-            TextButton(onClick = { syaratTerbuka = !syaratTerbuka }) {
-                Text(if (syaratTerbuka) "Sembunyikan syarat & persiapan"
-                    else "Syarat & persiapan sholat (${syarat.jumlah} butir)")
-            }
-            // Dibuka-tutup dengan transisi ringan agar kemunculan daftar yang panjang tidak
-            // mengagetkan (`plan.txt`: "Gunakan animasi secukupnya dan hindari efek berlebihan").
-            AnimatedVisibility(visible = syaratTerbuka) {
-                Column {
-                    BagianDaftar("Syarat wajib", syarat.syaratWajib)
-                    BagianDaftar("Syarat sah", syarat.syaratSah)
-                    BagianDaftar("Persiapan sebelum sholat", syarat.persiapan)
-                    val aurat = syarat.penutupAurat
-                    if (aurat.lakiLaki.isNotBlank() || aurat.perempuan.isNotBlank()) {
-                        Text(aurat.judul.ifBlank { "Penutup aurat" }, style = MaterialTheme.typography.titleSmall,
-                            modifier = Modifier.padding(top = 8.dp))
-                        if (aurat.lakiLaki.isNotBlank()) Text("• ${aurat.lakiLaki}", style = MaterialTheme.typography.bodySmall,
-                            modifier = Modifier.padding(start = 4.dp))
-                        if (aurat.perempuan.isNotBlank()) Text("• ${aurat.perempuan}", style = MaterialTheme.typography.bodySmall,
-                            modifier = Modifier.padding(start = 4.dp))
-                        if (aurat.catatan.isNotBlank()) Text(aurat.catatan, style = MaterialTheme.typography.labelSmall,
-                            modifier = Modifier.padding(start = 4.dp, top = 2.dp))
-                    }
-                    BagianDaftar("Kebersihan tempat sholat", syarat.kebersihanTempat)
-                    if (syarat.catatanMazhab.isNotBlank()) {
-                        Text(syarat.catatanMazhab, style = MaterialTheme.typography.labelSmall,
-                            modifier = Modifier.padding(top = 8.dp))
-                    }
-                    // Status sumber dinyatakan terbuka, bukan disembunyikan: daftar ini kerangka
-                    // berbahasa Indonesia, dan pengguna berhak tahu bahwa rinciannya belum dicocokkan
-                    // kata-per-kata dengan modul Fasolatan resmi.
-                    if (syarat.catatanVerifikasi.isNotBlank()) {
-                        Card(Modifier.fillMaxWidth().padding(top = 8.dp)) {
-                            Text(syarat.catatanVerifikasi, style = MaterialTheme.typography.labelSmall,
-                                modifier = Modifier.padding(12.dp))
-                        }
-                    }
-                }
-            }
-        }
-        // Mode belajar & pengaturan: satu baris yang dapat digulir, tidak lagi menumpuk tiga baris.
-        BarisChip(Modifier.padding(top = 4.dp)) {
-            FilterChip(!ringkas, { ringkas = false }, { Text("Pemula") })
-            FilterChip(ringkas, { ringkas = true }, { Text("Ringkas") })
-        }
-        Text("Mazhab panduan: $mazhabLabel", style = MaterialTheme.typography.labelLarge,
-            modifier = Modifier.padding(top = 4.dp))
-        BarisChip {
-            Mazhab.SEMUA.forEach { (key, label) ->
-                FilterChip(mazhab == key, {
-                    mazhab = key
-                    scope.launch { store.set(Store.MADHAB, key) }
-                }, { Text(label) })
             }
         }
         // Bundel konten dapat diperbarui dari layar "Pembaruan konten", sehingga id sholat yang
@@ -313,16 +252,3 @@ fun SholatDetailScreen(id: String, go: (String) -> Unit) {
 // `JenisBacaan`. Jenis ini hanya menyimpan progres: rincian sholat butuh argumen id, jadi tidak
 // dapat dituju dari daftar favorit/riwayat.
 private const val KIND = JenisBacaan.SHOLAT
-
-/**
- * Satu bagian daftar syarat/persiapan. Bagian kosong tidak digambar sama sekali — judul tanpa isi
- * hanya menambah tinggi layar tanpa memberi tahu apa pun.
- */
-@Composable
-private fun BagianDaftar(judul: String, butir: List<String>) {
-    if (butir.isEmpty()) return
-    Text(judul, style = MaterialTheme.typography.titleSmall, modifier = Modifier.padding(top = 8.dp))
-    butir.forEach { b ->
-        Text("• $b", style = MaterialTheme.typography.bodySmall, modifier = Modifier.padding(start = 4.dp))
-    }
-}

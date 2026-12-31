@@ -98,8 +98,28 @@ fun ContentUpdateScreen() {
                         b.kategori.joinToString(prefix = " [", postfix = "]") { SumberKategori.label(it) },
                     style = MaterialTheme.typography.labelSmall)
             }
-            OutlinedButton(onClick = { konfirmasiKembali = true },
-                modifier = Modifier.padding(top = 8.dp)) { Text("Kembalikan ke konten bawaan") }
+            OutlinedButton(onClick = { konfirmasiKembali = !konfirmasiKembali },
+                modifier = Modifier.padding(top = 8.dp)) {
+                Text(if (konfirmasiKembali) NamaAntarmuka.BATAL else "Kembalikan ke konten bawaan")
+            }
+            // Konfirmasi kembalikan hidup INLINE di badan layar (permintaan pengguna, 2026-12-31:
+            // tanpa dialog) — ketukan pertama menampakkan konfirmasinya, ketukan kedua yang
+            // benar-benar mengembalikan.
+            if (konfirmasiKembali) {
+                Text("Seluruh berkas pembaruan dihapus dan aplikasi kembali memakai konten " +
+                        "bawaan yang sudah diverifikasi. Bundel aslinya tidak ikut terhapus.",
+                    style = MaterialTheme.typography.labelSmall,
+                    color = MaterialTheme.colorScheme.error,
+                    modifier = Modifier.padding(top = 6.dp))
+                Button(onClick = {
+                    konfirmasiKembali = false
+                    scope.launch {
+                        withContext(Dispatchers.IO) { mgr.kembalikan() }
+                        hasil = null
+                        status = withContext(Dispatchers.IO) { mgr.status() }
+                    }
+                }, modifier = Modifier.padding(top = 6.dp)) { Text("Kembalikan") }
+            }
         } else {
             Text("Memakai konten bawaan aplikasi (assets) — tidak ada pembaruan terpasang.",
                 style = MaterialTheme.typography.bodyMedium)
@@ -130,25 +150,7 @@ fun ContentUpdateScreen() {
             style = MaterialTheme.typography.labelSmall, modifier = Modifier.padding(top = 8.dp))
     }
 
-    if (konfirmasiKembali) {
-        AlertDialog(
-            onDismissRequest = { konfirmasiKembali = false },
-            title = { Text("Kembalikan ke konten bawaan?") },
-            text = { Text("Seluruh berkas pembaruan dihapus dan aplikasi kembali memakai konten " +
-                "bawaan yang sudah diverifikasi. Bundel aslinya tidak ikut terhapus.") },
-            confirmButton = {
-                TextButton(onClick = {
-                    konfirmasiKembali = false
-                    scope.launch {
-                        withContext(Dispatchers.IO) { mgr.kembalikan() }
-                        hasil = null
-                        status = withContext(Dispatchers.IO) { mgr.status() }
-                    }
-                }) { Text("Kembalikan") }
-            },
-            dismissButton = { TextButton(onClick = { konfirmasiKembali = false }) { Text(NamaAntarmuka.BATAL) } },
-        )
-    }
+    // (Konfirmasi kembalikan konten bawaan kini inline di badan layar — tanpa dialog.)
 }
 
 /** MIME yang diminta dari pemilih berkas sistem: hanya berkas JSON yang ditampilkan. */

@@ -89,6 +89,14 @@ class TahlilViewModel @Inject constructor(
         }
     }
 
+    /**
+     * Muat ulang seluruh keadaan dari penyimpanan. Layar Tahlil memanggil ini ketika penyusun
+     * "Susunan saya" — yang kini layar tersendiri — menyimpan pilihannya: ViewModel layar Tahlil
+     * hidup di tumpukan belakang dan tidak mengetahui perubahan itu sendiri, sehingga pilihan
+     * terbaru diambil saat layar muncul kembali.
+     */
+    fun muatUlang() = load()
+
     private fun load() {
         viewModelScope.launch {
             val semua = repo.tahlil(null)

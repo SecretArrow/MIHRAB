@@ -21,7 +21,9 @@ import id.or.kemenag.yasintahlil.core.sholat.TampilanSholatKhusus
 import id.or.kemenag.yasintahlil.core.util.JenisBacaan
 import id.or.kemenag.yasintahlil.core.util.NamaLayar
 import id.or.kemenag.yasintahlil.core.util.UkuranBacaan
+import androidx.compose.material.icons.filled.Fullscreen
 import id.or.kemenag.yasintahlil.navigation.FullscreenEffect
+import id.or.kemenag.yasintahlil.navigation.KeadaanLayarPenuh
 import id.or.kemenag.yasintahlil.navigation.Routes
 
 /**
@@ -94,6 +96,11 @@ fun JenazahScreen(go: (String) -> Unit = {}) {
             Text(TampilanSholatKhusus.judul(info.judul.ifBlank { NamaLayar.JENAZAH }, info.takbir, info.tanpaRukuSujud),
                 style = MaterialTheme.typography.titleLarge,
                 modifier = Modifier.weight(1f))
+            // Ikon layar penuh di kiri ikon Info (permintaan pengguna, 2026-12-31): membuka layar
+            // "Mode layar penuh"-nya — chip yang dahulu menumpuk di badan layar dihapus.
+            IconButton(onClick = { go(Routes.layarPenuh(KeadaanLayarPenuh.JENAZAH, fullscreen)) }) {
+                Icon(Icons.Filled.Fullscreen, contentDescription = NamaAntarmuka.LAYAR_PENUH)
+            }
             TombolInfo { go(Routes.keterangan("jenazah")) }
         }
         // Hukum dan dalil tetap tampil ringkas di badan layar (keduanya dipaku penjaga atribusi
@@ -113,8 +120,11 @@ fun JenazahScreen(go: (String) -> Unit = {}) {
             FilterChip(!wanita, { wanita = false }, { Text("Laki-laki") })
             FilterChip(wanita, { wanita = true }, { Text("Wanita") })
         }
-        BarisChip(Modifier.padding(vertical = 4.dp)) {
-            FilterChip(fullscreen, { fullscreen = !fullscreen }, { Text(NamaAntarmuka.LAYAR_PENUH) })
+        // Hasil layar "Mode layar penuh": saklarnya diterapkan begitu layar ini muncul kembali.
+        LaunchedEffect(KeadaanLayarPenuh.permintaan) {
+            val minta = KeadaanLayarPenuh.permintaan
+            if (minta?.first == KeadaanLayarPenuh.JENAZAH) fullscreen = minta.second
+            KeadaanLayarPenuh.permintaan = null
         }
         // Niat mengikuti pilihan jenazah; bila bundelnya belum memuat varian yang dipilih,
         // seluruh varian tampil — layar tidak boleh buntu karena bundel yang lebih tua.

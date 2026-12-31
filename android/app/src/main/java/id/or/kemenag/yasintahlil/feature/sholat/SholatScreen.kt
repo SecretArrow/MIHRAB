@@ -39,6 +39,11 @@ import id.or.kemenag.yasintahlil.navigation.Routes
  * rinci tiap sholat ([SholatDetailScreen], "Langkah 1 — Niat" dst.), sehingga deretan baris
  * bacaan di menu ini hanya menggandakan tempat yang sama. Mencari entri tertentu bukan tugas
  * layar ini: layar Pencarian menelusuri seluruh daftar sholat dan bacaannya sekaligus.
+ *
+ * Kartu "Sumber panduan: …" yang dahulu menempel di bawah judul dihapus seluruhnya (permintaan
+ * pengguna, 2026-12-31: *"ini ga perlu semacam Sumber panduan …, bikin penuh app saja"*) —
+ * area layar dipakai untuk konten utama, bukan keterangan referensi; atribusi seluruh sumber
+ * tetap terkumpul di layar Sumber Konten (Pengaturan).
  */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -48,10 +53,6 @@ fun SholatScreen(go: (String) -> Unit) {
     val sunnah = remember { repo.sholatSunnah() }
     // rememberSaveable: cara pengelompokan pilihan pengguna tidak hilang saat diputar ulang.
     var cara by rememberSaveable { mutableStateOf(CaraKelompok.WAKTU) }
-    // Sumber panduan dipadatkan ke kartu keterangan: barisnya tetap dibaca dari bundel
-    // (`sholat_daftar.json` → `panduan`) dan tetap tampil sekilas, sementara catatan mazhab
-    // modul dan penjelas isi panduan dibuka lewat ikon Info.
-    val panduan = remember { repo.sholatPanduan() }
     val kelompokSunnah = remember(sunnah, cara) { KelompokSholat.kelompok(sunnah, cara) }
 
     Column(
@@ -65,14 +66,6 @@ fun SholatScreen(go: (String) -> Unit) {
             Text(NamaLayar.SHOLAT, style = MaterialTheme.typography.titleLarge,
                 modifier = Modifier.weight(1f))
             TombolInfo { go(Routes.keterangan("sholat")) }
-        }
-        if (panduan.isNotBlank()) {
-            KartuKeterangan(
-                onInfo = { go(Routes.keterangan("sholat")) },
-                modifier = Modifier.padding(top = 6.dp),
-            ) {
-                Text("Sumber panduan: $panduan", style = MaterialTheme.typography.labelMedium)
-            }
         }
 
         BagianJudul("Sholat wajib")

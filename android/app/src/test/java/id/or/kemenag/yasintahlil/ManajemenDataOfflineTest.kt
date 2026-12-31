@@ -1,5 +1,6 @@
 package id.or.kemenag.yasintahlil
 
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Test
 import java.io.File
@@ -48,14 +49,16 @@ class ManajemenDataOfflineTest {
     }
 
     @Test
-    fun penghapusanSelaluLewatDialogKonfirmasi() {
+    fun penghapusanSelaluLewatKonfirmasiTanpaDialog() {
         val layar = pengaturan()
-        assertTrue("penghapusan tanpa dialog konfirmasi", layar.contains("AlertDialog("))
-        // Kata tombolnya dipakai bersama: ejaannya dipaku `NamaAntarmukaSatuTempatTest`, dan yang
-        // dijaga di sini adalah bahwa dialog ini memang memakai nama bersama itu — bukan mengeja
-        // ulang "Batal" sendiri, yang bisa menyimpang tanpa ketahuan.
-        assertTrue("dialog tidak menyediakan pilihan batal", layar.contains("NamaAntarmuka.BATAL"))
-        assertTrue("dialog tidak menyebut jumlah entri yang akan hilang", layar.contains("entri "))
+        // Konfirmasi hapus kini kartu INLINE di badan layar (permintaan pengguna, 2026-12-31:
+        // tanpa dialog) — yang dijaga tetap sama: tidak ada penghapusan dalam keadaan buta, dan
+        // tombol batalnya memakai kata bersama `NamaAntarmuka.BATAL`.
+        assertFalse("konfirmasi hapus kembali memakai dialog",
+            layar.contains("AlertDialog("))
+        assertTrue("penghapusan tanpa konfirmasi inline", layar.contains("hapusTarget"))
+        assertTrue("konfirmasi tidak menyediakan pilihan batal", layar.contains("NamaAntarmuka.BATAL"))
+        assertTrue("konfirmasi tidak menyebut jumlah entri yang akan hilang", layar.contains("entri "))
     }
 
     @Test

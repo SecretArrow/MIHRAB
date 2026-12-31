@@ -123,17 +123,26 @@ class SyaratSholatTest {
         assertTrue("judul aurat kosong", m.penutupAurat.judul.isNotBlank())
     }
 
-    /** Layar detail harus menautkan layar yang sudah ada — kontennya tidak disalin. */
+    /**
+     * Materi "Sebelum sholat" kini tinggal di keterangan rincian sholat (ikon Info) dan layar
+     * Syarat & persiapan sholatnya (permintaan pengguna, 2026-12-31) — badan layar rincian kembali
+     * murni urutan langkahnya. Tautan Wudhu/Kiblat kini berada di keterangan rincian; layar rincian
+     * tetap menautkan dzikir setelah sholat karena itu lanjutan setelah salam, bukan persiapan.
+     */
     @Test
-    fun layarDetailMenautkanWudhuKiblatDanDzikir() {
-        val s = layar()
+    fun keteranganDanLayarSyaratMenautkanBersuciDanKiblat() {
+        val ket = sumber(
+            "src/main/java/id/or/kemenag/yasintahlil/feature/keterangan/KeteranganScreen.kt")
         listOf(
             "Routes.WUDHU" to "wudhu",
             "Routes.KIBLAT" to "arah kiblat",
-            "Routes.DZIKIR" to "dzikir setelah sholat",
+            "Routes.SYARAT_SHOLAT" to "syarat & persiapan sholat",
         ).forEach { (rute, apa) ->
-            assertTrue("layar detail tidak menautkan $apa ($rute)", s.contains("go($rute)"))
+            assertTrue("keterangan rincian sholat tidak menautkan $apa ($rute)", ket.contains("go($rute)"))
         }
+        val layar = layar()
+        assertTrue("layar rincian tidak lagi menautkan dzikir setelah sholat",
+            layar.contains("go(Routes.DZIKIR)"))
     }
 
     @Test
@@ -146,29 +155,32 @@ class SyaratSholatTest {
     }
 
     /**
-     * Syarat harus terbaca **sebelum** langkah pertama. Daftar langkah dibaca berurutan, jadi
-     * syarat yang diletakkan setelah takbiratul ihram tidak lagi berguna bagi pembaca yang
-     * mengikuti urutannya.
+     * Syarat harus terbaca **sebelum** langkah pertama — dan rumahnya kini layar Syarat &
+     * persiapan sholat yang ditautkan dari keterangan rincian sholat (permintaan pengguna,
+     * 2026-12-31: materi "Sebelum sholat" pindah ke konten ⓘ / activity baru). Keterangannya
+     * harus punya bagian "Sebelum sholat" yang menyebutnya.
      */
     @Test
     fun syaratTampilSebelumLangkahPertama() {
-        val s = layar()
-        val syarat = s.indexOf("Text(\"Sebelum sholat\"")
-        // Langkah kini digambar lewat perulangan bersambung (tanpa stepper next/prev) —
-        // perulangan itulah titik mulai langkah pertamanya.
-        val langkah = s.indexOf("steps.forEachIndexed {")
-        assertTrue("judul 'Sebelum sholat' tidak ada di layar detail", syarat >= 0)
-        assertTrue("penggambar langkah tidak ditemukan", langkah >= 0)
-        assertTrue("syarat diletakkan setelah langkah pertama", syarat < langkah)
+        val keterangan = sumber(
+            "src/main/java/id/or/kemenag/yasintahlil/feature/keterangan/KeteranganScreen.kt")
+        val sebelum = keterangan.indexOf("BagianJudul(\"Sebelum sholat\")")
+        val syaratBtn = keterangan.indexOf("go(Routes.SYARAT_SHOLAT)")
+        assertTrue("keterangan rincian sholat tidak punya bagian 'Sebelum sholat'", sebelum >= 0)
+        assertTrue("tautan syarat tidak ada di dalamnya", syaratBtn >= 0)
+        assertTrue("tautan syarat tidak berada di bagian 'Sebelum sholat'", syaratBtn > sebelum)
         // Tombol pembuka syarat harus benar-benar mengubah keadaan, bukan tombol hiasan.
-        assertTrue("tombol syarat tidak mengubah apa pun",
-            s.contains("syaratTerbuka = !syaratTerbuka"))
+        val syarat = sumber(
+            "src/main/java/id/or/kemenag/yasintahlil/feature/sholat/SyaratSholatScreen.kt")
+        assertTrue("layar syarat tidak punya tombol buka-tutup daftar",
+            syarat.contains("syaratTerbuka = !syaratTerbuka"))
     }
 
-    /** Status verifikasi harus sampai ke pengguna, bukan berhenti di berkas JSON. */
+    /** Status verifikasi harus sampai ke pengguna, bukan berhenti di berkas JSON — di layar syaratnya. */
     @Test
     fun statusVerifikasiDitampilkanDiLayar() {
-        assertTrue("layar tidak menampilkan catatan verifikasi",
-            layar().contains("syarat.catatanVerifikasi"))
+        assertTrue("layar syarat tidak menampilkan catatan verifikasi",
+            sumber("src/main/java/id/or/kemenag/yasintahlil/feature/sholat/SyaratSholatScreen.kt")
+                .contains("syarat.catatanVerifikasi"))
     }
 }

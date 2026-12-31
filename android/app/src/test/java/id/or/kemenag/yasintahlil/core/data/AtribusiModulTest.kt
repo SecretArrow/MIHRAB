@@ -153,15 +153,23 @@ class AtribusiModulTest {
             layar.contains("Susunan dapat berbeda menurut tradisi dan rujukan"))
     }
 
+    /**
+     * Kartu "Sumber panduan: …" yang dahulu menempel di layar Sholat (dan bagian keterangannya)
+     * dihapus seluruhnya atas permintaan pengguna (2026-12-31: *"ini ga perlu semacam Sumber
+     * panduan …, bikin penuh app saja"*) — tanpa pengganti sumber lain. Atribusi seluruh sumber
+     * tetap terkumpul di satu tempatnya: layar Sumber Konten (Pengaturan).
+     */
     @Test
-    fun layarSholatMenampilkanSumberPanduan() {
+    fun sumberPanduanTidakMenumpukDiLayar() {
         val layar = sumber("src/main/java/id/or/kemenag/yasintahlil/feature/sholat/SholatScreen.kt")
-        assertTrue("layar Sholat tidak memakai repo.sholatPanduan()",
-            layar.contains("repo.sholatPanduan()"))
-        assertTrue("layar Sholat tidak menampilkan sumber panduan",
+        assertFalse("layar Sholat kembali menampilkan sumber panduan",
             layar.contains("Sumber panduan: "))
-        assertFalse("layar Sholat masih mengarang sumber di judulnya",
+        assertFalse("layar Sholat mengarang sumber di judulnya",
             layar.contains("Panduan Sholat (Fasolatan Kemenag)"))
+        val keterangan = sumber(
+            "src/main/java/id/or/kemenag/yasintahlil/feature/keterangan/KeteranganScreen.kt")
+        assertFalse("keterangan layar Sholat kembali menampilkan bagian sumber panduan",
+            keterangan.contains("BagianKeterangan(\"Sumber panduan\""))
     }
 
     // ---- Provenans: `edisi` & `catatan_mazhab` ---------------------------------------------------

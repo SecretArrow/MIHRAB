@@ -302,11 +302,14 @@ class NamaLayarSatuTempatTest {
             // di tab Alat.
             setOf("KIBLAT", "JADWAL", "ADZAN", "KALENDER", "TASBIH", "ZAKAT", "ALMARHUM"),
         )
+        // Materi "Sebelum sholat" (Wudhu & Kiblat) kini ditautkan dari keterangan rincian sholat
+        // (permintaan pengguna, 2026-12-31) — pola tombol `go(Routes.X) { Text(NamaLayar.X) }`
+        // yang sama, hanya pindah rumahnya. Syarat & persiapan sholat menyusul sebagai layar baru.
         periksa(
-            "SholatDetailScreen.kt",
-            pasangan("feature/sholat/SholatDetailScreen.kt",
-                """go\(Routes\.(\w+)\)\s*\}\)\s*\{\s*Text\(NamaLayar\.(\w+)\)"""),
-            setOf("WUDHU", "KIBLAT"),
+            "KeteranganScreen.kt (bagian Sebelum sholat)",
+            pasangan("feature/keterangan/KeteranganScreen.kt",
+                """go\(Routes\.(\w+)\)\s*\)\s*\{\s*Text\(NamaLayar\.(\w+)\)"""),
+            setOf("WUDHU", "KIBLAT", "SYARAT_SHOLAT"),
         )
     }
 

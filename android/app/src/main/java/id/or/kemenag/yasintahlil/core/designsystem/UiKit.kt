@@ -6,11 +6,14 @@ import android.content.ClipData
 import android.content.ClipboardManager
 import android.content.Context
 import android.content.Intent
+import androidx.activity.compose.BackHandler
 import androidx.compose.animation.animateContentSize
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.combinedClickable
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.gestures.awaitEachGesture
 import androidx.compose.foundation.gestures.awaitFirstDown
 import androidx.compose.foundation.gestures.waitForUpOrCancellation
@@ -24,6 +27,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.wrapContentWidth
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.Campaign
 import androidx.compose.material.icons.filled.ContentCopy
@@ -44,11 +48,9 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
-import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
@@ -209,10 +211,11 @@ fun BacaanCard(
     val latarKartu = skemaKartu.surface.toArgb()
     val teksKartu = skemaKartu.onSurface.toArgb()
     val aksenKartu = skemaKartu.primary.toArgb()
-    // Tekan lama kartu membuka lembar aksinya (salin, bagikan, favorit, plus aksi layarnya).
-    // Ketukan biasa sengaja tak melakukan apa pun: membuka lembar lewat ketukan biasa akan
+    // Tekan lama kartu membuka halaman aksinya (salin, bagikan, favorit, plus aksi layarnya).
+    // Ketukan biasa sengaja tak melakukan apa pun: membuka halaman lewat ketukan biasa akan
     // membuatnya terbuka setiap kali pengguna menggulir dengan jari yang menempel layar.
-    var lembarAksi by remember { mutableStateOf(false) }
+    // Halamannya digambar [LembarAksiHalaman] di AppNav — bukan bottom sheet maupun dialog
+    // (permintaan pengguna 2026-12-31: seluruh interaksi membuka layar, tanpa popup).
     // Tombol Tasbih melayang (permintaan pengguna 2026-12-13): hanya pada bacaan berulang,
     // hanya bila dinyalakan di Pengaturan. "Menghilang" (tahan >5 dtk) dibuat per-kartu —
     // tombol bacaan lain tetap ada; menyalakan ulang preferensinya mengembalikan semuanya.
@@ -233,7 +236,64 @@ fun BacaanCard(
             Card(
                 Modifier.fillMaxWidth().animateContentSize()
                     .clip(MaterialTheme.shapes.large)
-                    .combinedClickable(onClick = {}, onLongClick = { lembarAksi = true }),
+                    .combinedClickable(onClick = {}, onLongClick = {
+                        LembarAksiBacaan.buka(judul, buildList {
+                            add(AksiLembar(Icons.Filled.ContentCopy, "Salin") {
+                                ctx.copyText(judul, "$judul\n$arab\n$latin\n$terjemahan")
+                                scope.launch { userData.pushHistory(favKind, favRef, judul) }
+                                LembarAksiBacaan.tutup()
+                            })
+                            add(AksiLembar(Icons.Filled.Share, "Bagikan") {
+                                ctx.shareText("$judul\n$arab\n$latin\n$terjemahan")
+                                LembarAksiBacaan.tutup()
+                            })
+                            // Kartu dirender jadi PNG (Bitmap + StaticLayout) di benang IO — merender
+                            // bitmap di benang utama menjegal animasi halaman yang sedang ditutup. PNG
+                            // lama dibersihkan SETELAH render: berkas yang barusan dibuat adalah yang
+                            // termuda, jadi tidak ikut terbuang (lihat BagikanGambar.bersihkan). Ikonnya
+                            // sengaja kosong: belum ada ikon gambar dalam himpunan ikon yang
+                            // terverifikasi tersedia untuk repo ini, dan AksiLembar.ikon memang boleh
+                            // kosong (preseden aksi Buka pada baris di bawah).
+                            add(AksiLembar(null, "Bagikan sebagai gambar") {
+                                LembarAksiBacaan.tutup()
+                                scope.launch {
+                                    val berkas = withContext(Dispatchers.IO) {
+                                        BagikanGambar.buat(
+                                            ctx, judul, arab, latin, terjemahan, sumber,
+                                            latarKartu, teksKartu, aksenKartu,
+                                        )
+                                    }
+                                    BagikanGambar.bersihkan(ctx)
+                                    BagikanGambar.bagikan(ctx, berkas)
+                                }
+                            })
+                            // Mode Bacakan: dibacakan suara TTS bahasa Indonesia — aksesibilitas
+                            // lansia/penglihatan terbatas; menekannya lagi menghentikan. Teks Arab
+                            // sengaja tidak dibacakan — mesin TTS umum tidak bisa membaca teks Arab
+                            // berharakat dengan benar (lihat TtsBacakan.susunTeksBacaan).
+                            add(AksiLembar(
+                                Icons.Filled.Campaign,
+                                if (TtsBacakan.sedangBaca) "Hentikan bacaan" else "Bacakan",
+                            ) {
+                                if (TtsBacakan.sedangBaca) TtsBacakan.berhenti()
+                                else TtsBacakan.bacakan(ctx, TtsBacakan.susunTeksBacaan(judul, latin, terjemahan))
+                                LembarAksiBacaan.tutup()
+                            })
+                            add(AksiLembar(
+                                if (fav) Icons.Filled.Star else Icons.Filled.StarBorder,
+                                if (fav) "Hapus favorit" else "Favorit",
+                            ) {
+                                scope.launch { userData.toggleFavorite(favKind, favRef, judul) }
+                                LembarAksiBacaan.tutup()
+                            })
+                            if (onOpen != null) {
+                                add(AksiLembar(null, NamaAntarmuka.BUKA) { onOpen(); LembarAksiBacaan.tutup() })
+                            }
+                            aksiEkstra.forEach { aksi ->
+                                add(AksiLembar(aksi.ikon, aksi.label) { aksi.onAksi(); LembarAksiBacaan.tutup() })
+                            }
+                        })
+                    }),
                 shape = MaterialTheme.shapes.large,
                 colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
                 border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
@@ -311,68 +371,85 @@ fun BacaanCard(
         }
     }
     if (skema == null) isi() else MaterialTheme(colorScheme = skema) { isi() }
+}
 
-    // Lembar aksi dibuka dengan menekan lama kartunya. Judul bacaannya ditulis di kepala lembar
-    // supaya jelas kartu mana yang sedang ditindak — bukan sekadar daftar kata kerja tanpa objek.
-    if (lembarAksi) {
-        ModalBottomSheet(onDismissRequest = { lembarAksi = false },
-            sheetState = rememberModalBottomSheetState()) {
-            Column(Modifier.fillMaxWidth().padding(start = 8.dp, end = 8.dp, bottom = 28.dp)) {
-                Text(judul, style = MaterialTheme.typography.titleLarge,
-                    modifier = Modifier.padding(horizontal = 12.dp))
-                BarisAksi(Icons.Filled.ContentCopy, "Salin") {
-                    ctx.copyText(judul, "$judul\n$arab\n$latin\n$terjemahan")
-                    scope.launch { userData.pushHistory(favKind, favRef, judul) }
-                    lembarAksi = false
+/**
+ * Satu aksi pada halaman aksi kartu bacaan: ikon (boleh kosong) + label + lambatannya.
+ *
+ * Aksi dibangun **saat kartu ditekan lama** — bukan saat kartu dirender — supaya label yang
+ * berganti keadaan ("Favorit"/"Hapus favorit", "Bacakan"/"Hentikan bacaan") terbaca sesuai
+ * keadaan ketika halamannya dibuka.
+ */
+data class AksiLembar(
+    val ikon: ImageVector?,
+    val label: String,
+    val onAksi: () -> Unit,
+)
+
+/**
+ * Host halaman aksi kartu bacaan — pengganti bottom sheet (permintaan pengguna 2026-12-31:
+ * *"Jangan menggunakan Dialog, AlertDialog, BottomSheet, atau popup dialog untuk navigasi
+ * maupun interaksi"*). Menekan lama kartu membuka [buka]; AppNav menggambar [LembarAksiHalaman]
+ * di atas segalanya — halaman penuh dengan tombol kembali, bukan popup.
+ *
+ * Keadaannya satu objek (bukan per-kartu) karena satu saat hanya ada satu halaman aksi terbuka;
+ * kartu yang sama dapat membukanya berulang — [buka] menimpa isinya. Aksi dilaksanakan oleh
+ * lambatan yang ditangkap kartu pemiliknya, sehingga perilakunya persis sama dengan lembar
+ * yang dahulu: salin mencatat riwayat, favorit menulis ke Room, dan seterusnya.
+ */
+object LembarAksiBacaan {
+
+    /** Halaman yang sedang terbuka, atau `null` bila tertutup. */
+    var halaman: HalamanAksi? by mutableStateOf(null)
+        private set
+
+    /** Buka halaman aksi berjudul [judul] berisi daftar [aksi]. */
+    fun buka(judul: String, aksi: List<AksiLembar>) {
+        halaman = HalamanAksi(judul, aksi)
+    }
+
+    /** Tutup halaman aksi — dipanggil tombol kembali dan setiap aksinya setelah selesai. */
+    fun tutup() {
+        halaman = null
+    }
+}
+
+/** Isi halaman aksi yang sedang terbuka: judul bacaan + daftar aksinya. */
+data class HalamanAksi(
+    val judul: String,
+    val aksi: List<AksiLembar>,
+)
+
+/**
+ * Halaman aksi kartu bacaan yang digambar AppNav di atas segalanya — kepala layar dengan tombol
+ * kembali menuntuk [NamaAntarmuka.KEMBALI], lalu deretan baris aksinya. Tombol kembali sistem
+ * (gesture maupun fisik) ditangani [BackHandler], sama seperti halaman NavHost lain.
+ */
+@Composable
+fun LembarAksiHalaman() {
+    val halaman = LembarAksiBacaan.halaman ?: return
+    BackHandler(enabled = true) { LembarAksiBacaan.tutup() }
+    Surface(
+        color = MaterialTheme.colorScheme.background,
+        modifier = Modifier.fillMaxSize(),
+    ) {
+        Column(Modifier.fillMaxSize().padding(top = 12.dp)) {
+            Row(
+                Modifier.fillMaxWidth().padding(horizontal = 8.dp),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(4.dp),
+            ) {
+                IconButton(onClick = { LembarAksiBacaan.tutup() }) {
+                    Icon(
+                        Icons.AutoMirrored.Filled.ArrowBack,
+                        contentDescription = NamaAntarmuka.KEMBALI,
+                    )
                 }
-                BarisAksi(Icons.Filled.Share, "Bagikan") {
-                    ctx.shareText("$judul\n$arab\n$latin\n$terjemahan")
-                    lembarAksi = false
-                }
-                // Kartu dirender jadi PNG (Bitmap + StaticLayout) di benang IO — merender bitmap
-                // di benang utama menjegal animasi lembar yang sedang menutup. PNG lama
-                // dibersihkan SETELAH render: berkas yang barusan dibuat adalah yang termuda,
-                // jadi tidak ikut terbuang (lihat BagikanGambar.bersihkan). Ikonnya sengaja
-                // kosong: belum ada ikon gambar dalam himpunan ikon yang terverifikasi tersedia
-                // untuk repo ini, dan BarisAksi memang menerima ikon kosong (preseden aksi Buka
-                // pada baris di bawah).
-                BarisAksi(null, "Bagikan sebagai gambar") {
-                    lembarAksi = false
-                    scope.launch {
-                        val berkas = withContext(Dispatchers.IO) {
-                            BagikanGambar.buat(
-                                ctx, judul, arab, latin, terjemahan, sumber,
-                                latarKartu, teksKartu, aksenKartu,
-                            )
-                        }
-                        BagikanGambar.bersihkan(ctx)
-                        BagikanGambar.bagikan(ctx, berkas)
-                    }
-                }
-                // Mode Bacakan: dibacakan suara TTS bahasa Indonesia — aksesibilitas lansia/
-                // penglihatan terbatas; menekannya lagi menghentikan. Teks Arab sengaja tidak
-                // dibacakan — mesin TTS umum tidak bisa membaca teks Arab berharakat dengan
-                // benar (lihat TtsBacakan.susunTeksBacaan).
-                BarisAksi(
-                    Icons.Filled.Campaign,
-                    if (TtsBacakan.sedangBaca) "Hentikan bacaan" else "Bacakan",
-                ) {
-                    if (TtsBacakan.sedangBaca) TtsBacakan.berhenti()
-                    else TtsBacakan.bacakan(ctx, TtsBacakan.susunTeksBacaan(judul, latin, terjemahan))
-                    lembarAksi = false
-                }
-                BarisAksi(
-                    if (fav) Icons.Filled.Star else Icons.Filled.StarBorder,
-                    if (fav) "Hapus favorit" else "Favorit",
-                ) {
-                    scope.launch { userData.toggleFavorite(favKind, favRef, judul) }
-                    lembarAksi = false
-                }
-                if (onOpen != null) {
-                    BarisAksi(null, NamaAntarmuka.BUKA) { onOpen(); lembarAksi = false }
-                }
-                aksiEkstra.forEach { aksi ->
-                    BarisAksi(aksi.ikon, aksi.label) { aksi.onAksi(); lembarAksi = false }
+                Text(halaman.judul, style = MaterialTheme.typography.titleLarge)
+            }
+            Column(Modifier.fillMaxWidth().verticalScroll(rememberScrollState())) {
+                halaman.aksi.forEach { aksi ->
+                    BarisAksi(aksi.ikon, aksi.label) { aksi.onAksi() }
                 }
             }
         }
@@ -380,7 +457,7 @@ fun BacaanCard(
 }
 
 /**
- * Satu baris aksi pada lembar aksi kartu bacaan: ikon di kiri, label di sampingnya. Ikon boleh
+ * Satu baris aksi pada halaman aksi kartu bacaan: ikon di kiri, label di sampingnya. Ikon boleh
  * kosong — aksi seperti "Buka" sudah jelas tanpa gambar, dan ikon karangan justru menambah derau.
  */
 @Composable

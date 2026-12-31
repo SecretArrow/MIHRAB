@@ -39,6 +39,7 @@ import id.or.kemenag.yasintahlil.core.util.JenisBacaan
 import id.or.kemenag.yasintahlil.core.util.NamaLayar
 import id.or.kemenag.yasintahlil.core.util.UkuranBacaan
 import id.or.kemenag.yasintahlil.navigation.FullscreenEffect
+import id.or.kemenag.yasintahlil.navigation.KeadaanLayarPenuh
 import id.or.kemenag.yasintahlil.navigation.Routes
 
 /**
@@ -68,6 +69,12 @@ fun DzikirBacaanScreen(
     val tampilPenghitung by store.flow(Store.SHOW_COUNTER, BawaanPreferensi.TAMPIL_PENGHITUNG)
         .collectAsStateWithLifecycle(BawaanPreferensi.TAMPIL_PENGHITUNG)
     FullscreenEffect(fullscreen)
+    // Hasil layar "Mode layar penuh": saklarnya diterapkan begitu layar ini muncul kembali.
+    LaunchedEffect(KeadaanLayarPenuh.permintaan) {
+        val minta = KeadaanLayarPenuh.permintaan
+        if (minta?.first == KeadaanLayarPenuh.DZIKIR_BACAAN) fullscreen = minta.second
+        KeadaanLayarPenuh.permintaan = null
+    }
 
     val grup = remember(grupId) { vm.groups.firstOrNull { it.id == grupId } }
     val item = remember(grup, kunci) {
@@ -91,7 +98,7 @@ fun DzikirBacaanScreen(
             ) {
                 Text(item.judul, style = MaterialTheme.typography.titleLarge,
                     modifier = Modifier.weight(1f))
-                IconButton(onClick = { fullscreen = true }) {
+                IconButton(onClick = { go(Routes.layarPenuh(KeadaanLayarPenuh.DZIKIR_BACAAN, fullscreen)) }) {
                     Icon(Icons.Filled.Fullscreen, contentDescription = NamaAntarmuka.LAYAR_PENUH)
                 }
                 TombolInfo { go(Routes.keterangan("dzikir")) }

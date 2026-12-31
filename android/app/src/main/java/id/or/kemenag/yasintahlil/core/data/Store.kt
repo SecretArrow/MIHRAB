@@ -82,6 +82,14 @@ class Store(private val ctx: Context) {
         val IQOMAH_ON = booleanPreferencesKey("iqomah_on")
         val MADHAB = stringPreferencesKey("madhab") // syafii|hanafi|maliki|hambali
         /**
+         * Mode panduan langkah sholat: `false` = Pemula (semua langkah), `true` = Ringkas
+         * (langkah pokok saja). Dahulu chip lokal di layar rincian sholat; sejak layar itu
+         * dirapikan (2026-12-31) kendalinya ikut pindah ke layar keterangan rincian sholat dan
+         * pilihannya tersimpan — pengguna yang memilih Ringkas tidak terlempar ke tampilan
+         * Pemula hanya karena layar ditutup atau perangkat diputar.
+         */
+        val SHOLAT_RINGKAS = booleanPreferencesKey("sholat_ringkas")
+        /**
          * Mode umpan balik ketukan Tasbih: `diam`|`getar`|`beep` (lihat `UmpanBalikTasbih`).
          * Kendalinya terpusat di bagian Tasbih layar Pengaturan; layar Tasbih cukup membaca.
          */
@@ -189,6 +197,7 @@ class Store(private val ctx: Context) {
             bool(SHOW_LATIN); bool(SHOW_TRANS); bool(SHOW_ARAB); bool(USE_GPS); bool(JADWAL_IKUT)
             bool(INFO_CARD); bool(NOTIF); bool(DOA_ADZAN_REMINDER); bool(IQOMAH_ON); bool(KEEP_ON)
             bool(SHOW_COUNTER); bool(TASBIH_MELAYANG); bool(ONBOARDING_SELESAI); bool(IMSAK_ON)
+            bool(SHOLAT_RINGKAS)
             int(ADZAN_PRE_MIN); int(IQOMAH_MIN); int(YASIN_MARK); int(HIJRI_CORR); int(IMSAK_MIN)
             if (o.has(FAV.name)) {
                 val arr = o.optJSONArray(FAV.name)

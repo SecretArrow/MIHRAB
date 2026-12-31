@@ -5,6 +5,24 @@ Versi mengikuti [Semantic Versioning](https://semver.org/lang/id/).
 
 ## [Unreleased]
 
+### Diubah
+
+- **Navigasi penuh Activity — tanpa dialog/popup** (permintaan pengguna 2026-12-31: *"Semua halaman, pengaturan, pemilihan opsi, informasi tambahan, dan input harus menggunakan Activity. Jangan menggunakan Dialog, AlertDialog, BottomSheet, atau popup dialog"*): seluruh sisa `AlertDialog` dan `ModalBottomSheet` di aplikasi dibongkar — isian data membuka layarnya sendiri, konfirmasi destruktif (hapus bagian data, kosongkan riwayat Tasbih, kembalikan konten bawaan) kini kartu **inline** di badan layar, dan lembar aksi tekan-lama kartu bacaan menjadi **halaman aksi penuh** dengan tombol kembali yang digambar di atas segalanya (`LembarAksiHalaman`). Penjaga baru `NavigasiAktivitasTest` menolak kembalinya komponen popup ke `src/main`.
+- **Ikon kiblat menempel di ujung garis penunjuk** (permintaan pengguna: *"icon kiblat di Arah Kiblat salah, harusnya di ujung garis penandanya"*): gambar Ka'bah yang dahulu berdiri di pusat kompas kini dipusatkan tepat pada ujung jarum emas — ikon, garis, dan sudut azimut memakai hitungan `sin(rel)/cos(rel)` yang sama sehingga selalu sinkron; jarum disingkat sepanjang setengah ikon agar tak menembus tepi lingkaran, dan keterangan layarnya ikut diperbarui (Android).
+- **Kendali "Ke ayat" dan "Layar penuh" menjadi ikon di kiri ikon Info** (permintaan pengguna: *"beri icon disamping kiri icon ⓘ dan jika di klik baru muncul … menurut fungsinya"*): baris isian "Ayat / Ke ayat" dan tombol layar penuh yang menumpuk di badan Surat Yasin dihapus — ikon **Ke ayat** membuka layar isian nomor ayatnya sendiri (valid 1–total, menandai terakhir dibaca lalu menggulir), dan ikon **Layar penuh** membuka layar "Mode layar penuh" bersama (saklar + penjelasan efeknya). Chip "Layar penuh" yang sama di Iqomah, Jenazah, Ghaib (varian imam), Kiblat, Tahlil, dan kedua layar Dzikir ikut menjadi ikon kepala layar dengan tujuan yang sama; hasilnya dibawa holder lintas-layar (`KeadaanYasin`, `KeadaanLayarPenuh`) kembali ke layar pembukanya.
+- **Materi "Sebelum sholat" pindah ke konten ⓘ** (permintaan pengguna: *"Sebelum sholat: Wudhu & Tayamum / Arah Kiblat / Syarat & persiapan sholat / Pemula / Ringkas … taruh di kontent ⓘ kalau banyak buatkan dalam new activity saja"*): badan layar rincian sholat kembali murni urutan langkahnya — keterangan rincian (ikon Info) kini memuat bagian "Sebelum sholat" berisi tautan Wudhu & Tayamum dan Arah Kiblat, tombol ke **layar baru "Syarat & persiapan sholat"** (seluruh daftar syarat wajib/sah, persiapan, penutup aurat, kebersihan tempat, catatan mazhab & status verifikasinya — dibaca ulang dari bundel yang sama), serta chip **Pemula/Ringkas** yang kini tersimpan persisten (`Store.SHOLAT_RINGKAS`) dan langsung berlaku di layar rincian.
+- **Pilihan mazhab tidak lagi selalu menumpuk di halaman konten** (permintaan pengguna: *"opsi Mazhab panduan tampilkan icon samping kiri ⓘ dan tampilkan dialog popup atau activity untuk pilihannya, defaultnya sudah diatur di settings aja yang jadi patokan"*): chip empat mazhab di badan rincian sholat dihapus — ikon pengatur mazhab di kepala layar membuka **layar "Mazhab panduan"** (Syafi'i, Hanafi, Maliki, Hambali) yang menandai pilihan aktif, membaca bawaannya dari kunci `Store.MADHAB` yang sama dengan tab Pengaturan, dan menyimpan pilihannya secara persisten sebagai acuan seluruh konten.
+- **"Sumber panduan: Fasolatan Ditjen Bimas Islam Kemenag" dihapus** (permintaan pengguna: *"ini ga perlu … bikin penuh app saja"*) — dari kartu menu Sholat maupun keterangannya, tanpa pengganti sumber lain; atribusi seluruh sumber tetap terkumpul di satu tempatnya, layar Sumber Konten (Pengaturan).
+
+### Ditambahkan
+
+- **Layar kendali baru sebagai halaman penuh** (permintaan pengguna 2026-12-31): "Ke ayat" (Yasin), "Mode layar penuh" (satu layar untuk seluruh layar bacaan, dengan catatan varian mode imam Ghaib), "Mazhab panduan", "Syarat & persiapan sholat", penyusun "Susunan saya" (pengganti bottom sheet-nya), "Target Tasbih" (pengganti dialog "Lainnya"), "Tambah catatan almarhum" (pengganti dialog tambahnya), dan "Ubah nama jenis suara" (pengganti dialognya) — semuanya dengan tombol kembali, keadaan yang tersimpan, dan mengikuti tema terang/gelap.
+
+### Diperbaiki
+
+- **Layar penyusun "Susunan saya" kini menyegarkan layar Tahlil**: menyimpan susunan di layarnya kini langsung memuat ulang keadaan layar Tahlil yang masih hidup di tumpukan (`TahlilViewModel.muatUlang`), sehingga pilihan terbaru tampil tanpa membuka ulang aplikasi.
+- **Keterangan layar kiblat ikut sinkron** dengan tampilan kompas baru ("Ikon Ka'bah menempel di ujung jarum emas") — tidak ada lagi dua penjelasan untuk satu jarum.
+
 ## [1.35.0] - 2026-12-31
 
 ### Diubah

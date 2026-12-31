@@ -12,6 +12,7 @@ import androidx.compose.material.icons.filled.BookmarkAdded
 import androidx.compose.material.icons.filled.BookmarkBorder
 import androidx.compose.material.icons.filled.Fullscreen
 import androidx.compose.material.icons.filled.FullscreenExit
+import androidx.compose.material.icons.filled.Search
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -30,17 +31,21 @@ import id.or.kemenag.yasintahlil.core.util.JenisBacaan
 import id.or.kemenag.yasintahlil.core.util.NamaLayar
 import id.or.kemenag.yasintahlil.core.util.UkuranBacaan
 import id.or.kemenag.yasintahlil.navigation.FullscreenEffect
+import id.or.kemenag.yasintahlil.navigation.KeadaanYasin
+import id.or.kemenag.yasintahlil.navigation.KeadaanLayarPenuh
 import id.or.kemenag.yasintahlil.navigation.Routes
 
 /**
  * Surat Yā-Sīn.
  *
- * Kepala layarnya kini minimalis: judul berikut ikon Info, satu baris penanda terakhir dibaca
- * yang sekaligus menjadi tombol lompat, dan baris "Ayat … / Ke ayat" yang diakhiri tombol layar
- * penuh berikon. Aksi per-ayat (salin, bagikan, favorit, tandai terakhir dibaca, bookmark,
- * putar/hentikan murottal) dibuka dengan **menekan lama** kartu ayatnya; nomor ayat di luar kartu
- * dihapus karena judul kartu sudah menyebutnya. Selama murottal mengalir, satu baris mini-player
- * menempel di bawah daftar sebagai umpan balik dan tombol hentinya.
+ * Kepala layarnya kini murni kendali ikon (permintaan pengguna, 2026-12-31): judul berikut ikon
+ * "Ke ayat" dan ikon layar penuh di sebelah **kiri** ikon Info — ketukan membuka layar khususnya
+ * masing-masing (isian nomor ayat, dan pengaturan mode layar penuh), bukan popup. Baris isian
+ * "Ayat/Ke ayat" dan tombol layar penuhnya dihapus dari badan layar karena itulah. Aksi per-ayat
+ * (salin, bagikan, favorit, tandai terakhir dibaca, bookmark, putar/hentikan murottal) dibuka
+ * dengan **menekan lama** kartu ayatnya; nomor ayat di luar kartu dihapus karena judul kartu sudah
+ * menyebutnya. Selama murottal mengalir, satu baris mini-player menempel di bawah daftar sebagai
+ * umpan balik dan tombol hentinya.
  *
  * Mencari ayat bukan lagi tugas layar ini — kotak carinya yang lama menyaring daftar dan membuat
  * tombol "Ke ayat"/bookmark mendarat di ayat yang salah sebelum diperbaiki. Pencarian kini
@@ -52,11 +57,12 @@ fun YasinScreen(go: (String) -> Unit = {}, vm: YasinViewModel = hiltViewModel())
     val surah = vm.surah
     val ctx = LocalContext.current
     val store = rememberStore()
-    // rememberSaveable: mode baca dan nomor yang sedang diketik tidak hilang saat diputar ulang.
-    // "Tetap menyala" kini preferensi global (Store.KEEP_ON, diatur di tab Pengaturan) — ia bertahan
-    // bahkan saat proses aplikasi mati, bukan sekadar selama rotasi.
+    // rememberSaveable: mode baca tidak hilang saat diputar ulang. Hasil layar "Mode layar penuh"
+    // datang lewat holder setelah kembali; isian nomor ayat yang dahulu dijaga di sini pindah ke
+    // layar "Ke ayat"-nya sendiri. "Tetap menyala" kini preferensi global (Store.KEEP_ON, diatur
+    // di tab Pengaturan) — ia bertahan bahkan saat proses aplikasi mati, bukan sekadar selama
+    // rotasi.
     var focus by rememberSaveable { mutableStateOf(false) }
-    var jump by rememberSaveable { mutableStateOf("") }
     val listState = rememberLazyListState()
     val keepOn by store.flow(Store.KEEP_ON, BawaanPreferensi.TETAP_MENYALA)
         .collectAsStateWithLifecycle(BawaanPreferensi.TETAP_MENYALA)
@@ -84,6 +90,19 @@ fun YasinScreen(go: (String) -> Unit = {}, vm: YasinViewModel = hiltViewModel())
         val idx = surah.verses.indexOfFirst { it.nomor == n }
         if (idx >= 0) listState.animateScrollToItem(idx)
         targetAyat = null
+    }
+    // Hasil layar "Ke ayat": layar kendali menaruh nomor ayatnya di holder; lompatnya (beserta
+    // penanda terakhir dibaca) tetap lewat satu fungsi bersama [lompatKe] — satu jalur lompatan,
+    // sama seperti ketika isian nomornya masih di layar ini.
+    LaunchedEffect(KeadaanYasin.lompatAyat) {
+        KeadaanYasin.lompatAyat?.let { lompatKe(it, tandai = true) }
+        KeadaanYasin.lompatAyat = null
+    }
+    // Hasil layar "Mode layar penuh": saklarnya diterapkan begitu layar ini muncul kembali.
+    LaunchedEffect(KeadaanLayarPenuh.permintaan) {
+        val minta = KeadaanLayarPenuh.permintaan
+        if (minta?.first == KeadaanLayarPenuh.YASIN) focus = minta.second
+        KeadaanLayarPenuh.permintaan = null
     }
 
     /**
@@ -113,6 +132,15 @@ fun YasinScreen(go: (String) -> Unit = {}, vm: YasinViewModel = hiltViewModel())
                     style = MaterialTheme.typography.titleLarge,
                     modifier = Modifier.weight(1f),
                 )
+                // Dua ikon kendali di kiri ikon Info (permintaan pengguna, 2026-12-31): keduanya
+                // membuka layar khususnya, bukan popup — isian nomor ayat di layar "Ke ayat",
+                // pengaturan tampilan di layar "Mode layar penuh".
+                IconButton(onClick = { go(Routes.keAyat(surah.ayatCount)) }) {
+                    Icon(Icons.Filled.Search, contentDescription = NamaLayar.KE_AYAT)
+                }
+                IconButton(onClick = { go(Routes.layarPenuh(KeadaanLayarPenuh.YASIN, focus)) }) {
+                    Icon(Icons.Filled.Fullscreen, contentDescription = NamaAntarmuka.LAYAR_PENUH)
+                }
                 if (atribusi.isNotBlank()) {
                     TombolInfo { go(Routes.keterangan("yasin")) }
                 }
@@ -132,21 +160,6 @@ fun YasinScreen(go: (String) -> Unit = {}, vm: YasinViewModel = hiltViewModel())
                     style = MaterialTheme.typography.labelMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
-            }
-            Row(
-                Modifier.fillMaxWidth().padding(top = 4.dp),
-                horizontalArrangement = Arrangement.spacedBy(8.dp),
-                verticalAlignment = Alignment.CenterVertically,
-            ) {
-                OutlinedTextField(jump, { jump = it.filter(Char::isDigit).take(2) },
-                    label = { Text("Ayat") }, singleLine = true,
-                    modifier = Modifier.weight(1f))
-                Button(onClick = { jump.toIntOrNull()?.let { lompatKe(it, tandai = true) } }) { Text("Ke ayat") }
-                // Tombol layar penuh berikon, menempel di kanan tombol "Ke ayat": kendali baca
-                // yang paling sering dipakai berada satu baris dengan lompatan ayat.
-                IconButton(onClick = { focus = true }) {
-                    Icon(Icons.Filled.Fullscreen, contentDescription = NamaAntarmuka.LAYAR_PENUH)
-                }
             }
         } else {
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.End) {

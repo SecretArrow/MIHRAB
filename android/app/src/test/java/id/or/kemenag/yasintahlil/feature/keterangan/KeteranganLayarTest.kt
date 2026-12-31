@@ -93,10 +93,12 @@ class KeteranganLayarTest {
         val k = layar("keterangan/KeteranganScreen.kt")
         assertTrue("KeteranganScreen tidak memakai ContentRepo lewat rememberRepo()",
             k.contains("rememberRepo()"))
-        // Parameternya hanya asal dan kembali — teks keterangan yang dikirim dari layar pembuka
-        // adalah salinan yang tak lagi terbarui saat bundelnya berubah.
+        // Parameternya hanya asal, navigator, dan kembali — teks keterangan yang dikirim dari layar
+        // pembuka adalah salinan yang tak lagi terbarui saat bundelnya berubah. [go] dipakai
+        // keterangan rincian sholat untuk membuka layar Sebelum sholat (permintaan pengguna,
+        // 2026-12-31).
         assertTrue("KeteranganScreen menerima teks dari layar pembuka, bukan membaca ulang sumbernya",
-            Regex("""fun\s+KeteranganScreen\s*\(\s*asal:\s*String,\s*kembali:\s*\(\)\s*->\s*Unit\s*\)""")
+            Regex("""fun\s+KeteranganScreen\s*\(\s*asal:\s*String,\s*go:\s*\(String\)\s*->\s*Unit,\s*kembali:\s*\(\)\s*->\s*Unit\s*\)""")
                 .containsMatchIn(k))
     }
 

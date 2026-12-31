@@ -42,22 +42,22 @@ class KeadaanLayarSaatDiputarTest {
         Triple("feature/dzikir/DzikirGroupScreen.kt", "fullscreen", "mode layar penuh kelompok gabung"),
         Triple("feature/dzikir/DzikirScreen.kt", "kueri", "kata kunci cari doa yang sedang diketik"),
         Triple("feature/sholat/SholatScreen.kt", "cara", "cara pengelompokan yang dipilih"),
-        Triple("feature/sholat/SholatDetailScreen.kt", "ringkas", "mode ringkas/pemula"),
         Triple("feature/sholat/SholatDetailScreen.kt", "selesai", "tanda sudah selesai"),
-        Triple("feature/sholat/SholatDetailScreen.kt", "syaratTerbuka", "daftar syarat yang dibuka"),
         Triple("feature/sholat/GhaibScreen.kt", "fullscreen", "mode layar penuh"),
         Triple("feature/sholat/JenazahScreen.kt", "fullscreen", "mode layar penuh"),
         Triple("feature/adzan/IqomahDoaScreen.kt", "fullscreen", "mode layar penuh"),
         // Chip "Teks besar" Tahlil (keadaan `jamaah`) dihapus (2026-10-16) — barisnya pun hilang
         // dari daftar ini; ukuran bacaan kini cukup dari Pengaturan dan layar penuh.
         Triple("feature/tahlil/TahlilScreen.kt", "fullscreen", "mode layar penuh"),
-        Triple("feature/tahlil/TahlilScreen.kt", "susun", "panel susunan tahlil"),
-        // Keadaan `jump` Tahlil (isian "Bagian") dihapus bersama kolom dan tombol "Ke bagian"-nya
-        // (2026-10-17) — barisnya pun hilang dari daftar ini; layar terbuka langsung pada penanda
-        // terakhir dibaca tanpa isian angka.
         Triple("feature/kiblat/KiblatScreen.kt", "fullscreen", "mode layar penuh"),
         Triple("feature/yasin/YasinScreen.kt", "focus", "mode baca fokus"),
-        Triple("feature/yasin/YasinScreen.kt", "jump", "nomor ayat yang sedang diketik"),
+        // Keadaan `jump` Yasin dan `ringkas`/`syaratTerbuka` rincian sholat kini hidup di tempat
+        // lain yang lebih awet daripada rememberSaveable: isian nomor ayat di layar "Ke ayat"
+        // (isianAyat-nya `isian` di bawah), mode panduan langkah di Store (dibaca reaktif), dan
+        // daftar syarat di layar Syarat & persiapan sholat (`syaratTerbuka` di bawah).
+        Triple("feature/yasin/KeAyatScreen.kt", "isian", "nomor ayat yang sedang diketik di layar Ke ayat"),
+        Triple("feature/sholat/SyaratSholatScreen.kt", "syaratTerbuka", "daftar syarat yang dibuka di layar syarat"),
+        Triple("feature/bacaan/LayarPenuhScreen.kt", "aktif", "saklar mode layar penuh yang sedang disetel"),
         // Kalkulator Zakat: jenis yang dipilih dan seluruh isian angkanya — mengetik ulang
         // harga emas hanya karena memutar layar adalah kehilangan yang tak dipulihkan sendiri.
         Triple("feature/zakat/ZakatScreen.kt", "jenis", "jenis zakat yang dipilih"),
@@ -67,14 +67,13 @@ class KeadaanLayarSaatDiputarTest {
         Triple("feature/zakat/ZakatScreen.kt", "inputEmas", "harga emas yang sedang diketik"),
         Triple("feature/zakat/ZakatScreen.kt", "inputGaji", "penghasilan yang sedang diketik"),
         Triple("feature/search/SearchScreen.kt", "q", "kata kunci yang sedang diketik"),
-        Triple("feature/tasbih/TasbihScreen.kt", "targetKustom", "angka target yang sedang diketik"),
-        Triple("feature/tasbih/TasbihScreen.kt", "dialogTerbuka", "dialog target lainnya sedang terbuka"),
-        // Tahlil Almarhum: dialog tambah catatan beserta seluruh isiannya — nama dan tanggal
-        // wafat diketik manual, kehilangannya hanya karena memutar layar tak dapat dipulihkan.
-        Triple("feature/almarhum/AlmarhumScreen.kt", "dialogTerbuka", "dialog tambah catatan almarhum sedang terbuka"),
-        Triple("feature/almarhum/AlmarhumScreen.kt", "namaBaru", "nama almarhum yang sedang diketik"),
-        Triple("feature/almarhum/AlmarhumScreen.kt", "tanggalBaru", "tanggal wafat yang sedang diketik"),
-        Triple("feature/almarhum/AlmarhumScreen.kt", "catatanBaru", "catatan almarhum yang sedang diketik"),
+        // Isian target kustom Tasbih kini di layarnya sendiri (2026-12-31).
+        Triple("feature/tasbih/TasbihScreen.kt", "konfirmasi", "konfirmasi kosongkan riwayat yang sedang terbuka"),
+        Triple("feature/tasbih/TasbihTargetScreen.kt", "targetKustom", "angka target yang sedang diketik di layar Target Tasbih"),
+        // Tahlil Almarhum: isian catatan kini di layarnya sendiri (2026-12-31).
+        Triple("feature/almarhum/AlmarhumTambahScreen.kt", "namaBaru", "nama almarhum yang sedang diketik"),
+        Triple("feature/almarhum/AlmarhumTambahScreen.kt", "tanggalBaru", "tanggal wafat yang sedang diketik"),
+        Triple("feature/almarhum/AlmarhumTambahScreen.kt", "catatanBaru", "catatan almarhum yang sedang diketik"),
         // Onboarding: halaman pengantar yang sedang terbuka — pengguna baru yang memutar
         // perangkat di tengah pengantar tidak dilempar ke halaman pertama.
         Triple("feature/onboarding/OnboardingScreen.kt", "halaman", "halaman pengantar yang sedang terbuka"),

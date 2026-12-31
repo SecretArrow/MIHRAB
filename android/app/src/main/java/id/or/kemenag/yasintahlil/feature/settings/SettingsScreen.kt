@@ -603,24 +603,25 @@ fun SettingsScreen(go: (String) -> Unit = {}) {
         }
         hapusTarget?.let { bagian ->
             val n = bagian.jumlah(ringkasan ?: RingkasanData())
-            AlertDialog(
-                onDismissRequest = { hapusTarget = null },
-                title = { Text("Hapus ${bagian.label.lowercase()}?") },
-                text = {
-                    Text("$n entri ${bagian.label.lowercase()} akan dihapus dari perangkat ini dan " +
-                            "tidak dapat dikembalikan. Bagian lain tidak tersentuh.")
-                },
-                confirmButton = {
-                    TextButton(onClick = {
+            // Konfirmasi hapus hidup INLINE di badan layar (permintaan pengguna, 2026-12-31:
+            // tanpa dialog) — kartu yang menanyakan ulang sebelum benar-benar menghapus.
+            KartuGrup {
+                Text("Hapus ${bagian.label.lowercase()}?", style = MaterialTheme.typography.titleSmall)
+                Text("$n entri ${bagian.label.lowercase()} akan dihapus dari perangkat ini dan " +
+                        "tidak dapat dikembalikan. Bagian lain tidak tersentuh.",
+                    style = MaterialTheme.typography.labelSmall)
+                Row(horizontalArrangement = Arrangement.spacedBy(8.dp),
+                    modifier = Modifier.padding(top = 8.dp)) {
+                    Button(onClick = {
                         hapusTarget = null
                         scope.launch {
                             bagian.hapus(userData)
                             ringkasanUlang++
                         }
                     }) { Text(NamaAntarmuka.HAPUS) }
-                },
-                dismissButton = { TextButton(onClick = { hapusTarget = null }) { Text(NamaAntarmuka.BATAL) } },
-            )
+                    OutlinedButton(onClick = { hapusTarget = null }) { Text(NamaAntarmuka.BATAL) }
+                }
+            }
         }
 
         // ---- Pembaruan konten -------------------------------------------------------------------

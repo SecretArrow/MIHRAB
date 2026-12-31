@@ -21,7 +21,9 @@ import id.or.kemenag.yasintahlil.core.sholat.TampilanSholatKhusus
 import id.or.kemenag.yasintahlil.core.util.JenisBacaan
 import id.or.kemenag.yasintahlil.core.util.NamaLayar
 import id.or.kemenag.yasintahlil.core.util.UkuranBacaan
+import androidx.compose.material.icons.filled.Fullscreen
 import id.or.kemenag.yasintahlil.navigation.FullscreenEffect
+import id.or.kemenag.yasintahlil.navigation.KeadaanLayarPenuh
 import id.or.kemenag.yasintahlil.navigation.Routes
 
 /**
@@ -109,6 +111,11 @@ fun GhaibScreen(go: (String) -> Unit = {}) {
             Text(TampilanSholatKhusus.judul(info.judul.ifBlank { NamaLayar.GHAIB }, info.takbir, info.tanpaRukuSujud),
                 style = MaterialTheme.typography.titleLarge,
                 modifier = Modifier.weight(1f))
+            // Ikon layar penuh di kiri ikon Info (permintaan pengguna, 2026-12-31): membuka layar
+            // "Mode layar penuh"-nya — chip yang dahulu menumpuk di badan layar dihapus.
+            IconButton(onClick = { go(Routes.layarPenuh(KeadaanLayarPenuh.GHAIB, fullscreen)) }) {
+                Icon(Icons.Filled.Fullscreen, contentDescription = NamaAntarmuka.LAYAR_PENUH_IMAM)
+            }
             TombolInfo { go(Routes.keterangan("ghaib")) }
         }
         // Hukum dan dalil tetap tampil ringkas di badan layar (keduanya dipaku penjaga atribusi
@@ -130,8 +137,11 @@ fun GhaibScreen(go: (String) -> Unit = {}) {
             FilterChip(gender == 1, { gender = 1 }, { Text("Wanita") })
             FilterChip(gender == 2, { gender = 2 }, { Text("Jamak") })
         }
-        BarisChip(Modifier.padding(vertical = 4.dp)) {
-            FilterChip(fullscreen, { fullscreen = !fullscreen }, { Text(NamaAntarmuka.LAYAR_PENUH_IMAM) })
+        // Hasil layar "Mode layar penuh": saklarnya diterapkan begitu layar ini muncul kembali.
+        LaunchedEffect(KeadaanLayarPenuh.permintaan) {
+            val minta = KeadaanLayarPenuh.permintaan
+            if (minta?.first == KeadaanLayarPenuh.GHAIB) fullscreen = minta.second
+            KeadaanLayarPenuh.permintaan = null
         }
         if (info.niat.isNotEmpty()) {
             BagianJudul("Niat")
