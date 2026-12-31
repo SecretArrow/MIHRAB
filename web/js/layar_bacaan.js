@@ -563,7 +563,9 @@ Layar.sholat = async (wadah) => {
   const daftar = await Konten.baca("sholat_daftar.json");
   kepalaLayar(wadah, "Sholat", { info: "sholat" });
   const kolom = kolomLayar(wadah);
-  if (daftar.panduan) kolom.appendChild(kartuKeterangan(`Sumber panduan: ${daftar.panduan}`));
+  // Kartu "Sumber panduan: Fasolatan…" dihapus (permintaan pengguna: *"ini ga perlu semacam
+  // Sumber panduan …, bikin penuh app saja"*) — pasangan Android sejak 1.36.0; isi layar langsung
+  // dimulai dengan daftar sholatnya. Atribusi sumber tetap terkumpul di layar Sumber Konten.
 
   bagianJudul("Sholat wajib", kolom);
   daftar.wajib.forEach((s) => {
@@ -656,12 +658,22 @@ const LANGKAH_RINGKAS = ["niat", "takbir", "fatihah", "surat_setelah_fatihah", "
 const MAZHAB_LABEL = { syafii: "Syafi'i", hanafi: "Hanafi", maliki: "Maliki", hambali: "Hambali" };
 
 Layar["sholat/:id"] = async (wadah, { id }) => {
-  const [daftar, bacaanB, syaratB] = await Promise.all([
-    Konten.baca("sholat_daftar.json"), Konten.baca("sholat_bacaan.json"), Konten.baca("sholat_syarat.json"),
+  // sholat_syarat.json tak dibaca di sini lagi — layar "Syarat & persiapan sholat"
+  // (Layar["syarat-sholat"]) yang membacanya; badan layar rincian kembali murni urutan langkahnya.
+  const [daftar, bacaanB] = await Promise.all([
+    Konten.baca("sholat_daftar.json"), Konten.baca("sholat_bacaan.json"),
   ]);
   const info = [...daftar.wajib, ...daftar.sunnah].find((s) => s.id === id);
   if (!info) { wadah.appendChild(kosong("Sholat tidak dikenal.")); return; }
-  kepalaLayar(wadah, info.nama, { info: `sholat:${id}` });
+  // Ikon mazhab di kiri ikon Info (permintaan pengguna 1.36.0: *"opsi Mazhab panduan tampilkan
+  // icon samping kiri ⓘ dan tampilkan dialog popup atau activity untuk pilihannya, defaultnya
+  // sudah diatur di settings aja"*) — membuka layar pilihan mazhabnya (Layar["mazhab"]),
+  // pasangan ikon Tune di kepala layar Android; bawaannya mengikuti nilai Pengaturan (kunci
+  // Simpanan "madhab" yang sama).
+  kepalaLayar(wadah, info.nama, {
+    info: `sholat:${id}`,
+    kendali: [tombolIkon("☰", "Mazhab panduan", () => Router.go("mazhab"))],
+  });
   const kolom = kolomLayar(wadah);
   const lencanaBaris = el("div", "chip");
   lencanaBaris.append(lencana(info.rakaat), lencana(info.waktu));
@@ -683,69 +695,31 @@ Layar["sholat/:id"] = async (wadah, { id }) => {
     kolom.appendChild(kotak);
   }
 
-  // Sebelum sholat: Wudhu & Kiblat
-  const barisSebelum = el("div", "chip");
-  barisSebelum.append(tombolTeks("Wudhu & Tayamum", () => Router.go("wudhu"), "tombol-teks outline"),
-    tombolTeks("Arah Kiblat", () => Router.go("kiblat"), "tombol-teks outline"));
-  kolom.appendChild(el("p", "kecil", "Sebelum sholat:"));
-  kolom.appendChild(barisSebelum);
+  // Materi "Sebelum sholat" (Wudhu & Tayamum, Arah Kiblat, Syarat & persiapan), chip
+  // Pemula/Ringkas, dan baris mazhab pindah dari badan layar (permintaan pengguna 1.36.0,
+  // pasangan perombakan Android): tautannya kini di keterangan ⓘ layar rincian, syarat &
+  // persiapan membuka layar "syarat-sholat" dari sana, dan mazhabnya layar "mazhab" dari ikon
+  // di kepala layar. Badan layar kembali murni urutan langkahnya — isinya maksimal.
 
-  // Syarat & persiapan (expand)
-  const det = document.createElement("details");
-  det.className = "sumber syarat-sholat";
-  const sum = document.createElement("summary");
-  sum.textContent = "Syarat & persiapan sholat";
-  det.appendChild(sum);
-  const tambahDaftar = (judul, daftarStr) => {
-    det.appendChild(el("h3", null, judul));
-    daftarStr.forEach((s) => det.appendChild(el("p", "bullet", "• " + s)));
-  };
-  tambahDaftar("Syarat wajib", syaratB.syarat_wajib || []);
-  tambahDaftar("Syarat sah", syaratB.syarat_sah || []);
-  tambahDaftar("Persiapan sebelum sholat", syaratB.persiapan || []);
-  if (syaratB.penutup_aurat) {
-    det.appendChild(el("h3", null, syaratB.penutup_aurat.judul || "Penutup aurat"));
-    det.appendChild(el("p", "bullet", "• Laki-laki: " + (syaratB.penutup_aurat.laki_laki || "")));
-    det.appendChild(el("p", "bullet", "• Perempuan: " + (syaratB.penutup_aurat.perempuan || "")));
-    if (syaratB.penutup_aurat.catatan) det.appendChild(el("p", "kecil", syaratB.penutup_aurat.catatan));
-  }
-  tambahDaftar("Kebersihan tempat sholat", syaratB.kebersihan_tempat || []);
-  if (syaratB.catatan_mazhab) det.appendChild(el("p", "kecil", syaratB.catatan_mazhab));
-  if (syaratB.catatan_verifikasi) det.appendChild(el("p", "kecil", "Catatan verifikasi: " + syaratB.catatan_verifikasi));
-  kolom.appendChild(det);
-
-  // Chip Pemula/Ringkas + mazhab
-  let ringkas = false;
-  const barisMode = el("div", "chip");
-  const cPemula = filterChip("Pemula", !ringkas, () => { ringkas = false; segarLangkah(); });
-  const cRingkas = filterChip("Ringkas", ringkas, () => { ringkas = true; segarLangkah(); });
-  barisMode.append(cPemula, cRingkas);
-  kolom.appendChild(barisMode);
-  const barisMazhab = el("div", "chip");
-  barisMazhab.appendChild(el("span", "kecil", `Mazhab panduan: ${MAZHAB_LABEL[Simpanan.get("madhab")] || "Syafi'i"} `));
-  Object.keys(MAZHAB_LABEL).forEach((m) => {
-    const c = filterChip(MAZHAB_LABEL[m], Simpanan.get("madhab") === m, () => {
-      Simpanan.set("madhab", m);
-      Router.segar();
-    });
-    barisMazhab.appendChild(c);
-  });
-  kolom.appendChild(barisMazhab);
+  // Mode panduan langkah — tersimpan persisten (kunci Simpanan "sholat_ringkas", satu rumah
+  // dengan Store.SHOLAT_RINGKAS Android): chip pemilihnya ada di layar keterangan ⓘ, dan
+  // pilihannya langsung berlaku di layar ini saat kembali.
+  const ringkas = Simpanan.get("sholat_ringkas") === true;
+  // Mazhab panduan ikut menyaring langkahnya (pasangan saringan Android: *"(it.mazhab == null ||
+  // it.mazhab == mazhab)"*) — mis. doa qunut Subuh hanya muncul untuk mazhab Syafi'i; inilah
+  // "pilihan mazhab menjadi acuan seluruh konten"-nya, bukan sekadar label.
+  const madhab = Simpanan.get("madhab");
 
   // Langkah — semua bacaan kecuali yang punya `sholat` scope lain (fatihah subuh-scope tetap).
   const daftarLangkah = bacaanB.bacaan.filter((b) => !b.sholat || b.sholat.includes(id));
   const wadahLangkah = el("div", "kolom-layar");
   kolom.appendChild(wadahLangkah);
-  const segarLangkah = () => {
-    wadahLangkah.textContent = "";
-    cPemula.classList.toggle("aktif", !ringkas);
-    cRingkas.classList.toggle("aktif", ringkas);
-    const langkah = ringkas
-      ? daftarLangkah.filter((b) => LANGKAH_RINGKAS.includes(b.id)) : daftarLangkah;
-    if (!langkah.length) {
-      wadahLangkah.appendChild(kosong("Bacaan langkah untuk sholat ini belum ada di bundel konten."));
-      return;
-    }
+  const langkah = daftarLangkah
+    .filter((b) => !b.mazhab || b.mazhab === madhab)
+    .filter((b) => !ringkas || LANGKAH_RINGKAS.includes(b.id));
+  if (!langkah.length) {
+    wadahLangkah.appendChild(kosong("Bacaan langkah untuk sholat ini belum ada di bundel konten."));
+  } else {
     langkah.forEach((b, i) => {
       const blok = el("div", "langkah");
       blok.appendChild(el("h3", null, `Langkah ${i + 1} — ${b.judul}`));
@@ -756,8 +730,7 @@ Layar["sholat/:id"] = async (wadah, { id }) => {
       if (b.catatan) blok.appendChild(el("p", "kecil", b.catatan));
       wadahLangkah.appendChild(blok);
     });
-  };
-  segarLangkah();
+  }
 
   // Tandai selesai (progres)
   const progresKey = `sholat:${id}`;

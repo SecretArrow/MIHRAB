@@ -439,6 +439,9 @@ body.layar-penuh main#layar { padding-bottom: 20px; }
 .menu-label { font-weight: 600; font-size: 0.95rem; }
 .menu-ket { font-size: 0.78rem; color: var(--teks-lembut); }
 .menu-panah { color: var(--teks-lembut); }
+/* Pilihan aktif layar kendali (mazhab) — pasangan Surface ber-border primary Android. */
+.menu-baris.aktif { border-color: var(--hijau); background: color-mix(in srgb, var(--hijau) 8%, var(--kartu)); }
+.menu-baris.aktif .menu-label { color: var(--hijau); }
 .kisi-ubin { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
 .ubin {
   display: flex; flex-direction: column; align-items: center; gap: 6px;
@@ -571,7 +574,6 @@ body.gelap .dialog-galat { color: #f2b3a9; }
 .posisi-deskripsi { margin: 8px 0 0; font-size: 0.78rem; color: var(--teks-lembut); }
 .langkah { display: flex; flex-direction: column; gap: 4px; }
 .langkah h3 { margin: 8px 0 0; color: var(--hijau-tua); }
-.syarat-sholat summary { cursor: pointer; font-weight: 600; color: var(--hijau); }
 
 /* Jadwal */
 .kartu-atur-jadwal .atur-baris { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 7px 0; flex-wrap: wrap; }
