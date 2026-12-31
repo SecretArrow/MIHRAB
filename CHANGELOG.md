@@ -5,10 +5,14 @@ Versi mengikuti [Semantic Versioning](https://semver.org/lang/id/).
 
 ## [Unreleased]
 
+## [1.37.0] - 2026-12-31
+
 ### Diubah
 
 - **Ikon "Ke ayat" kini tepat di kiri ikon Info dan membuka dialog isian nomor ayat** (permintaan pengguna, revisi 2026-12-31: *"'Ke ayat' ini buatkan icon saja samping kiri ⓘ nanti kalau di klik tampilkan dialog input no ayat yang dituju. samping kirinya lagi icon Layar Penuh"*): urutan kepala layar Surat Yasin menjadi **Layar penuh → Ke ayat → Info** — ikon layar penuh paling kiri, ikon Ke ayat (crosshair, menggantikan ikon cari yang tumpang-tindih dengan layar Pencarian) tepat di kiri ⓘ. Ketukan Ke ayat membuka **dialog isian nomor ayat**: papan angka dengan fokus otomatis, rentang sah 1–total (isian di luar rentang menampilkan galat tanpa menghapus yang diketik, tombol "Lompat" mati selama belum sah), keadaan bukaan dan isian bertahan saat perangkat diputar, dan lompatannya menandai posisi terakhir dibaca lalu menggulir lewat fungsi bersama yang sama dengan baris "Terakhir dibaca". Dialog ini satu-satunya pengecualian aturan tanpa-popup — diminta eksplisit pengguna — dan dijaga ketat `NavigasiAktivitasTest`; layar "Ke ayat" yang lama (rute, holder `KeadaanYasin`, dan berkasnya) dibongkar karena tak lagi dipakai.
 - **Cermin web mengikuti urutan ikon yang sama**: kepala layar Yasin versi web kini Layar penuh → Ke ayat → Info dengan dialog isian nomor ayat pasangannya (validasi langsung, Enter untuk lompat, ketukan lapisan gelap menutup); baris isian "Ayat + tombol Ke ayat + chip Layar penuh" yang menumpuk di badan layar dihapus.
+
+**Rilis otomatis** dari commit `7f325aefe35c3a084e2e0be3cda229ce557d482f`: seluruh pipeline push `main` (CI lint+unit+build, E2E emulator, workflow-lint) telah lulus sebelum versi dinaikkan. Versi dan changelog ditulis oleh `tools/naik_versi.py` melalui `.github/workflows/auto-release.yml`; catatan lengkap perubahan dihasilkan otomatis pada GitHub Release tag `v1.37.0`.
 
 ## [1.36.0] - 2026-12-31
 
