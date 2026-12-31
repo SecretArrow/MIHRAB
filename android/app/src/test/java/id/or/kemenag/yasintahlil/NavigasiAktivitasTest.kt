@@ -16,11 +16,15 @@ import java.io.File
  * kosakata proyek ini berarti **layar NavHost tersendiri** atau **halaman penuh** yang digambar
  * di atasnya — semuanya dengan tombol kembali. Yang dilarang pengguna adalah komponen popup-nya:
  * [androidx.compose.material3.AlertDialog], [androidx.compose.material3.ModalBottomSheet], dan
- * `Dialog(...)` apa pun. Uji ini menjaga agar tidak ada satu pun yang kembali lahir di `src/main`.
+ * `Dialog(...)` apa pun. Uji ini menjaga agar tidak ada satu pun yang kembali lahir di `src/main`
+ * — dengan **satu pengecualian yang diminta eksplisit pengguna** (revisi 2026-12-31: *"'Ke ayat'
+ * ini buatkan icon saja samping kiri ⓘ nanti kalau di klik tampilkan dialog input no ayat yang
+ * dituju"*): dialog isian nomor ayat Surat Yasin. Pengecualiannya dijaga ketat oleh
+ * [kendaliKepalaLayarYasinBerupaIkonDiKiriInfo] — satu dialog, satu isian, tanpa pembuka lain.
  *
  * Konfirmasi destruktif (hapus bagian data, kosongkan riwayat, kembalikan konten bawaan) kini
- * inline di badan layar; isian data (nomor ayat, target tasbih, catatan almarhum, nama suara)
- * dan pemilihan opsi (mazhab, susunan saya, mode layar penuh) membuka layarnya sendiri.
+ * inline di badan layar; isian data (target tasbih, catatan almarhum, nama suara) dan pemilihan
+ * opsi (mazhab, susunan saya, mode layar penuh) membuka layarnya sendiri.
  */
 class NavigasiAktivitasTest {
 
@@ -33,44 +37,56 @@ class NavigasiAktivitasTest {
     @Test
     fun tidakAdaDialogAtauBottomSheetDiKodeAplikasi() {
         val pelanggar = mutableListOf<String>()
+        // Pengecualian tunggal (permintaan pengguna, revisi 2026-12-31): dialog isian nomor
+        // ayat Surat Yasin — hanya `AlertDialog`-nya yang dikecualikan, bukan berkasnya.
+        val pengecualian = "YasinScreen.kt"
         berkasMain().forEach { f ->
             val k = kode(f)
             listOf(
-                "AlertDialog(",
                 "ModalBottomSheet(",
                 "BottomSheetDialog(",
-                "Dialog(",
                 "android.app.Dialog",
                 "DialogFragment",
             ).forEach { tanda ->
                 if (k.contains(tanda)) pelanggar += "${f.name}: $tanda"
             }
+            // `Dialog(` polos (compose/ui.window) — batas katanya menutup kemunculan di dalam
+            // `AlertDialog(` milik pengecualian di atas.
+            if (Regex("(?<!Alert)\\bDialog\\(").containsMatchIn(k)) pelanggar += "${f.name}: Dialog("
+            if (f.name != pengecualian && k.contains("AlertDialog(")) pelanggar += "${f.name}: AlertDialog("
         }
-        assertTrue("komponen popup kembali dipakai — seluruh interaksi harus membuka layar/halaman: $pelanggar",
+        assertTrue("komponen popup kembali dipakai — seluruh interaksi selain dialog isian ayat " +
+                "harus membuka layar/halaman: $pelanggar",
             pelanggar.isEmpty())
     }
 
     /**
      * Kendali tambahan di kepala layar konten berupa **ikon di kiri ikon Info** (permintaan
-     * pengguna, 2026-12-31: *"beri icon disamping kiri icon ⓘ"*). Susunan kepala layar Yasin —
-     * satu-satunya layar dengan dua kendali tambahan — dijaga urutannya: ikon "Ke ayat" dan ikon
-     * layar penuh sebelum `TombolInfo`, dan isian nomor ayatnya tidak kembali menumpuk di badan
-     * layar karena rumahnya layar "Ke ayat".
+     * pengguna, 2026-12-31; revisi hari yang sama: *"'Ke ayat' ini buatkan icon saja samping kiri ⓘ
+     * … samping kirinya lagi icon Layar Penuh"*). Susunan kepala layar Yasin — satu-satunya layar
+     * dengan dua kendali tambahan — dijaga urutannya: ikon layar penuh paling kiri, ikon "Ke ayat"
+     * tepat di kiri `TombolInfo`. Ketukan "Ke ayat" membuka **dialog isian nomor ayatnya** —
+     * satu-satunya dialog di aplikasi: keadaan bukaannya terjaga, isian angkanya terjaga, dan
+     * lompatannya lewat fungsi bersama yang sama dengan baris "Terakhir dibaca".
      */
     @Test
     fun kendaliKepalaLayarYasinBerupaIkonDiKiriInfo() {
         val yasin = kode(File(
             KodeSumber.root(),
             "src/main/java/id/or/kemenag/yasintahlil/feature/yasin/YasinScreen.kt"))
-        val keAyat = yasin.indexOf("Routes.keAyat(")
         val layarPenuh = yasin.indexOf("Routes.layarPenuh(")
+        val keAyat = yasin.indexOf("contentDescription = NamaLayar.KE_AYAT")
         val info = yasin.indexOf("TombolInfo")
-        assertTrue("ikon Ke ayat hilang dari kepala layar Yasin", keAyat >= 0)
         assertTrue("ikon layar penuh hilang dari kepala layar Yasin", layarPenuh >= 0)
-        assertTrue("urutan kepala layar Yasin bukan Ke ayat → Layar penuh → Info",
-            keAyat < layarPenuh && layarPenuh < info)
-        assertFalse("isian nomor ayat kembali menumpuk di badan layar Yasin",
-            yasin.contains("OutlinedTextField"))
+        assertTrue("ikon Ke ayat hilang dari kepala layar Yasin", keAyat >= 0)
+        assertTrue("urutan kepala layar Yasin bukan Layar penuh → Ke ayat → Info",
+            layarPenuh < keAyat && keAyat < info)
+        assertTrue("dialog isian nomor ayat hilang dari layar Yasin",
+            yasin.contains("AlertDialog(") && yasin.contains("if (bukaIsianAyat)"))
+        assertTrue("isian dialognya bukan papan angka",
+            yasin.contains("KeyboardType.Number"))
+        assertTrue("lompatan dialog tidak menandai terakhir dibaca lewat fungsi bersama",
+            yasin.contains("lompatKe(it, tandai = true)"))
     }
 
     /**
@@ -124,15 +140,16 @@ class NavigasiAktivitasTest {
     }
 
     /**
-     * Hasil layar kendali dibawa holder lintas-layar, bukan lewat argumen rute ke layar yang ada
-     * di bawah tumpukan — dan setiap penerima mengabaikan permintaan yang bukan miliknya.
+     * Hasil layar kendali "Mode layar penuh" dibawa holder lintas-layar, bukan lewat argumen
+     * rute ke layar yang ada di bawah tumpukan — dan setiap penerima mengabaikan permintaan yang
+     * bukan miliknya. (Hasil dialog isian nomor ayat tidak butuh holder: dialognya hidup di
+     * layar Yasin itu sendiri, jadi lompatannya langsung.)
      */
     @Test
     fun hasilLayarKendaliDibawaHolderLintasLayar() {
         val holder = kode(File(
             KodeSumber.root(),
             "src/main/java/id/or/kemenag/yasintahlil/navigation/KeadaanLintasLayar.kt"))
-        assertTrue("holder lompatan ayat hilang", holder.contains("object KeadaanYasin"))
         assertTrue("holder layar penuh kehilangan kunci tujuannya",
             listOf("YASIN", "TAHLIL", "DZIKIR_GRUP", "DZIKIR_BACAAN", "GHAIB", "JENAZAH", "IQOMAH", "KIBLAT")
                 .all { holder.contains("const val $it =") })

@@ -426,10 +426,79 @@ const Murottal = {
   },
 };
 
+/* Dialog isian nomor ayat — pasangan AlertDialog layar Yasin Android (revisi 2026-12-31:
+   "kalau di klik tampilkan dialog input no ayat yang dituju"). Isian di luar rentang
+   menampilkan galatnya tanpa menghapus yang sudah diketik, tombol "Lompat" mati selama isian
+   belum sah; lompatannya menandai posisi terakhir dibaca lewat gulirKeAyat(n, true) — jalur
+   yang sama dengan baris "Terakhir dibaca". */
+function dialogKeAyat(total, lompat) {
+  const lapis = el("div", "dialog-lapis");
+  const kotak = el("div", "dialog-kotak");
+  kotak.setAttribute("role", "dialog");
+  kotak.setAttribute("aria-modal", "true");
+  kotak.setAttribute("aria-label", "Ke ayat");
+  const tutup = () => lapis.remove();
+  kotak.appendChild(el("p", "lembar-judul", "Ke ayat"));
+  kotak.appendChild(el("p", "kecil",
+    `Lompat ke nomor ayat tertentu pada Surat Yasin (1–${total}). Ayat yang dituju ditandai ` +
+    "sebagai posisi terakhir dibaca Anda."));
+  const isian = el("input");
+  isian.type = "number";
+  isian.inputMode = "numeric";
+  isian.min = 1;
+  isian.max = total;
+  isian.placeholder = "Nomor ayat";
+  isian.className = "isian-ayat isian-dialog";
+  const ket = el("p", "kecil dialog-ket", `1–${total}`);
+  const barisTombol = el("div", "dialog-tombol");
+  const sah = () => {
+    const n = parseInt(isian.value, 10);
+    return Number.isInteger(n) && n >= 1 && n <= total;
+  };
+  const tombolLompat = tombolTeks("Lompat", () => {
+    if (!sah()) return;
+    tutup();
+    lompat(parseInt(isian.value, 10));
+  });
+  tombolLompat.disabled = true;
+  const tombolBatal = tombolTeks("Batal", tutup, "tombol-teks outline");
+  barisTombol.append(tombolBatal, tombolLompat);
+  isian.addEventListener("input", () => {
+    const n = parseInt(isian.value, 10);
+    const salah = isian.value !== "" && !sah();
+    ket.textContent = salah ? `Nomor ayat 1–${total}` : `1–${total}`;
+    ket.classList.toggle("dialog-galat", salah);
+    tombolLompat.disabled = !sah();
+  });
+  isian.addEventListener("keydown", (e) => {
+    if (e.key === "Enter" && sah()) tombolLompat.click();
+  });
+  kotak.append(isian, ket, barisTombol);
+  lapis.appendChild(kotak);
+  // Ketukan pada lapisan gelapnya (di luar kotak) menutup dialog — sama dengan
+  // onDismissRequest pada pasangan Android-nya.
+  lapis.addEventListener("click", (e) => { if (e.target === lapis) tutup(); });
+  document.body.appendChild(lapis);
+  isian.focus();
+}
+
 Layar.yasin = async (wadah) => {
   const y = await Konten.baca("yasin_full.json");
   DataPengguna.pushKegiatan("yasin_buka");
-  kepalaLayar(wadah, `Surat Yasin — ${y.ayat_count} ayat`, { info: "yasin" });
+  // Kendali ikon di kepala layar — pasangan Android (revisi 2026-12-31): "Layar penuh" paling
+  // kiri, ikon "Ke ayat" tepat di kiri ikon Info. Ketukan "Ke ayat" membuka dialog isian nomor
+  // ayatnya (dialogKeAyat di bawah) — baris isian yang dahulu menumpuk di badan layar dihapus
+  // karena itulah. Ketukan "Layar penuh" menyalakan mode layar penuh bacaan yang sama.
+  kepalaLayar(wadah, `Surat Yasin — ${y.ayat_count} ayat`, {
+    info: "yasin",
+    kendali: [
+      tombolIkon("⛶", "Layar penuh", () => {
+        layarPenuh(!document.body.classList.contains("layar-penuh"));
+        Router.segar();
+      }),
+      tombolIkon("◎", "Ke ayat", () => dialogKeAyat(y.ayat_count, (n) => gulirKeAyat(n, true))),
+    ],
+  });
   const kolom = kolomLayar(wadah);
 
   const mark = parseInt(Simpanan.get("last")?.replace("yasin:", "") || "0", 10) || null;
@@ -440,25 +509,6 @@ Layar.yasin = async (wadah) => {
   } else {
     kolom.appendChild(el("p", "kecil", "Terakhir dibaca: belum ada"));
   }
-
-  // Baris lompat + layar penuh
-  const barisLompat = el("div", "baris-lompat");
-  const isian = el("input");
-  isian.type = "number";
-  isian.placeholder = "Ayat";
-  isian.min = 1;
-  isian.max = y.ayat_count;
-  isian.className = "isian-ayat";
-  const keAyat = () => {
-    const n = parseInt(isian.value, 10);
-    if (n >= 1 && n <= y.ayat_count) { gulirKeAyat(n, true); }
-  };
-  barisLompat.append(isian, tombolTeks("Ke ayat", keAyat),
-    filterChip("Layar penuh", false, (e) => {
-      layarPenuh(!document.body.classList.contains("layar-penuh"));
-      e.target.classList.toggle("aktif");
-    }));
-  kolom.appendChild(barisLompat);
 
   // Mini player murottal (sticky)
   const mini = el("div", "mini-player", "Murottal: Alafasy — ketuk ayat di bawah untuk memutar");

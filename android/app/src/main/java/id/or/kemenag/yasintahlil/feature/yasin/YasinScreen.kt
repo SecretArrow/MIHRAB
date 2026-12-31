@@ -12,13 +12,17 @@ import androidx.compose.material.icons.filled.BookmarkAdded
 import androidx.compose.material.icons.filled.BookmarkBorder
 import androidx.compose.material.icons.filled.Fullscreen
 import androidx.compose.material.icons.filled.FullscreenExit
-import androidx.compose.material.icons.filled.Search
+import androidx.compose.material.icons.filled.MyLocation
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -31,7 +35,6 @@ import id.or.kemenag.yasintahlil.core.util.JenisBacaan
 import id.or.kemenag.yasintahlil.core.util.NamaLayar
 import id.or.kemenag.yasintahlil.core.util.UkuranBacaan
 import id.or.kemenag.yasintahlil.navigation.FullscreenEffect
-import id.or.kemenag.yasintahlil.navigation.KeadaanYasin
 import id.or.kemenag.yasintahlil.navigation.KeadaanLayarPenuh
 import id.or.kemenag.yasintahlil.navigation.Routes
 
@@ -39,13 +42,16 @@ import id.or.kemenag.yasintahlil.navigation.Routes
  * Surat Yā-Sīn.
  *
  * Kepala layarnya kini murni kendali ikon (permintaan pengguna, 2026-12-31): judul berikut ikon
- * "Ke ayat" dan ikon layar penuh di sebelah **kiri** ikon Info — ketukan membuka layar khususnya
- * masing-masing (isian nomor ayat, dan pengaturan mode layar penuh), bukan popup. Baris isian
- * "Ayat/Ke ayat" dan tombol layar penuhnya dihapus dari badan layar karena itulah. Aksi per-ayat
- * (salin, bagikan, favorit, tandai terakhir dibaca, bookmark, putar/hentikan murottal) dibuka
- * dengan **menekan lama** kartu ayatnya; nomor ayat di luar kartu dihapus karena judul kartu sudah
- * menyebutnya. Selama murottal mengalir, satu baris mini-player menempel di bawah daftar sebagai
- * umpan balik dan tombol hentinya.
+ * "Layar penuh", lalu ikon "Ke ayat" **tepat di kiri** ikon Info — urutan **Layar penuh → Ke ayat
+ * → Info** sesuai revisi pengguna hari yang sama (*"'Ke ayat' ini buatkan icon saja samping kiri ⓘ
+ * … samping kirinya lagi icon Layar Penuh"*). Ketukan "Ke ayat" membuka **dialog isian nomor
+ * ayat** — satu-satunya dialog di aplikasi, diminta eksplisit pengguna (*"kalau di klik tampilkan
+ * dialog input no ayat yang dituju"*) — dan ketukan "Layar penuh" tetap membuka layar "Mode layar
+ * penuh"-nya. Baris isian "Ayat/Ke ayat" dan tombol layar penuhnya dihapus dari badan layar karena
+ * itulah. Aksi per-ayat (salin, bagikan, favorit, tandai terakhir dibaca, bookmark,
+ * putar/hentikan murottal) dibuka dengan **menekan lama** kartu ayatnya; nomor ayat di luar kartu
+ * dihapus karena judul kartu sudah menyebutnya. Selama murottal mengalir, satu baris mini-player
+ * menempel di bawah daftar sebagai umpan balik dan tombol hentinya.
  *
  * Mencari ayat bukan lagi tugas layar ini — kotak carinya yang lama menyaring daftar dan membuat
  * tombol "Ke ayat"/bookmark mendarat di ayat yang salah sebelum diperbaiki. Pencarian kini
@@ -58,11 +64,18 @@ fun YasinScreen(go: (String) -> Unit = {}, vm: YasinViewModel = hiltViewModel())
     val ctx = LocalContext.current
     val store = rememberStore()
     // rememberSaveable: mode baca tidak hilang saat diputar ulang. Hasil layar "Mode layar penuh"
-    // datang lewat holder setelah kembali; isian nomor ayat yang dahulu dijaga di sini pindah ke
-    // layar "Ke ayat"-nya sendiri. "Tetap menyala" kini preferensi global (Store.KEEP_ON, diatur
+    // datang lewat holder setelah kembali; isian nomor ayat kini hidup di dialog "Ke ayat"
+    // (dua keadaannya di atas). "Tetap menyala" kini preferensi global (Store.KEEP_ON, diatur
     // di tab Pengaturan) — ia bertahan bahkan saat proses aplikasi mati, bukan sekadar selama
     // rotasi.
     var focus by rememberSaveable { mutableStateOf(false) }
+    // Dialog isian nomor ayat (permintaan pengguna, revisi 2026-12-31): ketukan ikon "Ke ayat"
+    // membuka dialognya, bukan layar terpisah. Dua keadaannya diingat — dialog yang sedang
+    // terbuka beserta angkanya tidak lenyap saat perangkat diputar (aturan
+    // `KeadaanLayarSaatDiputarTest`); isian barunya selalu kosong agar tiap bukaan dimulai
+    // bersih, sama seperti layar isian yang dahulu dibuka segar tiap ketukan.
+    var bukaIsianAyat by rememberSaveable { mutableStateOf(false) }
+    var isianAyat by rememberSaveable { mutableStateOf("") }
     val listState = rememberLazyListState()
     val keepOn by store.flow(Store.KEEP_ON, BawaanPreferensi.TETAP_MENYALA)
         .collectAsStateWithLifecycle(BawaanPreferensi.TETAP_MENYALA)
@@ -102,14 +115,6 @@ fun YasinScreen(go: (String) -> Unit = {}, vm: YasinViewModel = hiltViewModel())
         targetAyat = n
     }
 
-    // Hasil layar "Ke ayat": layar kendali menaruh nomor ayatnya di holder; lompatnya (beserta
-    // penanda terakhir dibaca) tetap lewat satu fungsi bersama [lompatKe] — satu jalur lompatan,
-    // sama seperti ketika isian nomornya masih di layar ini. Efeknya berada SETELAH [lompatKe]
-    // dideklarasikan: fungsi lokal hanya dapat dirujuk oleh kode di bawah deklarasinya.
-    LaunchedEffect(KeadaanYasin.lompatAyat) {
-        KeadaanYasin.lompatAyat?.let { lompatKe(it, tandai = true) }
-        KeadaanYasin.lompatAyat = null
-    }
     // Hasil layar "Mode layar penuh": saklarnya diterapkan begitu layar ini muncul kembali.
     LaunchedEffect(KeadaanLayarPenuh.permintaan) {
         val minta = KeadaanLayarPenuh.permintaan
@@ -134,14 +139,15 @@ fun YasinScreen(go: (String) -> Unit = {}, vm: YasinViewModel = hiltViewModel())
                     style = MaterialTheme.typography.titleLarge,
                     modifier = Modifier.weight(1f),
                 )
-                // Dua ikon kendali di kiri ikon Info (permintaan pengguna, 2026-12-31): keduanya
-                // membuka layar khususnya, bukan popup — isian nomor ayat di layar "Ke ayat",
-                // pengaturan tampilan di layar "Mode layar penuh".
-                IconButton(onClick = { go(Routes.keAyat(surah.ayatCount)) }) {
-                    Icon(Icons.Filled.Search, contentDescription = NamaLayar.KE_AYAT)
-                }
+                // Urutan kendali di kiri ikon Info (revisi pengguna 2026-12-31): "Layar penuh"
+                // paling kiri, lalu "Ke ayat" tepat di kiri Info. Ketukan "Layar penuh" membuka
+                // layar "Mode layar penuh"-nya; ketukan "Ke ayat" membuka dialog isian nomor
+                // ayatnya di bawah — isian barunya selalu kosong.
                 IconButton(onClick = { go(Routes.layarPenuh(KeadaanLayarPenuh.YASIN, focus)) }) {
                     Icon(Icons.Filled.Fullscreen, contentDescription = NamaAntarmuka.LAYAR_PENUH)
+                }
+                IconButton(onClick = { isianAyat = ""; bukaIsianAyat = true }) {
+                    Icon(Icons.Filled.MyLocation, contentDescription = NamaLayar.KE_AYAT)
                 }
                 if (atribusi.isNotBlank()) {
                     TombolInfo { go(Routes.keterangan("yasin")) }
@@ -249,5 +255,70 @@ fun YasinScreen(go: (String) -> Unit = {}, vm: YasinViewModel = hiltViewModel())
                 }
             }
         }
+    }
+
+    // Dialog isian nomor ayat (permintaan pengguna, revisi 2026-12-31: "kalau di klik tampilkan
+    // dialog input no ayat yang dituju") — satu-satunya dialog di aplikasi, pengecualian eksplisit
+    // aturan tanpa-popup yang dijaga `NavigasiAktivitasTest`. Lompatannya (beserta penanda
+    // terakhir dibaca) lewat satu fungsi bersama [lompatKe] yang sama dengan baris "Terakhir
+    // dibaca": satu jalur lompatan. Keadaan bukaan dan isian bertahan saat perangkat diputar
+    // (keduanya rememberSaveable), dan isian di luar rentang menampilkan galatnya tanpa menghapus
+    // apa yang sudah diketik.
+    if (bukaIsianAyat) {
+        val angka = isianAyat.toIntOrNull()
+        val sah = angka != null && angka in 1..surah.ayatCount
+        val galat = angka != null && !sah
+        val fokusIsian = remember { FocusRequester() }
+        AlertDialog(
+            onDismissRequest = { bukaIsianAyat = false },
+            title = { Text(NamaLayar.KE_AYAT) },
+            text = {
+                Column {
+                    Text(
+                        "Lompat ke nomor ayat tertentu pada Surat Yasin. Ayat yang dituju " +
+                            "ditandai sebagai posisi terakhir dibaca Anda.",
+                        style = MaterialTheme.typography.bodyMedium,
+                    )
+                    OutlinedTextField(
+                        isianAyat,
+                        { isianAyat = it.filter(Char::isDigit).take(3) },
+                        label = { Text("Nomor ayat") },
+                        supportingText = {
+                            Text(
+                                when {
+                                    galat -> "Nomor ayat 1–${surah.ayatCount}"
+                                    surah.ayatCount <= 0 -> "Surat belum tersedia"
+                                    else -> "1–${surah.ayatCount}"
+                                },
+                                color = if (galat) MaterialTheme.colorScheme.error
+                                else MaterialTheme.colorScheme.onSurfaceVariant,
+                            )
+                        },
+                        isError = galat,
+                        singleLine = true,
+                        keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
+                        modifier = Modifier.fillMaxWidth().focusRequester(fokusIsian),
+                    )
+                }
+            },
+            confirmButton = {
+                // Di luar rentang yang sah, ketukan "Lompat" dimatikan — isian salah tetap di
+                // dialog supaya dapat langsung diperbaiki, bukan memulai dari awal. Lompatannya
+                // lewat fungsi bersama yang sama: ayatnya digulir dan ditandai terakhir dibaca.
+                TextButton(
+                    onClick = {
+                        angka?.let { lompatKe(it, tandai = true) }
+                        bukaIsianAyat = false
+                    },
+                    enabled = sah,
+                ) { Text("Lompat") }
+            },
+            dismissButton = {
+                TextButton(onClick = { bukaIsianAyat = false }) { Text("Batal") }
+            },
+        )
+        // Isian langsung siap ketik: papan angka terbuka begitu dialog muncul, tanpa ketukan
+        // tambahan pada bidangnya.
+        LaunchedEffect(Unit) { fokusIsian.requestFocus() }
     }
 }

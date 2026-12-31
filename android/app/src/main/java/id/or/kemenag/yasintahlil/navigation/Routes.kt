@@ -52,15 +52,13 @@ object Routes {
 
     // ---- Layar kendali (dibuka dari kepala layar konten; permintaan pengguna 2026-12-31) --------
     //
-    // Semua interaksi tambahan membuka **layar khusus**, bukan dialog/popup. Layar-layar di
-    // bawah butuh konteks layar pembukanya (argumen rute atau layar penerima hasilnya), karena
-    // itu sengaja **bukan** anggota [LANGSUNG] — ketukan notifikasi tidak pernah dituju ke sana.
-
-    /** Layar "Ke ayat": isian nomor ayat untuk lompat di Surat Yasin. Argumen: total ayat. */
-    const val KE_AYAT = "yasin/ke_ayat"
-
-    /** Rute layar Ke ayat untuk Surat Yasin dengan [total] ayat — pemvalidasi isian layarnya. */
-    fun keAyat(total: Int): String = "$KE_AYAT/$total"
+    // Interaksi tambahan membuka **layar khusus**, bukan dialog/popup — dengan SATU pengecualian
+    // yang diminta eksplisit pengguna (revisi 2026-12-31: *"'Ke ayat' ini buatkan icon saja samping
+    // kiri ⓘ nanti kalau di klik tampilkan dialog input no ayat yang dituju"*): isian nomor ayat
+    // Surat Yasin berupa dialog langsung di layar Yasin itu sendiri, sehingga tak ada lagi rute
+    // atau holder lompatannya. Layar-layar di bawah butuh konteks layar pembukanya (argumen rute
+    // atau layar penerima hasilnya), karena itu sengaja **bukan** anggota [LANGSUNG] — ketukan
+    // notifikasi tidak pernah dituju ke sana.
 
     /**
      * Layar "Mode layar penuh" untuk semua layar bacaan: saklar + penjelasan efeknya.

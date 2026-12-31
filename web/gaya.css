@@ -539,6 +539,21 @@ body.layar-penuh main#layar { padding-bottom: 20px; }
   width: 90px; padding: 8px 10px; border: 1px solid var(--garis); border-radius: 10px;
   font: inherit; background: var(--kartu); color: var(--teks);
 }
+/* Dialog isian nomor ayat — pasangan AlertDialog layar Yasin Android (2026-12-31). */
+.dialog-lapis {
+  position: fixed; inset: 0; background: rgba(0,0,0,0.35); z-index: 95;
+  display: flex; align-items: center; justify-content: center; padding: 20px;
+}
+.dialog-kotak {
+  background: var(--kartu); color: var(--teks);
+  border-radius: 20px; padding: 18px; width: min(92vw, 420px);
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.25);
+}
+.isian-dialog { width: 100%; margin-top: 12px; }
+.dialog-ket { margin-top: 6px; }
+.dialog-galat { color: #8c2b1d; font-weight: 600; }
+body.gelap .dialog-galat { color: #f2b3a9; }
+.dialog-tombol { display: flex; justify-content: flex-end; gap: 8px; margin-top: 14px; }
 .isian-cari { flex: 1; padding: 10px 12px; border: 1px solid var(--garis); border-radius: 12px; font: inherit; background: var(--kartu); color: var(--teks); }
 .mini-player {
   position: sticky; top: 8px; display: flex; align-items: center; gap: 8px;

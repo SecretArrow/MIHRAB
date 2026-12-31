@@ -51,11 +51,14 @@ class KeadaanLayarSaatDiputarTest {
         Triple("feature/tahlil/TahlilScreen.kt", "fullscreen", "mode layar penuh"),
         Triple("feature/kiblat/KiblatScreen.kt", "fullscreen", "mode layar penuh"),
         Triple("feature/yasin/YasinScreen.kt", "focus", "mode baca fokus"),
-        // Keadaan `jump` Yasin dan `ringkas`/`syaratTerbuka` rincian sholat kini hidup di tempat
-        // lain yang lebih awet daripada rememberSaveable: isian nomor ayat di layar "Ke ayat"
-        // (isianAyat-nya `isian` di bawah), mode panduan langkah di Store (dibaca reaktif), dan
-        // daftar syarat di layar Syarat & persiapan sholat (`syaratTerbuka` di bawah).
-        Triple("feature/yasin/KeAyatScreen.kt", "isian", "nomor ayat yang sedang diketik di layar Ke ayat"),
+        // Keadaan `jump` Yasin, `ringkas`/`syaratTerbuka` rincian sholat, dan isian nomor ayat
+        // kini hidup di tempat lain — lebih awet daripada rememberSaveable biasa atau pindah
+        // rumah: mode panduan langkah di Store (dibaca reaktif), daftar syarat di layar Syarat
+        // & persiapan sholat (`syaratTerbuka` di bawah), dan isian nomor ayat kini dialog di
+        // layar Yasin itu sendiri (revisi 2026-12-31 — dialognya beserta isian angkanya
+        // dijaga dua baris di bawah).
+        Triple("feature/yasin/YasinScreen.kt", "bukaIsianAyat", "dialog isian nomor ayat yang sedang terbuka"),
+        Triple("feature/yasin/YasinScreen.kt", "isianAyat", "nomor ayat yang sedang diketik di dialog Ke ayat"),
         Triple("feature/sholat/SyaratSholatScreen.kt", "syaratTerbuka", "daftar syarat yang dibuka di layar syarat"),
         Triple("feature/bacaan/LayarPenuhScreen.kt", "aktif", "saklar mode layar penuh yang sedang disetel"),
         // Kalkulator Zakat: jenis yang dipilih dan seluruh isian angkanya — mengetik ulang

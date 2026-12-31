@@ -78,7 +78,6 @@ import id.or.kemenag.yasintahlil.feature.tasbih.TasbihScreen
 import id.or.kemenag.yasintahlil.feature.tasbih.TasbihTargetScreen
 import id.or.kemenag.yasintahlil.feature.tentang.TentangScreen
 import id.or.kemenag.yasintahlil.feature.sumber.SumberScreen
-import id.or.kemenag.yasintahlil.feature.yasin.KeAyatScreen
 import id.or.kemenag.yasintahlil.feature.yasin.YasinScreen
 import id.or.kemenag.yasintahlil.feature.zakat.ZakatScreen
 import kotlinx.coroutines.launch
@@ -141,18 +140,9 @@ fun AppNav(pendingRoute: String? = null, onRouteConsumed: () -> Unit = {}) {
                 composable(Routes.ALAT) { AlatScreen { nav.navigate(it) } }
                 composable(Routes.SETTINGS) { SettingsScreen { nav.navigate(it) } }
                 composable(Routes.YASIN) { YasinScreen(go = { nav.navigate(it) }) }
-                // Layar kendali "Ke ayat" (permintaan pengguna 2026-12-31): isian nomor ayatnya
-                // halaman sendiri, bukan baris isian di badan layar Yasin. Hasilnya dibawa holder
-                // `KeadaanYasin` kembali ke layar Yasin di bawahnya.
-                composable(
-                    "${Routes.KE_AYAT}/{total}",
-                    arguments = listOf(navArgument("total") { type = NavType.IntType }),
-                ) {
-                    KeAyatScreen(
-                        total = it.arguments?.getInt("total") ?: 0,
-                        kembali = { nav.popBackStack() },
-                    )
-                }
+                // Isian nomor ayat Surat Yasin berupa dialog langsung di layarnya (permintaan
+                // pengguna, revisi 2026-12-31) — bukan lagi layar "Ke ayat" terpisah, sehingga
+                // rute dan holder lompatannya dibongkar.
                 // Layar "Mode layar penuh" — satu layar untuk semua layar bacaan: tujuannya dan
                 // keadaan awalnya oper argumen rute; pilihannya dibawa holder kembali ke layar
                 // pembukanya. Pengganti chip/tombol layar penuh yang dahulu menumpuk di badan layar.

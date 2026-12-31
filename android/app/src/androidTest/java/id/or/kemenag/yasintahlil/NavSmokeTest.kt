@@ -138,9 +138,9 @@ class NavSmokeTest {
         lewatiPengantar()
         rule.onNodeWithText(NamaLayar.IBADAH).performClick()
         rule.onNodeWithText(NamaLayar.YASIN).performClick()
-        // Penanda khas layar Yasin: ikon "Ke ayat" di kepala layar (isian nomornya kini layar
-        // tersendiri — permintaan pengguna 2026-12-31), sehingga yang dicari label
-        // aksesibilitasnya, bukan teks tombol.
+        // Penanda khas layar Yasin: ikon "Ke ayat" di kepala layar — ketukannya membuka dialog
+        // isian nomor ayat (revisi 2026-12-31), sehingga yang dicari label aksesibilitasnya,
+        // bukan teks tombol.
         rule.onNodeWithContentDescription(NamaLayar.KE_AYAT).assertIsDisplayed()
     }
 }

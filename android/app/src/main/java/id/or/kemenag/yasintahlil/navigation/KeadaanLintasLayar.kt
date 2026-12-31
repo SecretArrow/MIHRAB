@@ -7,23 +7,18 @@ import androidx.compose.runtime.setValue
 /**
  * Keadaan lintas-layar yang dibawa **hasil** sebuah layar kendali kembali ke layar pembukanya.
  *
- * Layar kendali ("Ke ayat", "Mode layar penuh") adalah halaman tersendiri pada NavHost — bukan
- * dialog (permintaan pengguna 2026-12-31: semua interaksi membuka layar, tanpa popup). Hasilnya
- * tidak dapat dikirim lewat argumen rute karena penerimanya adalah layar yang ada **di bawahnya**
- * di tumpukan; karena itu hasilnya diletakkan di sini, dan layar pembukanya membaca kembali
- * begitu muncul lagi. Polanya sama dengan `pendingRoute` di `AppNav`: keadaan kecil yang
- * dikonsumsi sekali lalu dikosongkan.
+ * Layar kendali "Mode layar penuh" adalah halaman tersendiri pada NavHost — bukan dialog
+ * (permintaan pengguna 2026-12-31; satu-satunya dialog di aplikasi justru isian nomor ayat Yasin
+ * yang memang diminta eksplisit sebagai dialog pada revisi hari yang sama). Hasilnya tidak dapat
+ * dikirim lewat argumen rute karena penerimanya adalah layar yang ada **di bawahnya** di tumpukan;
+ * karena itu hasilnya diletakkan di sini, dan layar pembukanya membaca kembali begitu muncul
+ * lagi. Polanya sama dengan `pendingRoute` di `AppNav`: keadaan kecil yang dikonsumsi sekali lalu
+ * dikosongkan.
  *
  * Bila proses aplikasi mati selagi layar kendali terbuka, isi holder lenyap — layar kendali
- * memvalidasi masukannya sendiri (rentang angka dari argumen rute) dan kehilangan hasil
- * sekali jalan itu murah; tidak ada yang merusak layar pembukanya.
+ * memvalidasi masukannya sendiri dan kehilangan hasil sekali jalan itu murah; tidak ada yang
+ * merusak layar pembukanya.
  */
-
-/** Hasil layar "Ke ayat": nomor ayat yang dipilih pengguna, dikonsumsi layar Surat Yasin. */
-object KeadaanYasin {
-    /** Ayat yang diminta lompat; `null` berarti tidak ada permintaan. Dikosongkan setelah dibaca. */
-    var lompatAyat: Int? by mutableStateOf(null)
-}
 
 /**
  * Hasil layar "Mode layar penuh": pasangan tujuan → nilai yang diinginkan pengguna.

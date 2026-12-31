@@ -47,9 +47,11 @@ class PengingatDoaAdzanTest {
             "TAHLIL_PILIH", "WUDHU_CARA", "TAYAMUM",
             // Layar kendali (2026-12-31): butuh konteks layar pembukanya atau berargumen —
             // keterangan rincian sholat, syarat & persiapan, mazhab, penyusun susunan, target
-            // tasbih, tambah almarhum, ubah nama suara, Ke ayat, dan Mode layar penuh — ketukan
+            // tasbih, tambah almarhum, ubah nama suara, dan Mode layar penuh — ketukan
             // notifikasi tidak pernah dituju ke sana, sama seperti layar pendamping Tasbih.
-            "KE_AYAT", "LAYAR_PENUH_HALAMAN", "MAZHAB", "SYARAT_SHOLAT", "SUSUNAN_SAYA",
+            // (Isian nomor ayat Yasin kini dialog di layarnya sendiri — revisi 2026-12-31 —
+            // sehingga rute "Ke ayat" tidak lagi ada.)
+            "LAYAR_PENUH_HALAMAN", "MAZHAB", "SYARAT_SHOLAT", "SUSUNAN_SAYA",
             "TASBIH_TARGET", "ALMARHUM_TAMBAH", "UBAH_NAMA_SUARA",
         )
         val kurang = semua.filterNot {

@@ -32,6 +32,9 @@ function kepalaLayar(wadah, judul, opsi = {}) {
     baris.appendChild(k);
   }
   baris.appendChild(el("h1", "judul-layar", judul));
+  // Kendali ikon tambahan di kiri ikon Info — pasangan urutan kepala layar Android
+  // (revisi 2026-12-31: Layar penuh → Ke ayat → Info pada layar Yasin).
+  if (opsi.kendali) opsi.kendali.forEach((b) => baris.appendChild(b));
   if (opsi.info) {
     const i = el("button", "tombol-ikon", "ⓘ");
     i.type = "button";
