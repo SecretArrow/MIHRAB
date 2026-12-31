@@ -36,6 +36,13 @@ object BawaanPreferensi {
     const val TAMPIL_TERJEMAHAN = true
 
     /**
+     * Mode panduan langkah sholat: `false` = Pemula (seluruh langkah), `true` = Ringkas
+     * (langkah pokok saja) — `Store.SHOLAT_RINGKAS`. Kendalinya di keterangan rincian sholat;
+     * bawaannya Pemula seperti layar rincian yang dahulu.
+     */
+    const val SHOLAT_RINGKAS = false
+
+    /**
      * Layar tidak dipaksa tetap menyala selama membaca (`Store.KEEP_ON`): bawaannya mati karena
      * memaksa layar menyala menghabiskan baterai tanpa diminta. Pengaturannya terpusat di tab
      * Pengaturan; dulu ia chip lokal di layar Yasin.

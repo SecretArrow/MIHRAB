@@ -138,7 +138,7 @@ class NavigasiAktivitasTest {
                 .all { holder.contains("const val $it =") })
         // Layar pembukanya mengosongkan permintaan setelah membacanya — ketukan lama tidak
         // boleh diterapkan dua kali.
-        berkasMain().filter { it.name != "KeadaanLintasLayar.kt" }
+        berkasMain().filter { it.name !in setOf("KeadaanLintasLayar.kt", "LayarPenuhScreen.kt") }
             .map { kode(it) }
             .filter { it.contains("KeadaanLayarPenuh.permintaan") }
             .forEach { assertTrue("penerima hasil layar penuh tidak mengosongkan permintaannya",

@@ -69,7 +69,8 @@ fun SholatDetailScreen(id: String, go: (String) -> Unit) {
     var showArab by remember { mutableStateOf(BawaanPreferensi.TAMPIL_ARAB) }
     var showLatin by remember { mutableStateOf(BawaanPreferensi.TAMPIL_LATIN) }
     var showTrans by remember { mutableStateOf(BawaanPreferensi.TAMPIL_TERJEMAHAN) }
-    val ringkas by store.flow(Store.SHOLAT_RINGKAS, false).collectAsStateWithLifecycle(false)
+    val ringkas by store.flow(Store.SHOLAT_RINGKAS, BawaanPreferensi.SHOLAT_RINGKAS)
+        .collectAsStateWithLifecycle(BawaanPreferensi.SHOLAT_RINGKAS)
     val mazhab by store.flow(Store.MADHAB, Mazhab.DEFAULT).collectAsStateWithLifecycle(Mazhab.DEFAULT)
     LaunchedEffect(Unit) {
         arabSize = store.get(Store.ARAB_SIZE, UkuranBacaan.ARAB_DEFAULT)

@@ -161,8 +161,11 @@ class TataLetakResponsifTest {
         val kartu = badan(uiKit, "BacaanCard")
         assertTrue("tinggi kartu bacaan tidak dianimasikan", kartu.contains("animateContentSize"))
 
+        // Daftar syarat kini tinggal di layar Syarat & persiapan sholatnya (permintaan pengguna
+        // 2026-12-31) — transisi buka-tutupnya ikut pindah ke sana.
         assertTrue("daftar syarat sholat muncul seketika, tanpa transisi",
-            sumber(sholatDetail).contains("AnimatedVisibility("))
+            sumber("src/main/java/id/or/kemenag/yasintahlil/feature/sholat/SyaratSholatScreen.kt")
+                .contains("AnimatedVisibility("))
     }
 
     // ---- Tepi-ke-tepi (inset bilah sistem) ----

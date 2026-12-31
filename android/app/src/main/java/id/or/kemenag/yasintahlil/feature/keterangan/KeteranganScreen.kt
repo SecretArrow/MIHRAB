@@ -25,6 +25,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import id.or.kemenag.yasintahlil.core.data.AtribusiTeks
+import id.or.kemenag.yasintahlil.core.data.BawaanPreferensi
 import id.or.kemenag.yasintahlil.core.data.BerkasKonten
 import id.or.kemenag.yasintahlil.core.data.ContentRepo
 import id.or.kemenag.yasintahlil.core.data.Store
@@ -67,7 +68,8 @@ fun KeteranganScreen(asal: String, go: (String) -> Unit, kembali: () -> Unit) {
     val bagian = remember(asal) { bagian(repo, asal) }
     // Mode panduan langkah sholat (Pemula/Ringkas) — preferensi tersimpan yang dibaca reaktif
     // layar rincian sholat; kendalinya di sini untuk keterangan rincian sholat.
-    val ringkas by store.flow(Store.SHOLAT_RINGKAS, false).collectAsStateWithLifecycle(false)
+    val ringkas by store.flow(Store.SHOLAT_RINGKAS, BawaanPreferensi.SHOLAT_RINGKAS)
+        .collectAsStateWithLifecycle(BawaanPreferensi.SHOLAT_RINGKAS)
 
     Column(Modifier.fillMaxSize().padding(12.dp).verticalScroll(rememberScrollState())) {
         Row(verticalAlignment = Alignment.CenterVertically) {

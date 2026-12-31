@@ -69,11 +69,11 @@ class KeadaanLayarSaatDiputarTest {
         Triple("feature/search/SearchScreen.kt", "q", "kata kunci yang sedang diketik"),
         // Isian target kustom Tasbih kini di layarnya sendiri (2026-12-31).
         Triple("feature/tasbih/TasbihScreen.kt", "konfirmasi", "konfirmasi kosongkan riwayat yang sedang terbuka"),
-        Triple("feature/tasbih/TasbihTargetScreen.kt", "targetKustom", "angka target yang sedang diketik di layar Target Tasbih"),
+        Triple("feature/tasbih/TasbihScreen.kt", "targetKustom", "angka target yang sedang diketik di layar Target Tasbih"),
         // Tahlil Almarhum: isian catatan kini di layarnya sendiri (2026-12-31).
-        Triple("feature/almarhum/AlmarhumTambahScreen.kt", "namaBaru", "nama almarhum yang sedang diketik"),
-        Triple("feature/almarhum/AlmarhumTambahScreen.kt", "tanggalBaru", "tanggal wafat yang sedang diketik"),
-        Triple("feature/almarhum/AlmarhumTambahScreen.kt", "catatanBaru", "catatan almarhum yang sedang diketik"),
+        Triple("feature/almarhum/AlmarhumScreen.kt", "namaBaru", "nama almarhum yang sedang diketik di layar tambahnya"),
+        Triple("feature/almarhum/AlmarhumScreen.kt", "tanggalBaru", "tanggal wafat yang sedang diketik di layar tambahnya"),
+        Triple("feature/almarhum/AlmarhumScreen.kt", "catatanBaru", "catatan almarhum yang sedang diketik di layar tambahnya"),
         // Onboarding: halaman pengantar yang sedang terbuka — pengguna baru yang memutar
         // perangkat di tengah pengantar tidak dilempar ke halaman pertama.
         Triple("feature/onboarding/OnboardingScreen.kt", "halaman", "halaman pengantar yang sedang terbuka"),

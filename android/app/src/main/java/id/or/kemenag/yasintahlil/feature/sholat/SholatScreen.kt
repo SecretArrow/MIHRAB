@@ -40,7 +40,7 @@ import id.or.kemenag.yasintahlil.navigation.Routes
  * bacaan di menu ini hanya menggandakan tempat yang sama. Mencari entri tertentu bukan tugas
  * layar ini: layar Pencarian menelusuri seluruh daftar sholat dan bacaannya sekaligus.
  *
- * Kartu "Sumber panduan: …" yang dahulu menempel di bawah judul dihapus seluruhnya (permintaan
+ * Kartu sumber panduan yang dahulu menempel di bawah judul dihapus seluruhnya (permintaan
  * pengguna, 2026-12-31: *"ini ga perlu semacam Sumber panduan …, bikin penuh app saja"*) —
  * area layar dipakai untuk konten utama, bukan keterangan referensi; atribusi seluruh sumber
  * tetap terkumpul di layar Sumber Konten (Pengaturan).

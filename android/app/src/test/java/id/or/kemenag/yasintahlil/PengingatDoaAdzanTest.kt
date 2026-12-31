@@ -43,7 +43,15 @@ class PengingatDoaAdzanTest {
         // Layar pilihan susunan Tahlil (2026-12-13) hanya dituju dari ubin Beranda — bukan
         // tujuan notifikasi; tidak terdaftar LANGSUNG dengan alasan yang sama. Konten bersuci
         // (2026-12-31) juga hanya dituju dari menu Wudhu & Tayamum, bukan notifikasi.
-        val tanpaNotifikasiLagi = setOf("TAHLIL_PILIH", "WUDHU_CARA", "TAYAMUM")
+        val tanpaNotifikasiLagi = setOf(
+            "TAHLIL_PILIH", "WUDHU_CARA", "TAYAMUM",
+            // Layar kendali (2026-12-31): butuh konteks layar pembukanya atau berargumen —
+            // keterangan rincian sholat, syarat & persiapan, mazhab, penyusun susunan, target
+            // tasbih, tambah almarhum, ubah nama suara, Ke ayat, dan Mode layar penuh — ketukan
+            // notifikasi tidak pernah dituju ke sana, sama seperti layar pendamping Tasbih.
+            "KE_AYAT", "LAYAR_PENUH_HALAMAN", "MAZHAB", "SYARAT_SHOLAT", "SUSUNAN_SAYA",
+            "TASBIH_TARGET", "ALMARHUM_TAMBAH", "UBAH_NAMA_SUARA",
+        )
         val kurang = semua.filterNot {
             it in berargumen || it in tanpaNotifikasi || it in tanpaNotifikasiLagi || blok.contains(it)
         }

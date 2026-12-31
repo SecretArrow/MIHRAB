@@ -312,7 +312,7 @@ class NamaLayarSatuTempatTest {
         periksa(
             "KeteranganScreen.kt (bagian Sebelum sholat)",
             pasangan("feature/keterangan/KeteranganScreen.kt",
-                """go\(Routes\.(\w+)\)\s*\)\s*\{\s*Text\(NamaLayar\.(\w+)\)"""),
+                """go\(Routes\.(\w+)\)\s*\}\)\s*\{\s*Text\(NamaLayar\.(\w+)\)"""),
             setOf("WUDHU", "KIBLAT", "SYARAT_SHOLAT"),
         )
     }
