@@ -91,19 +91,6 @@ fun YasinScreen(go: (String) -> Unit = {}, vm: YasinViewModel = hiltViewModel())
         if (idx >= 0) listState.animateScrollToItem(idx)
         targetAyat = null
     }
-    // Hasil layar "Ke ayat": layar kendali menaruh nomor ayatnya di holder; lompatnya (beserta
-    // penanda terakhir dibaca) tetap lewat satu fungsi bersama [lompatKe] — satu jalur lompatan,
-    // sama seperti ketika isian nomornya masih di layar ini.
-    LaunchedEffect(KeadaanYasin.lompatAyat) {
-        KeadaanYasin.lompatAyat?.let { lompatKe(it, tandai = true) }
-        KeadaanYasin.lompatAyat = null
-    }
-    // Hasil layar "Mode layar penuh": saklarnya diterapkan begitu layar ini muncul kembali.
-    LaunchedEffect(KeadaanLayarPenuh.permintaan) {
-        val minta = KeadaanLayarPenuh.permintaan
-        if (minta?.first == KeadaanLayarPenuh.YASIN) focus = minta.second
-        KeadaanLayarPenuh.permintaan = null
-    }
 
     /**
      * Lompat ke ayat [n]. Indeksnya dicari dari daftar yang sedang tampil lewat nomor ayatnya —
@@ -113,6 +100,21 @@ fun YasinScreen(go: (String) -> Unit = {}, vm: YasinViewModel = hiltViewModel())
         if (n !in 1..surah.ayatCount) return
         if (tandai) vm.markRead(n)
         targetAyat = n
+    }
+
+    // Hasil layar "Ke ayat": layar kendali menaruh nomor ayatnya di holder; lompatnya (beserta
+    // penanda terakhir dibaca) tetap lewat satu fungsi bersama [lompatKe] — satu jalur lompatan,
+    // sama seperti ketika isian nomornya masih di layar ini. Efeknya berada SETELAH [lompatKe]
+    // dideklarasikan: fungsi lokal hanya dapat dirujuk oleh kode di bawah deklarasinya.
+    LaunchedEffect(KeadaanYasin.lompatAyat) {
+        KeadaanYasin.lompatAyat?.let { lompatKe(it, tandai = true) }
+        KeadaanYasin.lompatAyat = null
+    }
+    // Hasil layar "Mode layar penuh": saklarnya diterapkan begitu layar ini muncul kembali.
+    LaunchedEffect(KeadaanLayarPenuh.permintaan) {
+        val minta = KeadaanLayarPenuh.permintaan
+        if (minta?.first == KeadaanLayarPenuh.YASIN) focus = minta.second
+        KeadaanLayarPenuh.permintaan = null
     }
 
     // Asal teks Arab/transliterasi/terjemahan dibaca dari bundel untuk menentukan ada-tidaknya

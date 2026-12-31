@@ -108,6 +108,12 @@ fun AlmarhumScreen(go: (String) -> Unit) {
         hapusTarget?.let { target ->
             KartuEntri(
                 judul = "Hapus catatan ${target.nama}?",
+                isi = {
+                    Text(
+                        "Tanggal wafat beserta seluruh jadwal peringatannya ikut terhapus.",
+                        style = MaterialTheme.typography.bodySmall,
+                    )
+                },
                 aksi = {
                     Button(onClick = {
                         hapusTarget = null
@@ -115,12 +121,7 @@ fun AlmarhumScreen(go: (String) -> Unit) {
                     }) { Text(NamaAntarmuka.HAPUS) }
                     OutlinedButton(onClick = { hapusTarget = null }) { Text(NamaAntarmuka.BATAL) }
                 },
-            ) {
-                Text(
-                    "Tanggal wafat beserta seluruh jadwal peringatannya ikut terhapus.",
-                    style = MaterialTheme.typography.bodySmall,
-                )
-            }
+            )
         }
     }
 }
