@@ -4,13 +4,14 @@ import id.or.kemenag.yasintahlil.KodeSumber
 import id.or.kemenag.yasintahlil.core.data.PanduanBersuci
 import org.json.JSONObject
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNotEquals
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
 /**
- * Judul kedua bagian layar Wudhu — *"Tata cara wudhu"* dan *"Tata cara tayamum"* — dibaca dari
- * `wudhu.json` (`wudhu.judul` / `tayamum.judul`), bukan diketik di layar.
+ * Judul kedua bagian panduan bersuci — *"Tata cara wudhu"* dan *"Tata cara tayamum"* — dibaca
+ * dari `wudhu.json` (`wudhu.judul` / `tayamum.judul`), bukan diketik di layar.
  *
  * Sebelum ini keduanya hidup dua kali: sekali di berkasnya, sekali sebagai literal di `WudhuScreen`.
  * Salinan di layar bukan sekadar lebih pendek — judul tayamum di berkas berbunyi *"Tata cara tayamum
@@ -22,6 +23,8 @@ import org.junit.Test
  * Bentuk kekeliruannya sama dengan provenans `edisi` yang sudah diperbaiki lebih dahulu: konten
  * yang **ada** di bundel tetapi tak dibaca. Karena itu penjaganya juga sama bentuknya — memaku
  * bahwa berkasnya mencantumkan judulnya, bahwa repo membacanya, dan bahwa layar memakainya.
+ * Sejak wudhu & tayamum berpisah konten masing-masing (permintaan pengguna, 2026-12-31), judul itu
+ * dipakai dua tempat: label baris di menu Wudhu & Tayamum dan judul layar isinya.
  */
 class JudulBagianBersuciTest {
 
@@ -89,21 +92,25 @@ class JudulBagianBersuciTest {
 
     @Test
     fun layarMemakaiJudulDariBundel() {
+        // Label baris di menu Wudhu & Tayamum dan judul layar isinya sama-sama membaca medan
+        // bundelnya (dengan cadangan `ifBlank` bila berkas lama kehilangan judulnya).
         assertTrue("layar tidak memakai judul bagian wudhu dari bundel",
-            layar.contains("LangkahBagian(panduan.judulWudhu"))
+            layar.contains("panduan.judulWudhu.ifBlank"))
         assertTrue("layar tidak memakai judul bagian tayamum dari bundel",
-            layar.contains("LangkahBagian(panduan.judulTayamum"))
+            layar.contains("panduan.judulTayamum.ifBlank"))
     }
 
     /**
      * Yang dijaga bukan sekadar bahwa medannya dipakai, melainkan bahwa **tidak ada** judul bagian
      * yang diketik langsung di layar: satu heading yang lolos sebagai literal sudah cukup untuk
-     * memutus kaitannya dengan berkasnya. Karena itu argumen judul `LangkahBagian` tak boleh berupa
-     * literal sama sekali — harus lewat medan bundelnya.
+     * memutus kaitannya dengan berkasnya. Literal hanya boleh hidup sebagai cadangan `ifBlank`
+     * untuk berkas lama — judul baris menu maupun judul layar isinya harus lewat medan bundelnya.
      */
     @Test
     fun layarTidakMengetikJudulBagianSendiri() {
-        assertTrue("layar mengetik judul bagian sebagai literal, bukan membacanya dari bundel",
-            !layar.contains("LangkahBagian(\""))
+        assertFalse("layar mengetik label baris menu sebagai literal",
+            layar.contains("MenuBaris(\"Tata cara"))
+        assertFalse("layar mengetik judul layar isinya sebagai literal",
+            layar.contains("judulnya = \"Tata cara"))
     }
 }

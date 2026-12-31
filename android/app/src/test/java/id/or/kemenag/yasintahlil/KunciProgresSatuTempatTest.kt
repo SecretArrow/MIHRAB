@@ -97,14 +97,15 @@ class KunciProgresSatuTempatTest {
      */
     @Test
     fun ejaanKunciProgresTidakBerubah() {
-        assertEquals(mapOf("TAHLIL_POSISI" to "idx", "TAHLIL_HITUNGAN" to "count", "WUDHU" to "wudhu"),
+        assertEquals(mapOf("TAHLIL_POSISI" to "idx", "TAHLIL_HITUNGAN" to "count", "WUDHU" to "wudhu", "TAYAMUM" to "tayamum"),
             mapOf(
                 "TAHLIL_POSISI" to KunciProgres.TAHLIL_POSISI,
                 "TAHLIL_HITUNGAN" to KunciProgres.TAHLIL_HITUNGAN,
                 "WUDHU" to KunciProgres.WUDHU,
             ))
         assertEquals("kunci progres tidak unik",
-            3, setOf(KunciProgres.TAHLIL_POSISI, KunciProgres.TAHLIL_HITUNGAN, KunciProgres.WUDHU).size)
+            4, setOf(KunciProgres.TAHLIL_POSISI, KunciProgres.TAHLIL_HITUNGAN, KunciProgres.WUDHU,
+                KunciProgres.TAYAMUM).size)
     }
 
     // ---- Tidak ada rujukan literal ------------------------------------------------------------
@@ -148,15 +149,23 @@ class KunciProgresSatuTempatTest {
             set.contains("setProgress(JenisBacaan.TAHLIL, KunciProgres.TAHLIL_HITUNGAN, 0)"))
     }
 
+    /**
+     * Dua layar bersuci (wudhu & tayamum, berpisah konten masing-masing 2026-12-31) memakai kunci
+     * bersama melalui satu kerangka `BersuciLayar`: jenisnya tetap `JenisBacaan.WUDHU` (panduan
+     * bersuci), barisnya dibedakan rujukan yang dioper tiap layar — `KunciProgres.WUDHU` dan
+     * `KunciProgres.TAYAMUM` — sehingga tanda belajar keduanya tak saling menimpa.
+     */
     @Test
-    fun panduanWudhuMemakaiKunciBersama() {
+    fun panduanBersuciMemakaiKunciBersama() {
         val wudhu = kodeLayar("feature/sholat/WudhuScreen.kt")
-        assertTrue("WudhuScreen tidak membaca tanda selesai lewat `KunciProgres`",
-            wudhu.contains("progress(KIND, KunciProgres.WUDHU)"))
-        assertTrue("WudhuScreen tidak menyimpan tanda selesai lewat `KunciProgres`",
-            wudhu.contains("setProgress(KIND, KunciProgres.WUDHU,"))
-        assertTrue("jenis progres wudhu tidak datang dari `JenisBacaan`",
-            wudhu.contains("private const val KIND = JenisBacaan.WUDHU"))
+        assertTrue("layar bersuci tidak membaca tanda selesai lewat jenis `JenisBacaan`",
+            wudhu.contains("progress(JenisBacaan.WUDHU, rujukanProgres)"))
+        assertTrue("layar bersuci tidak menyimpan tanda selesai lewat jenis `JenisBacaan`",
+            wudhu.contains("setProgress(JenisBacaan.WUDHU, rujukanProgres,"))
+        assertTrue("layar wudhu tidak memakai rujukan `KunciProgres.WUDHU`",
+            wudhu.contains("rujukanProgres = KunciProgres.WUDHU"))
+        assertTrue("layar tayamum tidak memakai rujukan `KunciProgres.TAYAMUM`",
+            wudhu.contains("rujukanProgres = KunciProgres.TAYAMUM"))
     }
 
     /**

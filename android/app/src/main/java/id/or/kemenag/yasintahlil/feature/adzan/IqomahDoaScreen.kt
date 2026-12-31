@@ -147,12 +147,18 @@ fun IqomahScreen(go: (String) -> Unit = {}) {
 }
 
 /**
- * Doa sebelum adzan — lafaz menjawab adzan beserta waktunya (permintaan pengguna, 2026-10-16):
- * dahulu bacaan ini menumpuk bersama sholawat dan doa setelah adzan di satu layar "Doa Adzan";
- * kini tiap waktu bacaan layar sendiri pada bagian "Adzan" di menu Ibadah.
+ * Menjawab adzan — pasangan "lafaz muadzin → jawabannya" selama adzan berkumandang (permintaan
+ * pengguna, 2026-10-16: dahulu bacaan ini menumpuk bersama sholawat dan doa setelah adzan di satu
+ * layar "Doa Adzan"; kini tiap waktu bacaan layar sendiri pada bagian "Adzan" di menu Ibadah).
+ *
+ * Nama dan bentuknya dibetulkan atas permintaan pengguna (2026-12-31: *"Doa sebelum adzan itu
+ * tampaknya salah???"*): bacaan ini dibaca **ketika** adzan berkumandang — bukan sebelumnya — dan
+ * ia bukan satu doa utuh, melainkan rangkaian jawaban atas tiap lafaz muadzin. Dahulu layar ini
+ * hanya menampilkan satu kartu la haula sehingga terbaca seolah lafaz itu jawaban untuk seluruh
+ * adzan; kini tiap lafaz muadzin tampil berpasangan dengan jawabannya, sesuai hadisnya.
  */
 @Composable
-fun DoaSebelumAdzanScreen(go: (String) -> Unit = {}) {
+fun MenjawabAdzanScreen(go: (String) -> Unit = {}) {
     val repo = rememberRepo()
     val store = rememberStore()
     val menjawab = remember { repo.menjawabAdzan() }
@@ -172,16 +178,25 @@ fun DoaSebelumAdzanScreen(go: (String) -> Unit = {}) {
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(8.dp),
         ) {
-            Text(NamaLayar.DOA_SEBELUM_ADZAN, style = MaterialTheme.typography.titleLarge,
+            Text(NamaLayar.MENJAWAB_ADZAN, style = MaterialTheme.typography.titleLarge,
                 modifier = Modifier.weight(1f))
             TombolInfo { go(Routes.keterangan("doa_sebelum_adzan")) }
         }
-        Text("Bacaan yang berlaku ketika adzan dikumandangkan: jawab lafaz muadzin selama adzan " +
-                "belum selesai. Doa setelah adzan ada di layar tersendiri setelah ini.",
-            style = MaterialTheme.typography.labelMedium,
-            modifier = Modifier.padding(bottom = 4.dp))
-        KartuDoa(JenisBacaan.id(JenisBacaan.DOA, "menjawab_adzan"), menjawab, arabSize,
-            showArab, showLatin, showTrans)
+        // Aturan menjawabnya ("samai lafaz muadzin; dua seruan hayya dijawab la haula") tidak
+        // ditulis ulang di badan layar — permintaan pengguna 2026-12-23: *"ga usah pakai semacam
+        // [catatan menjawab muadzin] dan lainnya, saya mau appnya clean"*. Pasangan kartunya
+        // sendiri sudah menyampaikan aturan itu (judul kartu = lafaz muadzin, isi = jawabannya),
+        // dan penjelasan lengkapnya tinggal di layar keterangan lewat ikon Info di atas.
+        // Nomor urut kartu mengikuti aturan lafaz iqomah/adzan: id dari nomor, bukan teks Arabnya,
+        // supaya lafaz yang berulang (takbir, la haula) tidak berbagi satu entri favorit.
+        menjawab.forEachIndexed { i, l ->
+            BacaanCard(
+                JenisBacaan.id(JenisBacaan.DOA, "menjawab_adzan${i + 1}"),
+                "Muadzin: ${l.muadzin}",
+                l.arab, l.latin, l.terjemahan,
+                showLatin, showTrans, arabSize, ulangi = l.ulangi,
+                sumber = l.sumber, showArab = showArab, kategori = l.kategori)
+        }
     }
 }
 

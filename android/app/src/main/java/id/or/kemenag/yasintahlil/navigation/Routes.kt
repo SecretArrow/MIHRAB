@@ -23,14 +23,24 @@ object Routes {
     fun tahlil(susunan: String): String = if (susunan.isBlank()) TAHLIL else "$TAHLIL/$susunan"
     const val SHOLAT = "sholat"
     const val SHOLAT_DETAIL = "sholat_detail"
+
+    /**
+     * Menu Wudhu & Tayamum — sejak permintaan pengguna (2026-12-31: *"di buatkan submenu
+     * didalamnya dan di pisah masing2 kontent"*) rute ini membuka **menu dua baris**, bukan lagi
+     * satu layar panjang: [WUDHU_CARA] dan [TAYAMUM] berisi kontennya masing-masing. Rute induknya
+     * tetap `sholat/wudhu` agar ketukan notifikasi/favorit lama tetap mendarat di pintu yang benar.
+     */
     const val WUDHU = "sholat/wudhu"
+    const val WUDHU_CARA = "sholat/wudhu/cara"
+    const val TAYAMUM = "sholat/wudhu/tayamum"
     const val GHAIB = "sholat/ghaib"
     const val JENAZAH = "sholat/jenazah"
     const val ADZAN = "adzan"
     /**
-     * Tiga layar bacaan seputar adzan (2026-10-16): doa sebelum adzan (menjawab adzan), lafaz
-     * adzannya, dan doa setelah adzan. Rute [DOA_SETELAH_ADZAN] meneruskan peran rute lama
-     * `adzan/doa` sebagai tujuan ketukan notifikasi pengingat doa setelah adzan.
+     * Tiga layar bacaan seputar adzan (2026-10-16): menjawab adzan (dahulu dijuluki "doa
+     * sebelum adzan", dibetulkan 2026-12-31), lafaz adzannya, dan doa setelah adzan. Rute
+     * [DOA_SETELAH_ADZAN] meneruskan peran rute lama `adzan/doa` sebagai tujuan ketukan notifikasi
+     * pengingat doa setelah adzan.
      */
     const val DOA_SEBELUM_ADZAN = "adzan/doa_sebelum"
     const val LAFAZ_ADZAN = "adzan/lafaz"

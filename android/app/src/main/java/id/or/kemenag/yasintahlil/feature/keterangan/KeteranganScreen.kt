@@ -97,7 +97,7 @@ private fun namaAsal(repo: ContentRepo, asal: String): String = when (asal) {
     "ghaib" -> NamaLayar.GHAIB
     "jenazah" -> NamaLayar.JENAZAH
     "adzan" -> NamaLayar.ADZAN
-    "doa_sebelum_adzan" -> NamaLayar.DOA_SEBELUM_ADZAN
+    "doa_sebelum_adzan" -> NamaLayar.MENJAWAB_ADZAN
     "lafaz_adzan" -> NamaLayar.LAFAZ_ADZAN
     "doa_sesudah_adzan" -> NamaLayar.DOA_SETELAH_ADZAN
     "iqomah" -> NamaLayar.IQOMAH
@@ -287,10 +287,16 @@ private fun bagian(repo: ContentRepo, asal: String): List<BagianKeterangan> = wh
             add(
                 BagianKeterangan(
                     "Menjawab adzan",
+                    // Aturannya dibaca dari bundel (`menjawab_adzan.catatan`) — satu sumber dengan
+                    // pasangan kartunya di layar, termasuk catatan adzan Subuh yang tidak dibaca
+                    // ulang tangan di sini. Badan layarnya sengaja bersih (permintaan pengguna
+                    // 2026-12-23: *"saya mau appnya clean"*); penjelasan lengkapnya tinggal di sini.
                     "Tidak ada satu doa khusus yang wajib tepat sebelum adzan. Yang disyariatkan " +
-                        "ketika adzan dikumandangkan: menjawab lafaz muadzin selama adzan belum " +
-                        "selesai — kartu di layarnya menyebut kapan dibacanya, dan doa setelahnya " +
-                        "ada di layar ${NamaLayar.DOA_SETELAH_ADZAN}.",
+                        "ketika adzan dikumandangkan: " +
+                        repo.menjawabAdzanCatatan().ifBlank {
+                            "menjawab tiap lafaz muadzin sampai adzan selesai — pasangan tiap " +
+                                "lafaznya ada di layarnya."
+                        } + " Doa setelah adzan ada di layar ${NamaLayar.DOA_SETELAH_ADZAN}.",
                 ),
             )
         }
@@ -321,7 +327,7 @@ private fun bagian(repo: ContentRepo, asal: String): List<BagianKeterangan> = wh
                     "Urutan bacaan",
                     "Setelah adzan selesai: sholawat dahulu, lalu doanya — tiap kartu menyebut " +
                         "kapan dibacanya. Bacaan ketika adzan sedang berkumandang (menjawab adzan) " +
-                        "ada di layar ${NamaLayar.DOA_SEBELUM_ADZAN}.",
+                        "ada di layar ${NamaLayar.MENJAWAB_ADZAN}.",
                 ),
             )
             add(

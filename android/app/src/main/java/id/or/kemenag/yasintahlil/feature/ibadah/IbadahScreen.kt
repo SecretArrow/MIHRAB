@@ -16,6 +16,7 @@ import androidx.compose.material.icons.filled.Flag
 import androidx.compose.material.icons.filled.Hearing
 import androidx.compose.material.icons.filled.Search
 import androidx.compose.material.icons.filled.SelfImprovement
+import androidx.compose.material.icons.filled.Timer
 import androidx.compose.material.icons.filled.VolunteerActivism
 import androidx.compose.material.icons.filled.WaterDrop
 import androidx.compose.material.icons.filled.WavingHand
@@ -78,12 +79,16 @@ fun IbadahScreen(go: (String) -> Unit) {
         ).forEach { (rute, label, ikon) -> MenuBaris(label, ikon, { go(rute) }) }
 
         // Bagian "Adzan": judulnya dibaca dari nama layar lafaz adzannya, bukan literal di sini —
-        // nama itu milik `NamaLayar`, dan satu tempat itulah satu-satunya yang mengejanya.
+        // nama itu milik `NamaLayar`, dan satu tempat itulah satu-satunya yang mengejanya. Iqomah
+        // hidup di sini sejak 2026-12-31 (permintaan pengguna: *"Iqomah pindahkan ke Ibadah (bukankah
+        // begini yang benar)???"*) — lafaznya bacaan ibadah dan rumahnya bersama bacaan seputar adzan,
+        // bukan lagi di menu Alat bersama kompas dan kalkulator.
         BagianJudul(NamaLayar.LAFAZ_ADZAN)
         listOf(
-            Triple(Routes.DOA_SEBELUM_ADZAN, NamaLayar.DOA_SEBELUM_ADZAN, Icons.Filled.Hearing),
+            Triple(Routes.DOA_SEBELUM_ADZAN, NamaLayar.MENJAWAB_ADZAN, Icons.Filled.Hearing),
             Triple(Routes.LAFAZ_ADZAN, NamaLayar.LAFAZ_ADZAN, Icons.Filled.Campaign),
             Triple(Routes.DOA_SETELAH_ADZAN, NamaLayar.DOA_SETELAH_ADZAN, Icons.Filled.WavingHand),
+            Triple(Routes.IQOMAH, NamaLayar.IQOMAH, Icons.Filled.Timer),
         ).forEach { (rute, label, ikon) -> MenuBaris(label, ikon, { go(rute) }) }
 
         // Referensi ringan: Asmaul Husna dan khataman. Tasbih, zakat, dan tahlil almarhum pindah

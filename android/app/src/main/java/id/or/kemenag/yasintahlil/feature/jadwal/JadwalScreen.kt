@@ -2,6 +2,7 @@ package id.or.kemenag.yasintahlil.feature.jadwal
 
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
@@ -53,83 +54,104 @@ fun JadwalScreen(go: (String) -> Unit = {}, vm: JadwalViewModel = hiltViewModel(
             TombolInfo { go(Routes.keterangan("jadwal")) }
         }
 
-        // Metode perhitungan. Sudut Fajr/Isya tiap pilihan ditulis sebagai keterangan kecil di
-        // bawah namanya — informasi itu justru berguna saat memilih, bukan sebagai baris label
-        // di atas yang mengulang apa yang sudah tertulis di tombol dan chip Asar di bawah.
-        OutlinedButton(onClick = { methodDrop = !methodDrop; tzDrop = false; drop = false },
-            modifier = Modifier.fillMaxWidth().padding(vertical = 2.dp)) {
-            Text("Metode: ${s.method.label} ▾")
-        }
-        if (methodDrop) PrayerCalc.Method.entries.forEach { m ->
-            TextButton(onClick = { vm.setMethod(m); methodDrop = false }) {
-                Column(Modifier.padding(vertical = 2.dp)) {
-                    Text(m.label, style = MaterialTheme.typography.bodyLarge)
-                    Text(JadwalHariIni.metodeRingkas(m),
-                        style = MaterialTheme.typography.labelSmall,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant)
+        // ---- Pengaturan lokasi & waktu — satu kartu ringkas ---------------------------------------
+        // (permintaan pengguna, 2026-12-31: *"perbaiki layout Jadwal sholat agar lebih menarik dan
+        // minimalis"*): label di kiri, nilai pilihan di kanan, dan daftar pilihannya mengembang di
+        // tempatnya — bukan deretan tombol penuh-lebar bertumpuk dengan keterangan panjang.
+        // Sudut Fajr/Isya tiap metode tetap tampil sebagai keterangan kecil saat memilih, sebab
+        // informasi itu justru berguna saat menentukan pilihan.
+        Card(
+            Modifier.fillMaxWidth().padding(vertical = 4.dp),
+            shape = MaterialTheme.shapes.large,
+            colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
+            border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
+        ) {
+            Column(Modifier.padding(horizontal = 14.dp, vertical = 6.dp)) {
+                // Metode perhitungan.
+                BarisPilihan("Metode", s.method.label, methodDrop,
+                    { methodDrop = !methodDrop; tzDrop = false; drop = false })
+                if (methodDrop) PrayerCalc.Method.entries.forEach { m ->
+                    TextButton(onClick = { vm.setMethod(m); methodDrop = false }) {
+                        Column(Modifier.padding(vertical = 2.dp).fillMaxWidth()) {
+                            Text(m.label, style = MaterialTheme.typography.bodyLarge)
+                            Text(JadwalHariIni.metodeRingkas(m),
+                                style = MaterialTheme.typography.labelSmall,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant)
+                        }
+                    }
+                }
+
+                HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
+
+                // Kota (31 dari bundel) — GPS menggantikan kota.
+                BarisPilihan("Kota", s.city, drop, { drop = !drop; methodDrop = false; tzDrop = false })
+                if (drop && vm.kota.isEmpty()) {
+                    Text(vm.kotaGagal ?: "Daftar kota pada bundel konten kosong.",
+                        style = MaterialTheme.typography.labelSmall)
+                }
+                if (drop) vm.kota.forEach { k ->
+                    TextButton(onClick = { vm.selectCity(k); drop = false }) { Text(k.nama) }
+                }
+
+                HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
+
+                // GPS sekali ambil + ikuti perubahan: dua aksi berdampingan, keterangannya satu
+                // baris pendek — bukan dua paragraf yang memenuhi kartu.
+                Row(
+                    Modifier.fillMaxWidth().padding(vertical = 4.dp),
+                    verticalAlignment = androidx.compose.ui.Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                ) {
+                    OutlinedButton(
+                        onClick = {
+                            if (!vm.hasLocationPermission()) {
+                                mintaIkuti = false
+                                needPermission = true
+                                permLauncher.launch(LocationProvider.IZIN.toTypedArray())
+                            } else {
+                                vm.useGps()
+                            }
+                        },
+                    ) { Text("Pakai GPS", style = MaterialTheme.typography.labelMedium) }
+                    // `plan.txt`: "Pembaruan jadwal saat lokasi berubah" — tanpa saklar ini jadwal
+                    // hanya diperbarui saat tombol GPS ditekan, bukan saat pengguna berpindah.
+                    Text("Ikuti perubahan lokasi",
+                        style = MaterialTheme.typography.labelMedium,
+                        modifier = Modifier.weight(1f))
+                    Switch(s.followGps, { on ->
+                        if (on && !vm.hasLocationPermission()) {
+                            mintaIkuti = true
+                            needPermission = true
+                            permLauncher.launch(LocationProvider.IZIN.toTypedArray())
+                        } else {
+                            vm.setFollowGps(on)
+                        }
+                    })
+                }
+                Text(
+                    if (s.followGps) "Hitung ulang saat berpindah ≥ " +
+                        "${(JadwalViewModel.AMBANG_PINDAH_METER / 1000).toInt()} km (Android)."
+                    else "Jadwal diperbarui saat GPS ditekan atau kota dipilih.",
+                    style = MaterialTheme.typography.labelSmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+                if (needPermission) Text(
+                    "Izinkan lokasi agar jadwal memakai koordinat GPS perangkat; bila tidak, pilih kota secara manual.",
+                    style = MaterialTheme.typography.labelSmall,
+                )
+
+                HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
+
+                // Zona waktu.
+                val tzLabel = JadwalViewModel.TZ_OPTIONS.firstOrNull { it.first == s.tzId }?.second ?: s.tzId
+                BarisPilihan("Zona waktu", tzLabel, tzDrop, { tzDrop = !tzDrop; methodDrop = false; drop = false })
+                if (tzDrop) JadwalViewModel.TZ_OPTIONS.forEach { (id, label) ->
+                    TextButton(onClick = { vm.setTimezone(id); tzDrop = false }) { Text(label) }
                 }
             }
         }
-
-        // Kota
-        OutlinedButton(onClick = { drop = !drop; methodDrop = false; tzDrop = false },
-            modifier = Modifier.fillMaxWidth().padding(vertical = 2.dp)) { Text("Kota: ${s.city} ▾") }
-        // Daftar kosong diberi keterangan, bukan dibiarkan tampak seperti tombol yang rusak: sebabnya
-        // dibawa dari `JadwalViewModel.kotaGagal` (bundel konten tidak terbaca).
-        if (drop && vm.kota.isEmpty()) {
-            Text(vm.kotaGagal ?: "Daftar kota pada bundel konten kosong.",
-                style = MaterialTheme.typography.labelSmall)
-        }
-        if (drop) vm.kota.forEach { k ->
-            TextButton(onClick = { vm.selectCity(k); drop = false }) { Text(k.nama) }
-        }
-        OutlinedButton(onClick = {
-            if (!vm.hasLocationPermission()) {
-                mintaIkuti = false
-                needPermission = true
-                permLauncher.launch(LocationProvider.IZIN.toTypedArray())
-            } else {
-                vm.useGps()
-            }
-        }, modifier = Modifier.fillMaxWidth().padding(vertical = 2.dp)) { Text("Pakai lokasi GPS") }
-
-        // `plan.txt`: "Pembaruan jadwal saat lokasi berubah" — tanpa saklar ini jadwal hanya
-        // diperbarui saat tombol di atas ditekan, bukan saat pengguna benar-benar berpindah.
-        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
-            Text("Ikuti perubahan lokasi")
-            Switch(s.followGps, { on ->
-                if (on && !vm.hasLocationPermission()) {
-                    mintaIkuti = true
-                    needPermission = true
-                    permLauncher.launch(LocationProvider.IZIN.toTypedArray())
-                } else {
-                    vm.setFollowGps(on)
-                }
-            })
-        }
-        Text(
-            if (s.followGps) "Jadwal dihitung ulang saat Anda berpindah ≥ " +
-                "${(JadwalViewModel.AMBANG_PINDAH_METER / 1000).toInt()} km."
-            else "Jadwal diperbarui saat tombol GPS ditekan atau kota dipilih.",
-            style = MaterialTheme.typography.labelSmall,
-        )
-
-        if (needPermission) Text(
-            "Izinkan lokasi agar jadwal memakai koordinat GPS perangkat; bila tidak, pilih kota secara manual.",
-            style = MaterialTheme.typography.labelSmall,
-        )
         s.pesanLokasi?.let { pesan ->
             ErrorState(pesan, onRetry = { vm.useGps() })
-        }
-
-        // Zona waktu
-        OutlinedButton(onClick = { tzDrop = !tzDrop; methodDrop = false; drop = false },
-            modifier = Modifier.fillMaxWidth().padding(vertical = 2.dp)) {
-            val label = JadwalViewModel.TZ_OPTIONS.firstOrNull { it.first == s.tzId }?.second ?: s.tzId
-            Text("Zona waktu: $label ▾")
-        }
-        if (tzDrop) JadwalViewModel.TZ_OPTIONS.forEach { (id, label) ->
-            TextButton(onClick = { vm.setTimezone(id); tzDrop = false }) { Text(label) }
         }
 
         // Mazhab Asar dan koreksi menit per waktu dahulu menempel di sini sebagai chip dan deretan
@@ -178,6 +200,30 @@ fun JadwalScreen(go: (String) -> Unit = {}, vm: JadwalViewModel = hiltViewModel(
                 labelTombol = "Hitung ulang",
                 onTombol = { vm.muatUlang() },
             )
+        }
+    }
+}
+
+/**
+ * Satu baris pilihan pada kartu pengaturan Jadwal: label di kiri, nilai terpilih + tanda ▾ di
+ * kanan sebagai tombol teks — penuh lebar barisnya supaya seluruh baris dapat diketuk, bukan
+ * hanya teks nilainya. Daftar pilihannya (mengembang di bawah baris ini) disediakan pemanggilnya,
+ * sehingga bentuk tiap pilihan (keterangan sudut metode, dsb.) tetap milik bagiannya masing-masing.
+ */
+@Composable
+private fun BarisPilihan(label: String, nilai: String, terbuka: Boolean, buka: () -> Unit) {
+    Row(
+        Modifier.fillMaxWidth(),
+        verticalAlignment = androidx.compose.ui.Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(8.dp),
+    ) {
+        Text(label, style = MaterialTheme.typography.labelLarge,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+            modifier = Modifier.weight(1f))
+        TextButton(onClick = buka) {
+            Text(nilai + if (terbuka) " ▴" else " ▾",
+                style = MaterialTheme.typography.labelLarge,
+                fontWeight = androidx.compose.ui.text.font.FontWeight.SemiBold)
         }
     }
 }

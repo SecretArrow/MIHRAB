@@ -68,8 +68,9 @@ class RuteKontenTest {
 
     /**
      * Jenis progres dan id rusak sengaja tidak punya layar tujuan: rincian sholat butuh argumen id,
-     * langkah wudhu tinggal di satu layar bersama tayamum, dan id tanpa pemisah tidak menunjuk apa
-     * pun. Menawarkan tombol "Buka" untuk ketiganya berarti mengirim pengguna ke tempat yang salah.
+     * panduan bersuci dibedakan rujukan barisnya (bukan layar per id konten), dan id tanpa pemisah
+     * tidak menunjuk apa pun. Menawarkan tombol "Buka" untuk ketiganya berarti mengirim pengguna
+     * ke tempat yang salah.
      */
     @Test
     fun jenisProgresDanIdRusakTidakPunyaTujuan() {

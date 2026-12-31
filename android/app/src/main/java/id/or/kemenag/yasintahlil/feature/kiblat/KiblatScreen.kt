@@ -16,7 +16,11 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.imageResource
+import androidx.compose.ui.unit.IntOffset
+import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
@@ -35,6 +39,7 @@ import id.or.kemenag.yasintahlil.core.designsystem.TombolInfo
 import id.or.kemenag.yasintahlil.core.location.LocationProvider
 import id.or.kemenag.yasintahlil.core.sensor.KalibrasiKompas
 import id.or.kemenag.yasintahlil.core.sensor.StatusKompas
+import id.or.kemenag.yasintahlil.R
 import id.or.kemenag.yasintahlil.core.util.NamaLayar
 import id.or.kemenag.yasintahlil.navigation.FullscreenEffect
 import id.or.kemenag.yasintahlil.navigation.Routes
@@ -180,8 +185,14 @@ fun KiblatScreen(go: (String) -> Unit = {}, vm: KiblatViewModel = hiltViewModel(
         // magnetometer sudut hadap perangkat tak diketahui, sehingga jarum akan menunjuk arah yang
         // salah padahal tampak meyakinkan — plan.txt meminta perangkat tanpa magnetometer dilayani
         // lewat peta/sudut hasil perhitungan, bukan kompas yang mengarang arah.
+        //
+        // Pusat kompas memuat gambar Ka'bah (permintaan pengguna, 2026-12-31: *"gambar Arah Kiblat
+        // perbaiki berikan logo/gambar kakbahnya png"*) — menggantikan titik merah polos — dan jarum
+        // emasnya berhenti di tepi Ka'bah, bukan menembusnya: ia menunjuk KE Ka'bah, sebagaimana
+        // arah kiblat memang bermakna "menuju Ka'bah".
         val gambarJarum = TampilanKompas.gambarJarum(s.tampilan, s.hasCompass)
         if (gambarJarum) {
+            val kabah = ImageBitmap.imageResource(ctx.resources, R.drawable.kabah)
             Box(Modifier.fillMaxWidth().height(280.dp), contentAlignment = Alignment.Center) {
                 Canvas(
                     Modifier.size(240.dp).semantics {
@@ -200,12 +211,23 @@ fun KiblatScreen(go: (String) -> Unit = {}, vm: KiblatViewModel = hiltViewModel(
                     drawLine(Color.Gray, c, c + Offset(-sin(a).toFloat() * r, (-cos(a)).toFloat() * r), 4f)
                     // Arah kiblat relatif terhadap layar = azimut kiblat − arah hadap perangkat.
                     val rel = q - a
-                    drawLine(Color(0xFFC9A227), c,
-                        c + Offset(sin(rel).toFloat() * (r - 12), (-cos(rel)).toFloat() * (r - 12)), 10f)
-                    drawCircle(Color.Red, 8f, c)
+                    // Sisi Ka'bah pada lingkaran (jarum berhenti di tepinya, tidak menembus).
+                    val sisiKabah = 64.dp.toPx()
+                    val ujung = Offset(
+                        sin(rel).toFloat() * (r - sisiKabah / 2 - 6),
+                        (-cos(rel)).toFloat() * (r - sisiKabah / 2 - 6),
+                    )
+                    drawLine(Color(0xFFC9A227), c, c + ujung, 10f)
+                    // Ka'bah di pusat kompas — penanda tujuan yang ditunjuk jarum.
+                    drawImage(
+                        kabah,
+                        dstOffset = IntOffset(
+                            (c.x - sisiKabah / 2).toInt(), (c.y - sisiKabah / 2).toInt()),
+                        dstSize = IntSize(sisiKabah.toInt(), sisiKabah.toInt()),
+                    )
                 }
             }
-            Text("Jarum emas = kiblat • garis abu = utara.",
+            Text("Jarum emas menunjuk Ka'bah di pusat • garis abu = utara.",
                 style = MaterialTheme.typography.labelSmall)
         } else {
             Text("Gunakan angka azimut di atas bersama peta di bawah.",

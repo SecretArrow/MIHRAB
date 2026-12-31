@@ -35,13 +35,22 @@ object KunciProgres {
     const val TAHLIL_HITUNGAN = "count"
 
     /**
-     * Tanda "sudah dipelajari" untuk seluruh panduan wudhu.
+     * Tanda "sudah dipelajari" untuk layar Tata cara wudhu.
      *
      * Berbeda dari [TAHLIL_POSISI] dan [TAHLIL_HITUNGAN] yang menyebut dua angka, rujukan ini hanya
      * perlu satu baris. Bunyinya kebetulan sama dengan jenisnya ([JenisBacaan.WUDHU]) karena begitulah
-     * baris ini dahulu ditulis; nilainya dibekukan agar tanda dari versi sebelumnya tetap terbaca.
+     * baris ini dahulu ditulis; nilainya dibekukan agar tanda dari versi sebelumnya tetap terbaca
+     * (tanda itu kini milik layar wudhunya, sejak tayamum berpisah konten sendiri dengan tanda
+     * [TAYAMUM]-nya sendiri).
      */
     const val WUDHU = "wudhu"
+
+    /**
+     * Tanda "sudah dipelajari" untuk layar Tata cara tayamum — pasangan [WUDHU] sejak keduanya
+     * berpisah konten masing-masing (permintaan pengguna, 2026-12-31: *"di pisah masing2
+     * kontent"*). Jenis barisnya tetap `JenisBacaan.WUDHU` (panduan bersuci), dibedakan rujukannya.
+     */
+    const val TAYAMUM = "tayamum"
 
     // ---- Bentuk warisan: dua angka pada `Store.TAHLIL_PROG` ------------------------------------
 

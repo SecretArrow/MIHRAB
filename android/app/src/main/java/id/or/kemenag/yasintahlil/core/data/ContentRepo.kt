@@ -391,8 +391,33 @@ class ContentRepo(private val ctx: Context) {
             o.optString("sumber"), o.optString("kategori", d.optString("kategori", "")))
     }
 
-    /** Lafaz menjawab adzan beserta catatan kapan lafaz ini dibaca. */
-    fun menjawabAdzan(): AdzanDoa = adzanDoa("menjawab_adzan")
+    /**
+     * Daftar pasangan *menjawab adzan* (`adzan.json` → `menjawab_adzan.daftar`): tiap entri
+     * memuat lafaz yang diucapkan muadzin ([AdzanLafaz.muadzin]) beserta jawabannya.
+     *
+     * Dahulu bagian ini hanya memuat satu lafaz (la haula — jawaban dua seruan *hayya*) pada satu
+     * kartu berjudul "Doa sebelum adzan", sehingga layar tampak mengajarkan satu-satunya jawaban
+     * adzan ialah la haula — salah baca yang dilaporkan pengguna (2026-12-31: *"Doa sebelum adzan itu
+     * tampaknya salah???"*). Bentuk barunya memasangkan tiap lafaz muadzin dengan jawabannya:
+     * menyamai lafaz muadzin, kecuali pada dua seruan *hayya* yang dijawab la haula.
+     */
+    fun menjawabAdzan(): List<AdzanLafaz> {
+        val d = doc(BerkasKonten.ADZAN)
+        val bagian = d.getJSONObject("menjawab_adzan")
+        val defSumber = bagian.optString("sumber", "")
+        val defKategori = bagian.optString("kategori", d.optString("kategori", ""))
+        val arr = bagian.optJSONArray("daftar") ?: return emptyList()
+        return (0 until arr.length()).map { i ->
+            val o = arr.getJSONObject(i)
+            AdzanLafaz(o.getString("arab"), o.getString("latin"), o.optString("terjemahan"),
+                o.optInt("ulangi", 1), o.optString("sumber", defSumber),
+                o.optString("kategori", defKategori), o.optString("muadzin"))
+        }
+    }
+
+    /** Penjelas singkat bagian menjawab adzan dari bundel — kapan dan bagaimana jawabannya. */
+    fun menjawabAdzanCatatan(): String =
+        doc(BerkasKonten.ADZAN).getJSONObject("menjawab_adzan").optString("catatan")
 
     /** Sholawat yang dibaca setelah menjawab adzan (sebelum doa setelah adzan). */
     fun sholawatAdzan(): AdzanDoa = adzanDoa("sholawat_setelah_adzan")
@@ -404,7 +429,13 @@ class ContentRepo(private val ctx: Context) {
         }
     }
 
-    /** Panduan bersuci (wudhu, tayamum, pembatal) — langkah prosedural tanpa teks Arab. */
+    /**
+     * Panduan bersuci (wudhu, tayamum, pembatal) — langkah prosedural beserta lafaz niat/doanya.
+     *
+     * Lafaz niat & doa pada berkasnya dahulu sengaja kosong (menunggu verifikasi sumber resmi);
+     * sekarang terisi dari NU Online — tiap lafaz menyimpan `sumber` dan `sumber_url`-nya sendiri,
+     * dan entri tanpa lafaz (bundel lama) tetap terbaca sebagai `null`.
+     */
     fun panduanBersuci(): PanduanBersuci {
         val d = doc(BerkasKonten.WUDHU)
         fun langkah(key: String): List<Langkah> {
@@ -421,6 +452,14 @@ class ContentRepo(private val ctx: Context) {
         // Judul bagian dibaca dari objeknya sendiri (`wudhu.judul`, `tayamum.judul`); tanpa ini
         // layar mengetik headingnya sendiri dan keterangan di dalam judul berkasnya tak pernah tampil.
         fun judulBagian(key: String): String = d.optJSONObject(key)?.optString("judul").orEmpty()
+        // Lafaz (niat/doa) pada satu bagian — `null` bila bagian itu tanpa lafaz (bundel lama).
+        fun lafaz(bagian: String, kunci: String): AdzanDoa? {
+            val o = d.optJSONObject(bagian)?.optJSONObject(kunci) ?: return null
+            if (!o.has("arab")) return null
+            return AdzanDoa(o.optString("judul"), o.getString("arab"), o.getString("latin"),
+                o.optString("terjemahan"), waktu = o.optString("waktu"),
+                sumber = o.optString("sumber"), kategori = o.optString("kategori"))
+        }
         return PanduanBersuci(
             rukun = stringList("rukun"),
             wudhu = langkah("wudhu"),
@@ -430,6 +469,10 @@ class ContentRepo(private val ctx: Context) {
             catatanLafaz = d.optString("catatan_lafaz"),
             judulWudhu = judulBagian("wudhu"),
             judulTayamum = judulBagian("tayamum"),
+            niatWudhu = lafaz("wudhu", "niat"),
+            doaSetelahWudhu = lafaz("wudhu", "doa_setelah"),
+            niatTayamum = lafaz("tayamum", "niat"),
+            doaSetelahTayamum = lafaz("tayamum", "doa_setelah"),
             edisi = d.optString("edisi"),
         )
     }

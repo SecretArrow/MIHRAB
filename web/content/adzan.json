@@ -114,13 +114,63 @@
   "sumber_url": "https://sunnah.com/"
  },
  "menjawab_adzan": {
-  "arab": "لَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللهِ",
   "judul": "Menjawab adzan",
-  "catatan": "Menjawab setiap lafaz muadzin dengan lafaz yang sama; khusus pada seruan hayya 'alash-shalah dan hayya 'alal-falah jawabannya adalah lafaz di bawah ini, bukan mengikuti muadzin.",
-  "latin": "La haula wa la quwwata illa billah.",
+  "waktu": "Dibaca ketika adzan sedang dikumandangkan: jawab setiap lafaz tepat saat muadzin mengucapkannya, sampai adzan selesai.",
+  "catatan": "Asal jawabannya ialah menyamai lafaz muadzin; khusus pada dua seruan hayya 'alash-shalah dan hayya 'alal-falah jawabannya la haula wa la quwwata illa billah. Pada adzan Subuh, lafaz ash-shalatu khairun min an-naum yang ditambahkan muadzin juga dijawab sama.",
   "sumber": "HR Bukhari & Muslim",
-  "waktu": "Dibaca ketika adzan sedang dikumandangkan: jawab setiap lafaz saat muadzin mengucapkannya.",
-  "terjemahan": "Tidak ada daya dan kekuatan kecuali dengan Allah."
+  "sumber_url": "https://sunnah.com/bukhari:611",
+  "kategori": "hadis",
+  "daftar": [
+   {
+    "muadzin": "Allahu akbar",
+    "arab": "اللهُ أَكْبَرُ",
+    "latin": "Allahu akbar.",
+    "terjemahan": "Allah Maha Besar.",
+    "ulangi": 4
+   },
+   {
+    "muadzin": "Asyhadu alla ilaha illallah",
+    "arab": "أَشْهَدُ أَنْ لَا إِلٰهَ إِلَّا اللهُ",
+    "latin": "Asyhadu alla ilaha illallah.",
+    "terjemahan": "Aku bersaksi tidak ada tuhan selain Allah.",
+    "ulangi": 2
+   },
+   {
+    "muadzin": "Asyhadu anna Muhammadar rasulullah",
+    "arab": "أَشْهَدُ أَنَّ مُحَمَّدًا رَسُوْلُ اللهِ",
+    "latin": "Asyhadu anna Muhammadar rasulullah.",
+    "terjemahan": "Aku bersaksi bahwa Muhammad adalah utusan Allah.",
+    "ulangi": 2
+   },
+   {
+    "muadzin": "Hayya 'alash-shalah",
+    "arab": "لَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللهِ",
+    "latin": "La haula wa la quwwata illa billah.",
+    "terjemahan": "Tidak ada daya dan kekuatan kecuali dengan Allah.",
+    "ulangi": 2
+   },
+   {
+    "muadzin": "Hayya 'alal-falah",
+    "arab": "لَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللهِ",
+    "latin": "La haula wa la quwwata illa billah.",
+    "terjemahan": "Tidak ada daya dan kekuatan kecuali dengan Allah.",
+    "ulangi": 2
+   },
+   {
+    "muadzin": "Allahu akbar",
+    "arab": "اللهُ أَكْبَرُ",
+    "latin": "Allahu akbar.",
+    "terjemahan": "Allah Maha Besar.",
+    "ulangi": 2
+   },
+   {
+    "muadzin": "La ilaha illallah",
+    "arab": "لَا إِلٰهَ إِلَّا اللهُ",
+    "latin": "La ilaha illallah.",
+    "terjemahan": "Tidak ada tuhan selain Allah.",
+    "ulangi": 1
+   }
+  ]
  },
  "sumber_url": "https://sunnah.com/",
  "edisi": "Lafaz adzan/iqomah & doa dari hadis sahih; acuan Fasolatan Kemenag",

@@ -270,19 +270,24 @@ private fun bangunIndeks(repo: ContentRepo): List<SearchDoc> = buildList {
         }
     }
 
-    // Bacaan seputar adzan dan lafaz iqomah. Id tiga bacaan adzan memakai aturan yang sama dengan
+    // Bacaan seputar adzan dan lafaz iqomah. Id bacaan adzan memakai aturan yang sama dengan
     // kartunya di layarnya (jenis "doa" + kunci entri) — sebelumnya idnya jenis "adzan" + judul,
     // yang tidak pernah sama dengan id kartu manapun, sehingga favorit dari hasil pencarian tidak
-    // pernah menempel pada kartu bacaannya. Rutenya mengikuti layar baru tiap waktu bacaannya
-    // (2026-10-16): menjawab adzan di layar Doa sebelum adzan, sisanya di layar Doa setelah adzan.
+    // pernah menempel pada kartu bacaannya. Rutenya mengikuti layar tiap waktu bacaannya
+    // (2026-10-16): menjawab adzan di layarnya sendiri, sisanya di layar Doa setelah adzan.
+    // Menjawab adzan kini satu dokumen per pasangan lafaz (2026-12-31) — id kartunya pun bernomor
+    // urut seperti di layarnya, supaya favorit dari hasil pencarian menempel pada pasangannya.
+    repo.menjawabAdzan().forEachIndexed { i, l ->
+        add(SearchDoc(JenisBacaan.id(JenisBacaan.DOA, "menjawab_adzan${i + 1}"),
+            "${NamaLayar.MENJAWAB_ADZAN} — muadzin: ${l.muadzin}",
+            listOf(l.muadzin, l.terjemahan, l.latin, l.arab), Routes.DOA_SEBELUM_ADZAN))
+    }
     listOf(
-        "menjawab_adzan" to repo.menjawabAdzan(),
         "sholawat_adzan" to repo.sholawatAdzan(),
         "adzan" to repo.doaAdzan(),
     ).forEach { (kunci, doa) ->
-        val rute = if (kunci == "menjawab_adzan") Routes.DOA_SEBELUM_ADZAN else Routes.DOA_SETELAH_ADZAN
         add(SearchDoc(JenisBacaan.id(JenisBacaan.DOA, kunci), doa.judul,
-            listOf(doa.judul, doa.terjemahan, doa.latin, doa.arab), rute))
+            listOf(doa.judul, doa.terjemahan, doa.latin, doa.arab), Routes.DOA_SETELAH_ADZAN))
     }
     repo.iqomah().forEachIndexed { i, lafaz ->
         // Id lafaz memakai aturan bernomor urut 1 yang sama dengan kartunya di layar Iqomah —

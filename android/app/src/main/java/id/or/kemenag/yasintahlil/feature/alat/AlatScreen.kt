@@ -13,7 +13,6 @@ import androidx.compose.material.icons.filled.Event
 import androidx.compose.material.icons.filled.Explore
 import androidx.compose.material.icons.filled.NotificationsActive
 import androidx.compose.material.icons.filled.Schedule
-import androidx.compose.material.icons.filled.Timer
 import androidx.compose.material.icons.filled.TouchApp
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -27,9 +26,15 @@ import id.or.kemenag.yasintahlil.navigation.Routes
 
 /**
  * Menu Alat: perangkat penunjang ibadah dalam dua kelompok — "Waktu & arah" (jadwal, pengingat
- * adzan, iqomah, kompas kiblat, kalender) dan "Hitung & ingatan" (tasbih digital, kalkulator
- * zakat, tahlil almarhum — pindahan dari menu Ibadah, permintaan pengguna 2026-10-16: tab Alat
- * adalah rumah bagi penghitung dan hitungan, sementara menu Ibadah murni bacaan dan panduan).
+ * adzan, kompas kiblat, kalender) dan "Hitung & ingatan" (tasbih digital, kalkulator zakat, tahlil
+ * almarhum — pindahan dari menu Ibadah, permintaan pengguna 2026-10-16: tab Alat adalah rumah
+ * bagi penghitung dan hitungan, sementara menu Ibadah murni bacaan dan panduan).
+ *
+ * Iqomah sendiri pindah **ke menu Ibadah** (permintaan pengguna 2026-12-31: *"Iqomah pindahkan ke
+ * Ibadah (bukankah begini yang benar)???"*): layarnya memuat bacaan lafaz iqomah dan hitung mundur
+ * persiapannya sholat — ibadah, bukan alat bantu — dan rumahnya kini bersama bacaan seputar adzan
+ * di menu Ibadah.
+ *
  * Bentuk barisnya sama dengan menu Ibadah ([MenuBaris]) supaya kedua daftar itu terbaca sebagai
  * satu keluarga bentuk.
  *
@@ -54,7 +59,6 @@ fun AlatScreen(go: (String) -> Unit) {
         listOf(
             Triple(Routes.JADWAL, NamaLayar.JADWAL, Icons.Filled.Schedule),
             Triple(Routes.ADZAN, NamaLayar.ADZAN, Icons.Filled.NotificationsActive),
-            Triple(Routes.IQOMAH, NamaLayar.IQOMAH, Icons.Filled.Timer),
             Triple(Routes.KIBLAT, NamaLayar.KIBLAT, Icons.Filled.Explore),
             Triple(Routes.KALENDER, NamaLayar.KALENDER, Icons.Filled.DateRange),
         ).forEach { (rute, label, ikon) -> MenuBaris(label, ikon, { go(rute) }) }

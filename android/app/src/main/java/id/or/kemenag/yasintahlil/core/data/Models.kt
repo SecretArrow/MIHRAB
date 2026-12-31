@@ -113,6 +113,12 @@ data class AdzanLafaz(
     val sumber: String = "",
     /** Kategori sumber lafaz ([SumberKategori]); kosong = tidak diklaim. */
     val kategori: String = "",
+    /**
+     * Lafaz yang diucapkan muadzin — hanya diisi pada daftar *menjawab adzan*
+     * (`menjawab_adzan.daftar`), tempat tiap kartu berpasangan "muadzin berkata … → jawab …".
+     * Kosong pada lafaz adzan/iqomah yang berdiri sendiri.
+     */
+    val muadzin: String = "",
 )
 
 /** Doa/lafaz seputar adzan yang tampil di layar Doa Adzan (mis. menjawab adzan, sholawat). */
@@ -157,6 +163,17 @@ data class PanduanBersuci(
     val judulWudhu: String = "",
     /** Judul bagian tayamum (`wudhu.json` → `tayamum.judul`). Lihat [judulWudhu]. */
     val judulTayamum: String = "",
+    /**
+     * Lafaz niat wudhu (`wudhu.json` → `wudhu.niat`) — berasal dari NU Online (Seri Doa Wudhu),
+     * kategori tradisi. Kosong pada bundel lama yang belum memuat lafaznya.
+     */
+    val niatWudhu: AdzanDoa? = null,
+    /** Doa setelah wudhu (`wudhu.json` → `wudhu.doa_setelah`) — HR Muslim & Ibnu as-Sunni. */
+    val doaSetelahWudhu: AdzanDoa? = null,
+    /** Lafaz niat tayamum (`wudhu.json` → `tayamum.niat`) — NU Online Lampung. */
+    val niatTayamum: AdzanDoa? = null,
+    /** Doa setelah tayamum (`wudhu.json` → `tayamum.doa_setelah`) — doa bersuci yang sama. */
+    val doaSetelahTayamum: AdzanDoa? = null,
     /**
      * Provenans tingkat modul (`wudhu.json` → `edisi`) — kerangka mana yang diikuti.
      *

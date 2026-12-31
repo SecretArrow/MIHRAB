@@ -117,7 +117,7 @@ object RuteKonten {
             Routes.YASIN -> NamaLayar.YASIN
             Routes.TAHLIL -> NamaLayar.TAHLIL
             Routes.DZIKIR -> NamaLayar.DZIKIR
-            Routes.DOA_SEBELUM_ADZAN -> NamaLayar.DOA_SEBELUM_ADZAN
+            Routes.DOA_SEBELUM_ADZAN -> NamaLayar.MENJAWAB_ADZAN
             Routes.LAFAZ_ADZAN -> NamaLayar.LAFAZ_ADZAN
             Routes.DOA_SETELAH_ADZAN -> NamaLayar.DOA_SETELAH_ADZAN
             Routes.IQOMAH -> NamaLayar.IQOMAH

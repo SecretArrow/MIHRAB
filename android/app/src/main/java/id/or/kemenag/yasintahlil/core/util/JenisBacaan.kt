@@ -61,9 +61,9 @@ object JenisBacaan {
 
     /**
      * Jenis yang dipakai **hanya** untuk menyimpan progres ("sudah dibaca/selesai"), bukan favorit
-     * atau riwayat: panduan sholat per-sholat dan panduan wudhu. Keduanya tidak punya layar yang
-     * dapat dituju tanpa argumen — rincian sholat butuh id, dan langkah wudhu tinggal di satu layar
-     * bersama tayamum — sehingga sengaja **tidak** masuk [BERPETA].
+     * atau riwayat: panduan sholat per-sholat dan panduan bersuci (wudhu & tayamum). Keduanya tidak
+     * punya layar yang dapat dituju tanpa argumen — rincian sholat butuh id, dan panduan bersuci
+     * dibedakan rujukan barisnya (`wudhu`/`tayamum`) — sehingga sengaja **tidak** masuk [BERPETA].
      */
     const val SHOLAT = "sholat"
     const val WUDHU = "wudhu"

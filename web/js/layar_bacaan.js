@@ -1,5 +1,5 @@
 /* MIHRAB Web — layar bacaan: Tahlil, Dzikir, DzikirGroup, Yasin, Sholat, SholatDetail,
- * Sholat Ghaib, Sholat Jenazah, Wudhu, Doa sebelum adzan, Lafaz Adzan, Doa setelah adzan,
+ * Sholat Ghaib, Sholat Jenazah, Wudhu (menu + wudhu/cara + wudhu/tayamum), Menjawab adzan, Adzan,
  * Iqomah (dengan timer). Port layar-per-layar dari feature/* Android — nama layar mengikuti
  * NamaLayar.kt, konten dari bundel yang disinkronkan, keadaan pengguna di localStorage.
  */
@@ -818,42 +818,58 @@ Layar["sholat-ghaib"] = (wadah) =>
 Layar["sholat-jenazah"] = (wadah) =>
   layarTakbir(wadah, { berkas: "sholat_jenazah.json", ruteKet: "jenazah", chipGender: 2, labelPenuh: "Layar penuh" });
 
-/* ═══ Wudhu & Tayamum (feature/sholat/WudhuScreen) ════════════════════════════════════════ */
+/* ═══ Wudhu & Tayamum (feature/sholat/WudhuScreen) — menu dua baris + dua konten ═══════════ */
 
+// Menu Wudhu & Tayamum (permintaan pengguna 2026-12-31: "di buatkan submenu didalamnya dan
+// di pisah masing2 kontent"): dua konten bersuci berdiri sendiri, lengkap dengan lafaz niat
+// dan doanya dari bundel wudhu.json (NU Online + HR Muslim & Ibnu as-Sunni).
 Layar.wudhu = async (wadah) => {
   const w = await Konten.baca("wudhu.json");
   kepalaLayar(wadah, "Wudhu & Tayamum", { info: "wudhu" });
   const kolom = kolomLayar(wadah);
   if (w.edisi) kolom.appendChild(kartuKeterangan(w.edisi));
-  bagianJudul("Rukun wudhu", kolom);
-  const kotakRukun = kartuIsi((d) => {
-    (w.rukun || []).forEach((r, i) => d.appendChild(el("p", "bullet", `${i + 1}. ${r}`)));
-  });
-  kolom.appendChild(kotakRukun);
-  bagianJudul(w.wudhu?.judul || "Tata cara wudhu", kolom);
-  (w.wudhu?.langkah || []).forEach((l) => {
+  kolom.append(
+    menuBaris("💧", w.wudhu?.judul || "Tata cara wudhu",
+      "Niat, langkah, rukun, doa setelah wudhu, dan yang membatalkannya",
+      () => Router.go("wudhu/cara")),
+    menuBaris("🌾", w.tayamum?.judul || "Tata cara tayamum",
+      "Niat, langkah-langkah, dan doa setelah tayamum",
+      () => Router.go("wudhu/tayamum")),
+  );
+};
+
+// Satu konten bersuci (wudhu pada "wudhu/cara", tayamum pada "wudhu/tayamum") — pasangan web
+// kerangka BersuciLayar Android: niat, langkah-langkah, doa setelahnya, isi khas tiap konten,
+// dan tanda "sudah dipelajari" yang rujukan barisnya dibedakan supaya keduanya tak saling timpa.
+Layar["wudhu/:id"] = async (wadah, { id: bagian }) => {
+  const w = await Konten.baca("wudhu.json");
+  const wudhu = bagian !== "tayamum";
+  const b = wudhu ? (w.wudhu || {}) : (w.tayamum || {});
+  kepalaLayar(wadah, b.judul || (wudhu ? "Tata cara wudhu" : "Tata cara tayamum"), { info: "wudhu" });
+  const kolom = kolomLayar(wadah);
+  if (b.niat) kolom.appendChild(Kartu.buat({ id: `niat:bersuci_${bagian}`, ...b.niat }));
+  bagianJudul("Langkah-langkah", kolom);
+  (b.langkah || []).forEach((l) => {
     kolom.appendChild(kartuIsi((d) => {
       d.appendChild(el("h3", null, l.judul));
       d.appendChild(lencana(`Langkah ${l.no}`));
       d.appendChild(el("p", null, l.keterangan));
     }));
   });
-  bagianJudul(w.tayamum?.judul || "Tata cara tayamum", kolom);
-  (w.tayamum?.langkah || []).forEach((l) => {
-    kolom.appendChild(kartuIsi((d) => {
-      d.appendChild(el("h3", null, l.judul));
-      d.appendChild(lencana(`Langkah ${l.no}`));
-      d.appendChild(el("p", null, l.keterangan));
-    }));
-  });
-  bagianJudul("Yang membatalkan wudhu", kolom);
-  const kotakBatal = kartuIsi((d) => {
-    (w.pembatal || []).forEach((p) => d.appendChild(el("p", "bullet", "• " + p)));
-  });
-  kolom.appendChild(kotakBatal);
-  if (w.catatan_mazhab) kolom.appendChild(el("p", "kecil", w.catatan_mazhab));
-  if (w.catatan_lafaz) kolom.appendChild(el("p", "kecil", w.catatan_lafaz));
-  const progresKey = "wudhu:wudhu";
+  if (b.doa_setelah) kolom.appendChild(Kartu.buat({ id: `doa:bersuci_${bagian}`, ...b.doa_setelah }));
+  if (wudhu) {
+    bagianJudul("Rukun wudhu", kolom);
+    const kotakRukun = kartuIsi((d) => {
+      (w.rukun || []).forEach((r, i) => d.appendChild(el("p", "bullet", `${i + 1}. ${r}`)));
+    });
+    kolom.appendChild(kotakRukun);
+    bagianJudul("Yang membatalkan wudhu", kolom);
+    const kotakBatal = kartuIsi((d) => {
+      (w.pembatal || []).forEach((p) => d.appendChild(el("p", "bullet", "• " + p)));
+    });
+    kolom.appendChild(kotakBatal);
+  }
+  const progresKey = `wudhu:${bagian}`;
   const barisSelesai = el("div", "chip");
   const gambarSelesai = () => {
     barisSelesai.textContent = "";
@@ -870,6 +886,7 @@ Layar.wudhu = async (wadah) => {
   };
   gambarSelesai();
   kolom.appendChild(barisSelesai);
+  if (w.catatan_lafaz) kolom.appendChild(el("p", "kecil", w.catatan_lafaz));
 };
 
 /* ═══ Adzan & Iqomah (feature/adzan) ══════════════════════════════════════════════════════ */
@@ -930,14 +947,19 @@ Layar.adzan = async (wadah) => {
 
 Layar["adzan-doasebelum"] = async (wadah) => {
   const a = await Konten.baca("adzan.json");
-  kepalaLayar(wadah, "Doa sebelum adzan");
+  // Nama layarnya "Menjawab adzan" (permintaan pengguna 2026-12-31: "Doa sebelum adzan itu
+  // tampaknya salah???") — bacaannya hidup KETIKA adzan berkumandang dan berbentuk pasangan
+  // "lafaz muadzin → jawabannya", bukan satu doa utuh sebelum adzan. Rutenya tetap
+  // "adzan-doasebelum" agar tautan/favorit lama tetap mendarat di pintu yang benar.
+  kepalaLayar(wadah, "Menjawab adzan", { info: "doa_sebelum_adzan" });
   const kolom = kolomLayar(wadah);
   const m = a.menjawab_adzan || {};
-  kolom.appendChild(Kartu.buat({
-    id: "doa:menjawab_adzan", judul: m.judul || "Doa menjawab adzan",
-    arab: m.arab, latin: m.latin, terjemahan: m.terjemahan, sumber: m.sumber,
-  }));
-  if (m.catatan) kolom.appendChild(el("p", "kecil", m.catatan));
+  if (m.sumber) kolom.appendChild(kartuKeterangan(m.sumber));
+  (m.daftar || []).forEach((l, i) => {
+    kolom.appendChild(Kartu.buat({
+      id: `doa:menjawab_adzan${i + 1}`, judul: `Muadzin: ${l.muadzin}`, ...l,
+    }));
+  });
 };
 
 Layar["adzan-lafaz"] = async (wadah) => {

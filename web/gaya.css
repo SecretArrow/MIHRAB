@@ -559,6 +559,11 @@ body.layar-penuh main#layar { padding-bottom: 20px; }
 .syarat-sholat summary { cursor: pointer; font-weight: 600; color: var(--hijau); }
 
 /* Jadwal */
+.kartu-atur-jadwal .atur-baris { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 7px 0; flex-wrap: wrap; }
+.atur-label { color: var(--teks-lembut); font-size: 0.92rem; }
+.atur-nilai { font-weight: 600; }
+.atur-opsi { border-top: 1px dashed var(--garis); margin-top: 2px; }
+.atur-opsi:empty { display: none; }
 .dropdown summary {
   cursor: pointer; list-style: none; background: var(--kartu); border: 1px solid var(--garis);
   border-radius: 12px; padding: 10px 14px; font-weight: 600;
@@ -574,6 +579,10 @@ body.layar-penuh main#layar { padding-bottom: 20px; }
 
 /* Kalender */
 .kalender-nav { display: flex; align-items: center; justify-content: space-between; }
+/* Pad hari ini — satu baris: Masehi rata kiri, Hijriah + weton rata kanan (2026-12-31). */
+.kalender-pad { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; flex-wrap: wrap; }
+.kalender-pad-masehi { font-weight: 600; }
+.kalender-pad-sisi { color: var(--hijau); font-weight: 600; text-align: right; }
 .kalender-bulan { font-weight: 600; }
 .kalender-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 3px; }
 .kalender-hari {
@@ -602,17 +611,31 @@ body.layar-penuh main#layar { padding-bottom: 20px; }
 .besar-ket { color: #c0392b; font-weight: 600; margin: 0; }
 .puasa-ket { color: var(--hijau); margin: 0; }
 
-/* Tasbih digital */
+/* Tasbih digital — cincin kemajuan (2026-12-31): bilah emas mengitari tombol sesuai hitungan
+   terhadap target putaran yang sedang berjalan, lewat conic-gradient pada var --p (persen).
+   Cincinnya dilukis ::before yang dimask radial menyisakan pita 10px di tepi tombol — isi
+   tombolnya tetap latar polos dan angkanya terbaca di atasnya. Tanpa elemen tambahan, sehingga
+   logika geser/tarik tombol (posisi kiri-atas 220px) tak berubah. */
 .tasbih-arena { position: relative; width: 100%; height: 440px; }
 .tasbih-lingkar {
   position: absolute; width: 220px; height: 220px; border-radius: 999px;
-  border: 4px solid color-mix(in srgb, var(--hijau) 30%, transparent);
-  background: var(--kotak-lembut); cursor: pointer; color: var(--teks);
+  background: var(--kotak-lembut);
+  box-shadow: 0 4px 14px rgb(0 0 0 / 0.16);
+  cursor: pointer; color: var(--teks);
   display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px;
   font: inherit; user-select: none; -webkit-user-select: none; touch-action: none;
+  transition: transform 0.08s ease;
 }
+.tasbih-lingkar::before {
+  content: ""; position: absolute; inset: 0; border-radius: 999px; pointer-events: none;
+  background: conic-gradient(var(--emas) calc(var(--p, 0) * 1%),
+    color-mix(in srgb, var(--emas) 18%, transparent) 0);
+  -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 10px), #000 calc(100% - 9px));
+  mask: radial-gradient(farthest-side, transparent calc(100% - 10px), #000 calc(100% - 9px));
+}
+.tasbih-lingkar:active { transform: scale(0.96); }
 .tasbih-lingkar.digeser { transform: scale(1.06); box-shadow: 0 18px 36px rgb(0 0 0 / 0.28); z-index: 2; }
-.tasbih-lingkar.tercapai { background: var(--hijau); color: #fff; border-color: var(--hijau-tua); }
+.tasbih-lingkar.tercapai { background: var(--hijau); color: #fff; }
 .tasbih-angka { font-size: 3rem; font-weight: 700; }
 .tasbih-sub { font-size: 0.9rem; opacity: 0.8; }
 .kisi-stat { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }

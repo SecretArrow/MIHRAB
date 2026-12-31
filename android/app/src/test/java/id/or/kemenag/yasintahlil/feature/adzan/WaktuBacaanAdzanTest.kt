@@ -55,11 +55,19 @@ class WaktuBacaanAdzanTest {
      * tanpa entri di bundel maupun gate. Tanpa arah kedua, uji lain tak akan pernah menyentuhnya —
      * semuanya berjalan dari daftar yang kebetulan sudah terdaftar — sehingga layar dapat memanggil
      * bacaan yang bundelnya tak punya, dan kartunya kosong tanpa satu pun galat.
+     *
+     * *Menjawab adzan* kini daftar berpasangan dengan pembacanya sendiri (2026-12-31: layarnya
+     * memasangkan tiap lafaz muadzin dengan jawabannya, bukan lagi satu kartu) — ia dibaca lewat
+     * `getJSONObject("menjawab_adzan")` pada fungsi khususnya, bukan lewat `adzanDoa()` yang
+     * memang bentuk satu-entri.
      */
     @Test
     fun setiapEntriDibacaRepo() {
         val repo = sumber(repoRel)
-        entri.forEach { (k, pembaca) ->
+        assertTrue("repo tidak membaca daftar 'menjawab_adzan' lewat pembacanya sendiri",
+            repo.contains("getJSONObject(\"menjawab_adzan\")"))
+        assertTrue("pembaca daftar menjawab adzan hilang dari repo", repo.contains("fun menjawabAdzan()"))
+        entri.filter { it.first != "menjawab_adzan" }.forEach { (k, pembaca) ->
             assertTrue("repo tidak membaca entri '$k' (diharapkan $pembaca)",
                 repo.contains("adzanDoa(\"$k\")"))
         }
@@ -68,7 +76,7 @@ class WaktuBacaanAdzanTest {
         assertEquals(
             "pembaca adzan di ContentRepo berbeda dari kunci yang dituntut gate konten — " +
                 "pembaca tanpa entri di bundel akan menampilkan bacaan kosong tanpa galat",
-            kunciGateAdzan(), dariRepo,
+            kunciGateAdzan() - "menjawab_adzan", dariRepo,
         )
     }
 
@@ -84,8 +92,10 @@ class WaktuBacaanAdzanTest {
         assertFalse("layar kembali menampilkan 'Kapan dibaca:'", layar.contains("Kapan dibaca:"))
         assertFalse("layar membaca field waktu lagi",
             Regex("""entri\.waktu\b""").containsMatchIn(layar))
-        // Ketiga bacaan tetap lewat jalur render yang sama; sebelumnya dua entri dirender langsung
-        // dan catatan pada entri lain akan terlewat tanpa jejak.
+        // Seluruh bacaan tetap lewat jalur render yang sama untuk tiap bentuknya: menjawab adzan
+        // (daftar berpasangan) lewat BacaanCard seperti lafaz adzan/iqomah, sholawat & doa lewat
+        // KartuDoa. Sebelumnya dua entri dirender langsung dan catatan pada entri lain terlewat
+        // tanpa jejak.
         entri.forEach { (_, pembaca) ->
             assertTrue("layar tidak memuat bacaan lewat $pembaca", layar.contains(pembaca))
         }
@@ -95,9 +105,14 @@ class WaktuBacaanAdzanTest {
         val jalur = Regex("""KartuDoa\(JenisBacaan\.id\(""").findAll(layar).count()
         assertTrue(
             "bacaan tidak dirender lewat satu jalur bersama (ditemukan $jalur panggilan KartuDoa, " +
-                "diharapkan ${entri.size})",
-            jalur >= entri.size,
+                "diharapkan 2 untuk sholawat & doa setelah adzan)",
+            jalur >= 2,
         )
+        // Daftar menjawab adzan dirender lewat BacaanCard — satu kartu per pasangan muadzin→jawaban,
+        // bukan lewat KartuDoa yang bentuknya satu-entri.
+        assertTrue("daftar menjawab adzan tidak dirender lewat BacaanCard",
+            Regex("""BacaanCard\(\s*JenisBacaan\.id\(JenisBacaan\.DOA, \"menjawab_adzan""")
+                .containsMatchIn(layar))
     }
 
     /** Catatan bundel tidak boleh kembali dirender di bawah kartu (permintaan pengguna 2026-12-23). */

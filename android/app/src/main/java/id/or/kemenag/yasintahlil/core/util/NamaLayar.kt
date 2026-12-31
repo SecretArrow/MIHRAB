@@ -97,11 +97,16 @@ object NamaLayar {
     const val ADZAN = "Adzan & Pengingat"
 
     /**
-     * Tiga bacaan seputar adzan (permintaan pengguna, 2026-10-16): masing-masing kini layar
-     * sendiri pada bagian "Adzan" di menu Ibadah — dahulu ketiganya menumpuk di satu layar
-     * "Doa Adzan" yang mencampur bacaan sebelum, saat, dan sesudah adzan.
+     * Bacaan seputar adzan (permintaan pengguna, 2026-10-16): masing-masing layar sendiri pada
+     * bagian "Adzan" di menu Ibadah — dahulu ketiganya menumpuk di satu layar "Doa Adzan" yang
+     * mencampur bacaan sebelum, saat, dan sesudah adzan.
+     *
+     * Nama layar ini dibetulkan atas permintaan pengguna (2026-12-31: *"Doa sebelum adzan itu
+     * tampaknya salah???"*): bacaannya dibaca **ketika** adzan berkumandang — menjawab tiap lafaz
+     * muadzin — sehingga menyebutnya "sebelum adzan" menyesatkan; tidak pula ia satu doa utuh,
+     * melainkan rangkaian jawaban atas lafaz-lafaz muadzin.
      */
-    const val DOA_SEBELUM_ADZAN = "Doa sebelum adzan"
+    const val MENJAWAB_ADZAN = "Menjawab adzan"
 
     /**
      * "Adzan" — layar lafaz adzannya. Berbeda dari [ADZAN] yang merupakan layar **pengaturan**

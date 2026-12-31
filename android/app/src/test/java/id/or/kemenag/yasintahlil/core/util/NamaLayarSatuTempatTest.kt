@@ -56,7 +56,7 @@ class NamaLayarSatuTempatTest {
         "GHAIB" to ("feature/sholat/GhaibScreen.kt" to "GHAIB"),
         "JENAZAH" to ("feature/sholat/JenazahScreen.kt" to "JENAZAH"),
         "DZIKIR" to ("feature/dzikir/DzikirScreen.kt" to "DZIKIR"),
-        "DOA_SEBELUM_ADZAN" to ("feature/adzan/IqomahDoaScreen.kt" to "DOA_SEBELUM_ADZAN"),
+        "DOA_SEBELUM_ADZAN" to ("feature/adzan/IqomahDoaScreen.kt" to "MENJAWAB_ADZAN"),
         "LAFAZ_ADZAN" to ("feature/adzan/LafazAdzanScreen.kt" to "LAFAZ_ADZAN"),
         "DOA_SETELAH_ADZAN" to ("feature/adzan/IqomahDoaScreen.kt" to "DOA_SETELAH_ADZAN"),
         "IQOMAH" to ("feature/adzan/IqomahDoaScreen.kt" to "IQOMAH"),
@@ -109,7 +109,7 @@ class NamaLayarSatuTempatTest {
         assertEquals("Sholat Ghaib", NamaLayar.GHAIB)
         assertEquals("Sholat Jenazah", NamaLayar.JENAZAH)
         assertEquals("Adzan & Pengingat", NamaLayar.ADZAN)
-        assertEquals("Doa sebelum adzan", NamaLayar.DOA_SEBELUM_ADZAN)
+        assertEquals("Menjawab adzan", NamaLayar.MENJAWAB_ADZAN)
         assertEquals("Adzan", NamaLayar.LAFAZ_ADZAN)
         assertEquals("Doa setelah adzan", NamaLayar.DOA_SETELAH_ADZAN)
         assertEquals("Iqomah", NamaLayar.IQOMAH)
@@ -137,7 +137,7 @@ class NamaLayarSatuTempatTest {
             NamaLayar.BERANDA, NamaLayar.IBADAH, NamaLayar.ALAT, NamaLayar.PENGATURAN,
             NamaLayar.YASIN, NamaLayar.TAHLIL, NamaLayar.DZIKIR, NamaLayar.SHOLAT,
             NamaLayar.WUDHU, NamaLayar.GHAIB, NamaLayar.JENAZAH, NamaLayar.ADZAN,
-            NamaLayar.DOA_SEBELUM_ADZAN, NamaLayar.LAFAZ_ADZAN, NamaLayar.DOA_SETELAH_ADZAN,
+            NamaLayar.MENJAWAB_ADZAN, NamaLayar.LAFAZ_ADZAN, NamaLayar.DOA_SETELAH_ADZAN,
             NamaLayar.IQOMAH, NamaLayar.JADWAL, NamaLayar.KIBLAT,
             NamaLayar.SEARCH, NamaLayar.FAVORIT, NamaLayar.TENTANG, NamaLayar.PEMBARUAN_KONTEN,
             NamaLayar.TASBIH, NamaLayar.ASMAUL, NamaLayar.ZAKAT, NamaLayar.KALENDER,
@@ -158,7 +158,7 @@ class NamaLayarSatuTempatTest {
             NamaLayar.BERANDA, NamaLayar.IBADAH, NamaLayar.ALAT, NamaLayar.PENGATURAN,
             NamaLayar.YASIN, NamaLayar.TAHLIL, NamaLayar.DZIKIR, NamaLayar.SHOLAT,
             NamaLayar.WUDHU, NamaLayar.GHAIB, NamaLayar.JENAZAH, NamaLayar.ADZAN,
-            NamaLayar.DOA_SEBELUM_ADZAN, NamaLayar.LAFAZ_ADZAN, NamaLayar.DOA_SETELAH_ADZAN,
+            NamaLayar.MENJAWAB_ADZAN, NamaLayar.LAFAZ_ADZAN, NamaLayar.DOA_SETELAH_ADZAN,
             NamaLayar.IQOMAH, NamaLayar.JADWAL, NamaLayar.KIBLAT,
             NamaLayar.SEARCH, NamaLayar.FAVORIT, NamaLayar.TENTANG, NamaLayar.PEMBARUAN_KONTEN,
             NamaLayar.TASBIH, NamaLayar.ASMAUL, NamaLayar.ZAKAT, NamaLayar.KALENDER,
@@ -218,7 +218,7 @@ class NamaLayarSatuTempatTest {
     }
 
     /**
-     * Berkas yang memuat **beberapa** layar (Iqomah, Doa sebelum adzan, dan Doa setelah adzan
+     * Berkas yang memuat **beberapa** layar (Iqomah, Menjawab adzan, dan Doa setelah adzan
      * tinggal di satu berkas) harus menyebut nama yang benar di **masing-masing** judulnya, bukan
      * satu nama untuk semuanya. Lafaz adzan berkasnya sendiri (LafazAdzanScreen.kt) dan ikut
      * diperiksa `judulLayarMemuatNamanyaSendiri` lewat peta tujuan.
@@ -229,8 +229,8 @@ class NamaLayarSatuTempatTest {
         assertEquals("jumlah judul di IqomahDoaScreen.kt berubah", 3, jendela.size)
         assertTrue("judul Iqomah tidak memakai NamaLayar.IQOMAH",
             jendela.any { it.contains("NamaLayar.IQOMAH") })
-        assertTrue("judul Doa sebelum adzan tidak memakai NamaLayar.DOA_SEBELUM_ADZAN",
-            jendela.any { it.contains("NamaLayar.DOA_SEBELUM_ADZAN") })
+        assertTrue("judul Menjawab adzan tidak memakai NamaLayar.MENJAWAB_ADZAN",
+            jendela.any { it.contains("NamaLayar.MENJAWAB_ADZAN") })
         assertTrue("judul Doa setelah adzan tidak memakai NamaLayar.DOA_SETELAH_ADZAN",
             jendela.any { it.contains("NamaLayar.DOA_SETELAH_ADZAN") })
     }
@@ -288,7 +288,7 @@ class NamaLayarSatuTempatTest {
             // Tahlil menunjuk TAHLIL_PILIH — tampil layar pilihan susunan dulu, seperti ubin
             // Aksi cepat Beranda; namanya tetap TAHLIL bagi pengguna.
             setOf("YASIN", "TAHLIL_PILIH", "SHOLAT", "WUDHU", "DZIKIR",
-                "DOA_SEBELUM_ADZAN", "LAFAZ_ADZAN", "DOA_SETELAH_ADZAN",
+                "DOA_SEBELUM_ADZAN", "LAFAZ_ADZAN", "DOA_SETELAH_ADZAN", "IQOMAH",
                 "SEARCH", "FAVORIT", "ASMAUL", "KHATAMAN"),
         )
         periksa(
@@ -300,7 +300,7 @@ class NamaLayarSatuTempatTest {
             // dan di ikon Pencarian pada kepala beranda. Tasbih, zakat, dan tahlil almarhum
             // pindah ke sini dari menu Ibadah (2026-10-16) — penghitung dan hitungan rumahnya
             // di tab Alat.
-            setOf("KIBLAT", "JADWAL", "ADZAN", "IQOMAH", "KALENDER", "TASBIH", "ZAKAT", "ALMARHUM"),
+            setOf("KIBLAT", "JADWAL", "ADZAN", "KALENDER", "TASBIH", "ZAKAT", "ALMARHUM"),
         )
         periksa(
             "SholatDetailScreen.kt",

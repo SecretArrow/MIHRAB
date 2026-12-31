@@ -1,5 +1,6 @@
 package id.or.kemenag.yasintahlil.feature.kalender
 
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -159,24 +160,43 @@ fun KalenderScreen(go: (String) -> Unit) {
 }
 
 /**
- * Kartu ringkasan hari ini: Masehi (judul), Hijriah dengan koreksi (lencana), dan weton —
- * hari + pasaran saja; bulan-tahun Jawa ("Jumadilawal 1370") tidak lagi ditampilkan.
+ * Kartu ringkasan hari ini — **satu baris** (permintaan pengguna, 2026-12-31: *"buat pad kalender
+ * jadi 1 baris … buat ada yang rata kanan dan kiri"*): tanggal Masehi di **kiri**, Hijriah dan
+ * weton (hari + pasaran) di **kanan**, dipisah pengisi ruang — bukan tiga baris bertumpuk. Weton
+ * tetap memakai warna pokok supaya baris kanannya tidak terbaca sebagai keterangan kecil; bulan-
+ * tahun Jawa ("Jumadilawal 1370") tidak ditampilkan, seperti sebelumnya.
  */
 @Composable
 private fun KartuHariIni(t: LocalDate, koreksi: Int) {
     val (hHari, hBulan, hTahun) = HijriCalc.from(keKalender(t), koreksi)
-    KartuEntri(
-        judul = KalenderJawa.tanggalIndo(t),
-        lencana = listOf("${hHari} ${HijriCalc.bulan[hBulan - 1]} $hTahun H"),
-        isi = {
+    // Kartu polos (bukan `KartuEntri`) — bentuk satu barisnya tak butuh judul di atas dan lencana
+    // terpisah; rata kirinya Masehi, rata kanannya Hijriah + weton, dalam satu kartu yang sama
+    // dengan kisi di bawahnya.
+    Card(
+        Modifier.fillMaxWidth().padding(vertical = 3.dp),
+        shape = MaterialTheme.shapes.large,
+        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
+        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
+    ) {
+        Row(
+            Modifier.fillMaxWidth().padding(14.dp),
+            horizontalArrangement = Arrangement.spacedBy(8.dp),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
             Text(
-                KalenderJawa.weton(t),
+                KalenderJawa.tanggalIndo(t),
+                style = MaterialTheme.typography.titleMedium,
+                fontWeight = FontWeight.SemiBold,
+                modifier = Modifier.weight(1f),
+            )
+            Text(
+                "${hHari} ${HijriCalc.bulan[hBulan - 1]} $hTahun H • ${KalenderJawa.weton(t)}",
                 style = MaterialTheme.typography.titleMedium,
                 color = MaterialTheme.colorScheme.primary,
-                modifier = Modifier.padding(top = 6.dp),
+                textAlign = TextAlign.End,
             )
-        },
-    )
+        }
+    }
 }
 
 /** Kisi satu bulan: kepala tujuh **nama hari penuh** (Minggu duluan — urutan [KalenderJawa.HARI]). */

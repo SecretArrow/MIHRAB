@@ -2,29 +2,23 @@ package id.or.kemenag.yasintahlil.feature.asmaul
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
-import androidx.compose.foundation.text.KeyboardOptions
-import androidx.compose.material3.Button
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import id.or.kemenag.yasintahlil.core.designsystem.*
 import id.or.kemenag.yasintahlil.core.util.NamaLayar
 import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
 /**
@@ -39,9 +33,10 @@ import kotlinx.coroutines.withContext
  * menampilkan keadaan memuat, dan bila berkasnya gagal dibaca, keadaan gagal dengan tombol
  * coba lagi — bukan daftar kosong yang tampak seperti "99 nama hilang tiga".
  *
- * Mencari nama tertentu bukan tugas kotak cari di layar ini (pencarian teks terpusat di layar
- * Pencarian, dan kotak cari per layar sudah lama dibubarkan): cukup lompat ke nomornya — pola
- * "Ke ayat" milik Surat Yasin, satu baris isian angka yang langsung menggulir daftarnya.
+ * Kotak cari hidup di layar ini sejak permintaan pengguna (2026-12-31: *"di Asmaul Husna beri
+ * kolom search"*) — menggantikan isian "Nama ke-" + tombol "Ke nama": satu isian yang sama
+ * menampung dua maksud (angka = nomor nama, selain itu nama/artinya), dan daftarnya menyaring
+ * langsung ketika pengguna mengetik, bukan menunggu tombol ditekan.
  *
  * [go] dipertahankan di tanda tangan karena `AppNav` memanggilnya seragam untuk seluruh layar;
  * layar ini belum punya tujuan lain yang perlu dibuka dari sini (pola yang sama dengan layar
@@ -50,11 +45,10 @@ import kotlinx.coroutines.withContext
 @Composable
 fun AsmaulHusnaScreen(go: (String) -> Unit) {
     val ctx = LocalContext.current
-    // Lompat ke nomor nama: isian angkanya tahan putar layar supaya pengguna tidak mengetik
-    // ulang nomornya hanya karena perangkat diputar (penjaga KeadaanLayarSaatDiputarTest).
-    var lompat by rememberSaveable { mutableStateOf("") }
+    // Isian cari: tahan putar layar supaya pengguna tidak mengetik ulang kriterianya hanya
+    // karena perangkat diputar (penjaga KeadaanLayarSaatDiputarTest).
+    var cari by rememberSaveable { mutableStateOf("") }
     val listState = rememberLazyListState()
-    val scope = rememberCoroutineScope()
 
     var daftar by remember { mutableStateOf<AsmaulData.Daftar?>(null) }
     var gagal by remember { mutableStateOf(false) }
@@ -88,51 +82,53 @@ fun AsmaulHusnaScreen(go: (String) -> Unit) {
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
                 }
-                Row(
-                    Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.spacedBy(8.dp),
-                    verticalAlignment = Alignment.CenterVertically,
-                ) {
-                    OutlinedTextField(
-                        lompat,
-                        { lompat = it.filter(Char::isDigit).take(2) },
-                        label = { Text("Nama ke-") },
-                        singleLine = true,
-                        keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
-                        modifier = Modifier.weight(1f),
-                    )
-                    Button(onClick = {
-                        // Lompatan diselesaikan lewat efek: menggulir dari dalam komposisi
-                        // langsung tidak boleh — daftar belum tentu terukur saat baris ini
-                        // disusun (pola "Ke ayat" Yasin).
-                        lompat.toIntOrNull()?.let { no ->
-                            // Batas bawah `coerceAtLeast(0)` menjaga daftar yang ternyata
-                            // kosong — `coerceIn(0, -1)` melempar, dan satu berkas rusak tidak
-                            // boleh meruntuhkan seluruh layarnya.
-                            val idx = (no - 1).coerceIn(0, d.nama.lastIndex.coerceAtLeast(0))
-                            scope.launch { listState.animateScrollToItem(idx) }
-                        }
-                    }) {
-                        Text("Ke nama")
-                    }
-                }
+                OutlinedTextField(
+                    cari,
+                    { cari = it },
+                    label = { Text("Cari nama / arti / nomor") },
+                    singleLine = true,
+                    modifier = Modifier.fillMaxWidth(),
+                )
 
-                LazyColumn(state = listState) {
-                    items(d.nama, key = { it.no }) { n ->
-                        // `isi` disebut bernama: parameter terakhir KartuEntri adalah `aksi`,
-                        // dan lambda ekor tanpa nama akan mendarat di sana.
-                        KartuEntri(judul = n.latin, lencana = listOf("${n.no}"), isi = {
-                            ArabText(n.arab, 28f, modifier = Modifier.padding(top = 8.dp))
-                            Text(
-                                n.arti,
-                                style = MaterialTheme.typography.bodyMedium,
-                                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                                modifier = Modifier.padding(top = 6.dp),
-                            )
-                        })
+                // Satu isian untuk dua maksud: angka menyaring nomor namanya ("1" → Ar-Rahman),
+                // selain itu mencocokkan nama Latin dan artinya. Arab tidak ikut dicocokkan —
+                // pengguna yang mengetik Latin tidak mengharapkan kecocokan huruf Arab, dan
+                // sebaliknya pengguna yang menyalin Arab dari tempat lain tetap tertolong oleh
+                // layar Pencarian yang memang menelusuri Arab.
+                val kueri = cari.trim().lowercase()
+                val hasil = d.nama.filter { n ->
+                    kueri.isEmpty() ||
+                        (kueri.toIntOrNull()?.let { it == n.no } ?: false) ||
+                        n.latin.lowercase().contains(kueri) ||
+                        n.arti.lowercase().contains(kueri)
+                }
+                if (hasil.isEmpty()) {
+                    EmptyState(
+                        "Tidak ada nama yang cocok",
+                        "Coba kata lain — mis. nama, artinya, atau nomornya.",
+                    )
+                } else LazyColumn(state = listState) {
+                    items(hasil, key = { it.no }) { n ->
+                        KartuNamaAsmaul(n)
                     }
                 }
             }
         }
     }
+}
+
+/** Satu kartu nama — dipisah agar jalur render normal dan hasil cari memakai kartu yang sama. */
+@Composable
+private fun KartuNamaAsmaul(n: AsmaulData.Nama) {
+    // `isi` disebut bernama: parameter terakhir KartuEntri adalah `aksi`, dan lambda ekor tanpa
+    // nama akan mendarat di sana.
+    KartuEntri(judul = n.latin, lencana = listOf("${n.no}"), isi = {
+        ArabText(n.arab, 28f, modifier = Modifier.padding(top = 8.dp))
+        Text(
+            n.arti,
+            style = MaterialTheme.typography.bodyMedium,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+            modifier = Modifier.padding(top = 6.dp),
+        )
+    })
 }

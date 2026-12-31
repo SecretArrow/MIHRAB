@@ -10,17 +10,22 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.PathEffect
-import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.imageResource
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.drawText
 import androidx.compose.ui.text.rememberTextMeasurer
+import androidx.compose.ui.unit.IntOffset
+import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import id.or.kemenag.yasintahlil.R
 import id.or.kemenag.yasintahlil.core.util.MapProjection
 import id.or.kemenag.yasintahlil.core.util.QiblaCalc
 import kotlin.math.roundToInt
@@ -29,11 +34,15 @@ import kotlin.math.roundToInt
  * Peta skematik **offline**: menampilkan posisi pengguna, Ka'bah, dan rute lingkaran besar
  * di antara keduanya — tanpa ubin jaringan dan tanpa API key (aplikasi tetap 100% offline).
  * Latar berupa garis bantu (gratikula) 5°, bukan garis pantai, agar tidak menyajikan
- * geografi yang tidak akurat.
+ * geografi yang tidak akurat. Penanda Ka'bah memakai gambar `kabah.png` (bukan lagi bintang
+ * geometris) — permintaan pengguna 2026-12-31: *"gambar Arah Kiblat perbaiki berikan
+ * logo/gambar kakbahnya png"* — supaya tujuan rutenya terbaca sebagai Ka'bahnya sendiri.
  */
 @Composable
 fun KiblatMap(lat: Double, lon: Double, bearing: Double, modifier: Modifier = Modifier) {
     val tm = rememberTextMeasurer()
+    val ctx = LocalContext.current
+    val kabahImg = ImageBitmap.imageResource(ctx.resources, R.drawable.kabah)
 
     // Rute + ujung-ujungnya (titik pertama = pengguna, terakhir = Ka'bah), bujur di-unwrap.
     val path = remember(lat, lon) { QiblaCalc.greatCirclePath(lat, lon, 96) }
@@ -47,7 +56,6 @@ fun KiblatMap(lat: Double, lon: Double, bearing: Double, modifier: Modifier = Mo
 
     val grid = MaterialTheme.colorScheme.outlineVariant
     val route = MaterialTheme.colorScheme.primary
-    val gold = MaterialTheme.colorScheme.secondary
     val panel = MaterialTheme.colorScheme.surfaceVariant
     val ink = MaterialTheme.colorScheme.onSurfaceVariant
     val labelStyle = TextStyle(color = ink, fontSize = 10.sp)
@@ -107,9 +115,15 @@ fun KiblatMap(lat: Double, lon: Double, bearing: Double, modifier: Modifier = Mo
         }
         drawPath(p, route, style = Stroke(width = 4f, pathEffect = PathEffect.dashPathEffect(floatArrayOf(14f, 10f))))
 
-        // Penanda Ka'bah (bintang emas).
+        // Penanda Ka'bah — gambar kubus kiswahnya (kabah.png), berdiri di atas titik rutenya
+        // dan agak lebih besar dari titik pengguna: dialah tujuan rutenya.
         val kabah = at(QiblaCalc.KABAH_LAT, QiblaCalc.KABAH_LON)
-        drawStar(kabah, 9f, gold)
+        val sisi = 40.dp.toPx().toInt()
+        drawImage(
+            kabahImg,
+            dstOffset = IntOffset((kabah.x - sisi / 2).toInt(), (kabah.y - sisi / 2).toInt()),
+            dstSize = IntSize(sisi, sisi),
+        )
 
         // Penanda pengguna.
         val user = at(lat, lon)
@@ -129,19 +143,4 @@ fun KiblatMap(lat: Double, lon: Double, bearing: Double, modifier: Modifier = Mo
         val jarak = tm.measure("≈ $jarakKm km • azimut ${"%.1f".format(bearing)}°", labelStyle)
         drawText(jarak, topLeft = Offset(ox + 6f, oy + mapH - jarak.size.height - 4f))
     }
-}
-
-/** Bintang lima sudut sederhana (penanda Ka'bah) — geometri, tanpa makna figuratif. */
-private fun DrawScope.drawStar(c: Offset, r: Float, color: Color) {
-    val inner = r * 0.42f
-    val path = Path()
-    for (i in 0 until 10) {
-        val rad = if (i % 2 == 0) r else inner
-        val a = Math.toRadians(-90.0 + i * 36.0)
-        val x = c.x + (rad * Math.cos(a)).toFloat()
-        val y = c.y + (rad * Math.sin(a)).toFloat()
-        if (i == 0) path.moveTo(x, y) else path.lineTo(x, y)
-    }
-    path.close()
-    drawPath(path, color)
 }

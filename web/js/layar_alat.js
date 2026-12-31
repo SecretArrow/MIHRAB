@@ -125,11 +125,14 @@ Layar.ibadah = (wadah) => {
     menuBaris("🕌", "Sholat", null, () => Router.go("sholat")),
     menuBaris("💧", "Wudhu & Tayamum", null, () => Router.go("wudhu")),
   );
+  // Iqomah hidup di sini sejak 2026-12-31 (permintaan pengguna: "Iqomah pindahkan ke Ibadah
+  // (bukankah begini yang benar)???") — bersama bacaan seputar adzan, bukan lagi di menu Alat.
   bagianJudul("Lafaz Adzan", kolom);
   kolom.append(
-    menuBaris("👂", "Doa sebelum adzan", null, () => Router.go("adzan-doasebelum")),
+    menuBaris("👂", "Menjawab adzan", null, () => Router.go("adzan-doasebelum")),
     menuBaris("📣", "Adzan", null, () => Router.go("adzan-lafaz")),
     menuBaris("🙏", "Doa setelah adzan", null, () => Router.go("adzan-doasesudah")),
+    menuBaris("⏱", "Iqomah", null, () => Router.go("iqomah")),
   );
   bagianJudul("Referensi", kolom);
   kolom.append(
@@ -147,10 +150,10 @@ Layar.alat = (wadah) => {
   kepalaLayar(wadah, "Menu Alat", { kembali: false });
   const kolom = kolomLayar(wadah);
   bagianJudul("Waktu & arah", kolom);
+  // Iqomah pindah ke menu Ibadah (2026-12-31) — bersama bacaan seputar adzan.
   kolom.append(
     menuBaris("🕐", "Jadwal Sholat", null, () => Router.go("jadwal")),
     menuBaris("📣", "Adzan & Pengingat", null, () => Router.go("adzan")),
-    menuBaris("⏱", "Iqomah", null, () => Router.go("iqomah")),
     menuBaris("🧭", "Arah Kiblat", null, () => Router.go("kiblat")),
     menuBaris("📅", "Kalender", null, () => Router.go("kalender")),
   );
@@ -181,15 +184,36 @@ Layar.jadwal = async (wadah) => {
     return kotak;
   };
 
+  // Pengaturan lokasi & waktu diringkas satu kartu (permintaan pengguna, 2026-12-31: "perbaiki
+  // layout Jadwal sholat agar lebih menarik dan minimalis") — bukan deretan dropdown dan kartu
+  // keterangan yang bertumpuk: label di kiri, nilai di kanan, penjelasannya satu baris pendek.
+  const kartuAtur = kartuIsi(() => {});
+  kartuAtur.className = "kartu-atur-jadwal";
+  const atur = (label, nilai, opsi, onPilih) => {
+    const b = el("div", "atur-baris");
+    b.append(el("span", "atur-label", label), tombolTeks(`${nilai} ▾`, () => {
+      kotakOpsi.textContent = "";
+      kotakOpsi.hidden = false;
+      kotakOpsi.dataset.dari = label;
+      opsi.forEach((o) => {
+        kotakOpsi.appendChild(tombolTeks(o.label, () => { onPilih(o); kotakOpsi.hidden = true; },
+          "tombol-teks dropdown-isi"));
+      });
+    }, "tombol-teks atur-nilai"));
+    return b;
+  };
+  const kotakOpsi = el("div", "atur-opsi");
+  kotakOpsi.hidden = true;
+
   // Metode
-  kolom.appendChild(pilihDropdown("Metode",
+  kartuAtur.appendChild(atur("Metode",
     (PrayerCalc.METHOD[Simpanan.get("metode")] || {}).label || "Kemenag",
     Object.keys(PrayerCalc.METHOD).map((id) => ({
       id, label: `${PrayerCalc.METHOD[id].label} — ${JadwalHariIni.metodeRingkas(id)}`,
     })), (o) => { Simpanan.set("metode", o.id); Router.segar(); }));
 
   // Kota (31 dari bundel) — GPS menggantikan kota.
-  kolom.appendChild(pilihDropdown("Kota", Simpanan.get("city"),
+  kartuAtur.appendChild(atur("Kota", Simpanan.get("city"),
     (kotaD.kota || []).map((k) => ({ id: k.nama, label: k.nama, lat: k.lat, lon: k.lon })),
     (o) => {
       Simpanan.set("city", o.id);
@@ -200,9 +224,10 @@ Layar.jadwal = async (wadah) => {
       Router.segar();
     }));
 
-  const barisGps = el("div", "chip");
+  // GPS sekali ambil + ikuti perubahan lokasi.
+  const barisGps = el("div", "atur-baris");
   const pesanGps = el("span", "kecil", "");
-  barisGps.append(tombolTeks("Pakai lokasi GPS", () => {
+  barisGps.append(tombolTeks("Pakai GPS", () => {
     if (!navigator.geolocation) { pesanGps.textContent = "Peramban tidak menyediakan lokasi."; return; }
     pesanGps.textContent = "Mencari perbaikan lokasi GPS…";
     navigator.geolocation.getCurrentPosition((pos) => {
@@ -216,19 +241,22 @@ Layar.jadwal = async (wadah) => {
       pesanGps.textContent = "Lokasi belum diperoleh — pastikan izin lokasi aktif lalu coba lagi.";
     }, { enableHighAccuracy: true, timeout: 20000 });
   }, "tombol-teks outline"));
-  barisGps.appendChild(pesanGps);
-  kolom.appendChild(barisGps);
-  kolom.appendChild(filterChip("Ikuti perubahan lokasi", Simpanan.get("jadwalIkut"), () => {
+  barisGps.appendChild(filterChip("Ikuti perubahan lokasi", Simpanan.get("jadwalIkut"), () => {
     Simpanan.set("jadwalIkut", !Simpanan.get("jadwalIkut"));
     Router.segar();
   }));
-  kolom.appendChild(kartuKeterangan("Jadwal dihitung ulang saat Anda berpindah ≥ 1 km (Android); " +
+  kartuAtur.appendChild(barisGps);
+  kartuAtur.appendChild(pesanGps);
+  kartuAtur.appendChild(el("p", "kecil", "Jadwal dihitung ulang saat Anda berpindah ≥ 1 km (Android); " +
     "di web jadwal diperbarui saat tombol GPS ditekan atau kota dipilih."));
 
   // Zona waktu
-  kolom.appendChild(pilihDropdown("Zona waktu",
+  kartuAtur.appendChild(atur("Zona waktu",
     (JadwalHariIni.ZONA_OPTIONS.find((z) => z.id === Simpanan.get("tz")) || JadwalHariIni.ZONA_OPTIONS[0]).label,
     JadwalHariIni.ZONA_OPTIONS, (o) => { Simpanan.set("tz", o.id); Router.segar(); }));
+
+  kartuAtur.appendChild(kotakOpsi);
+  kolom.appendChild(kartuAtur);
 
   // Hasil — enam waktu + berikutnya
   const kotak = kartuIsi((d) => {
@@ -270,7 +298,12 @@ Layar.kiblat = (wadah) => {
     "Azimut dihitung di perangkat dari koordinat Ka'bah yang diterbitkan SIHAT Bimas Islam (E-Kiblat). " +
     (Simpanan.get("useGps") ? "Sumber lokasi: GPS perangkat." : "Sumber lokasi: kota terpilih (atur di menu Jadwal).")));
 
-  // Kompas kanvas — DeviceOrientation (bila ada) + peta lingkaran besar offline.
+  // Kompas kanvas — DeviceOrientation (bila ada) + peta lingkaran besar offline. Ka'bahnya
+  // memakai gambar img/kabah.png (permintaan pengguna 2026-12-31: "perbaiki berikan
+  // logo/gambar kakbahnya png") — di pusat kompas (jarum emas menunjuk kepadanya) dan sebagai
+  // penanda tujuan rute pada peta.
+  const kabahImg = new Image();
+  kabahImg.src = "img/kabah.png";
   const kompas = el("canvas", "kiblat-kompas");
   kompas.width = 480; kompas.height = 480;
   const peta = el("canvas", "kiblat-peta");
@@ -291,18 +324,25 @@ Layar.kiblat = (wadah) => {
     c.beginPath(); c.moveTo(cx, cy);
     c.lineTo(cx + Math.sin(utara * Math.PI / 180) * (r - 24), cy - Math.cos(utara * Math.PI / 180) * (r - 24));
     c.stroke();
-    // Jarum emas: kiblat relatif = bearing − azimuth.
+    // Jarum emas: kiblat relatif = bearing − azimuth — berhenti di tepi Ka'bah, bukan
+    // menembus pusatnya: ia menunjuk KE Ka'bah.
     const rel = (bearing - (azimuth != null ? azimuth : 0)) * Math.PI / 180;
+    const sisi = 96; // ukuran Ka'bah pada kanvas 480
     c.strokeStyle = "#C9A227"; c.lineWidth = 10;
     c.beginPath(); c.moveTo(cx, cy);
-    c.lineTo(cx + Math.sin(rel) * (r - 24), cy - Math.cos(rel) * (r - 24));
+    c.lineTo(cx + Math.sin(rel) * (r - sisi / 2 - 8), cy - Math.cos(rel) * (r - sisi / 2 - 8));
     c.stroke();
-    c.fillStyle = "#C0392B";
-    c.beginPath(); c.arc(cx, cy, 8, 0, Math.PI * 2); c.fill();
+    if (kabahImg.complete && kabahImg.naturalWidth) {
+      c.drawImage(kabahImg, cx - sisi / 2, cy - sisi / 2, sisi, sisi);
+    } else {
+      c.fillStyle = "#C0392B";
+      c.beginPath(); c.arc(cx, cy, 8, 0, Math.PI * 2); c.fill();
+    }
   };
   gambarKompas();
+  kabahImg.addEventListener("load", gambarKompas);
   kolom.appendChild(kompas);
-  kolom.appendChild(el("p", "kecil", "Jarum emas = kiblat • garis abu = utara. " +
+  kolom.appendChild(el("p", "kecil", "Jarum emas menunjuk Ka'bah di pusat • garis abu = utara. " +
     (azimuth == null ? "Arahkan perangkat: kompas peramban aktif bila perangkat punya sensor (butuh HTTPS)." : "")));
   if (typeof DeviceOrientationEvent !== "undefined") {
     const handler = (e) => {
@@ -349,27 +389,38 @@ Layar.kiblat = (wadah) => {
     pts.forEach((p2, i) => { if (i === 0) c.moveTo(px(p2.lon), py(p2.lat)); else c.lineTo(px(p2.lon), py(p2.lat)); });
     c.stroke();
     c.setLineDash([]);
-    // Ka'bah — bintang emas
+    // Ka'bah — gambar kubus kiswahnya (kabah.png), berdiri di atas titik rutenya; bintang emas
+    // hanya cadangan saat gambar belum termuat.
     const kx2 = px(QiblaCalc.KABAH.lon), ky2 = py(QiblaCalc.KABAH.lat);
-    c.fillStyle = "#C9A227";
-    c.beginPath();
-    for (let i = 0; i < 10; i++) {
-      const rr = i % 2 === 0 ? 14 : 6;
-      const a = -Math.PI / 2 + i * Math.PI / 5;
-      c[i === 0 ? "moveTo" : "lineTo"](kx2 + Math.cos(a) * rr, ky2 + Math.sin(a) * rr);
+    if (kabahImg.complete && kabahImg.naturalWidth) {
+      c.drawImage(kabahImg, kx2 - 24, ky2 - 24, 48, 48);
+    } else {
+      c.fillStyle = "#C9A227";
+      c.beginPath();
+      for (let i = 0; i < 10; i++) {
+        const rr = i % 2 === 0 ? 14 : 6;
+        const a = -Math.PI / 2 + i * Math.PI / 5;
+        c[i === 0 ? "moveTo" : "lineTo"](kx2 + Math.cos(a) * rr, ky2 + Math.sin(a) * rr);
+      }
+      c.closePath(); c.fill();
     }
-    c.closePath(); c.fill();
     // Anda — titik zamrud
     c.fillStyle = "#0B7A55";
     c.beginPath(); c.arc(px(lon), py(lat), 10, 0, Math.PI * 2); c.fill();
     c.fillStyle = "#1D1B15";
     c.font = "bold 22px system-ui";
-    c.fillText("Ka'bah", kx2 + 18, ky2 - 8);
-    c.fillText("Anda", px(lon) + 16, py(lat) + 26);
+    // Label dijepit ke dalam kanvas: saat titiknya dekat tepi kanan, labelnya berpindah ke
+    // kirinya — label yang terpotong tepi lebih buruk daripada label yang sedikit menjauh.
+    c.textAlign = kx2 + 70 > w ? "right" : "left";
+    c.fillText("Ka'bah", kx2 + (kx2 + 70 > w ? -30 : 18), ky2 - 8);
+    c.textAlign = px(lon) + 70 > w ? "right" : "left";
+    c.fillText("Anda", px(lon) + (px(lon) + 70 > w ? -16 : 16), py(lat) + 26);
+    c.textAlign = "left";
     c.fillText("U ↑", 10, 26);
     c.fillText(`≈ ${Math.round(jarak).toLocaleString("id-ID")} km • azimut ${bearing.toFixed(1)}°`, 10, h - 10);
   };
   gambarPeta();
+  kabahImg.addEventListener("load", gambarPeta);
   kolom.appendChild(el("h2", "bagian-judul", "Peta arah kiblat (offline)"));
   kolom.appendChild(peta);
   const barisKiblat = el("div", "chip");
@@ -395,10 +446,16 @@ Layar.kalender = (wadah) => {
   const hariIni = new Date();
   let geser = 0;
 
+  // Satu baris rata kiri-kanan (permintaan pengguna 2026-12-31: "buat pad kalender jadi 1 baris
+  // … buat ada yang rata kanan dan kiri"): Masehi di kiri, Hijriah + weton di kanan — bukan tiga
+  // baris bertumpuk.
   const kartuHariIni = kartuIsi((d) => {
-    d.appendChild(el("h3", null, FormatWaktu.tanggalIndo(hariIni)));
-    d.appendChild(lencana(HijriCalc.ringkas(hariIni, corr)));
-    d.appendChild(el("p", null, KalenderJawa.weton(hariIni)));
+    const baris = el("div", "kalender-pad");
+    baris.append(
+      el("span", "kalender-pad-masehi", FormatWaktu.tanggalIndo(hariIni)),
+      el("span", "kalender-pad-sisi", `${HijriCalc.ringkas(hariIni, corr)} • ${KalenderJawa.weton(hariIni)}`),
+    );
+    d.appendChild(baris);
   });
   kolom.appendChild(kartuHariIni);
 
@@ -507,6 +564,15 @@ Layar.tasbih = (wadah) => {
   const putaran = Math.floor(hitung / target);
   const sub = el("span", "tasbih-sub", putaran >= 1 ? `${putaran}x` : `dari ${target}`);
   lingkar.append(angka, sub);
+  // Cincin kemajuan (permintaan pengguna, 2026-12-31: "buat tombol Tasbih Digital yang
+  // menarik"): bilah emas mengitari tombol sesuai hitungan terhadap target putaran yang
+  // sedang berjalan — penuh tepat saat target dicapai, lalu mulai lagi untuk putaran
+  // berikutnya (Nx). Digambar lewat conic-gradient pada var --p (persen).
+  const perbaruiCincin = () => {
+    const kini = target > 0 ? (hitung % target) / target * 100 : 0;
+    lingkar.style.setProperty("--p", String(Math.max(0, Math.min(100, kini))));
+  };
+  perbaruiCincin();
   lingkar.setAttribute("aria-label", `Hitungan tasbih ${hitung} dari ${target} — ketuk untuk menambah`);
   lingkar.addEventListener("click", () => {
     const mode = Simpanan.get("umbalTasbih");
@@ -520,6 +586,7 @@ Layar.tasbih = (wadah) => {
     const p = Math.floor(hitung / target);
     sub.textContent = p >= 1 ? `${p}x` : `dari ${target}`;
     lingkar.classList.toggle("tercapai", hitung >= target);
+    perbaruiCincin();
   });
   // Arena geser: tap-hold lalu seret tombol ke posisi yang diinginkan (permintaan pengguna
   // 2026-12-24, sama dengan Android). Ketukan biasa tetap menghitung; pelepasan setelah
@@ -718,29 +785,43 @@ Layar.asmaul = async (wadah) => {
   kolom.appendChild(el("p", "kecil", a.keterangan || ""));
   const daftar = el("div", "daftar-ayat");
   kolom.appendChild(daftar);
-  const isian = el("input");
-  isian.type = "number"; isian.min = 1; isian.max = 99; isian.placeholder = "Nama ke-";
-  isian.className = "isian-ayat";
-  const barisLompat = el("div", "baris-lompat");
-  barisLompat.append(isian, tombolTeks("Ke nama", () => {
-    const n = parseInt(isian.value, 10);
-    const target = daftar.querySelector(`[data-nama="${n}"]`);
-    if (target) target.scrollIntoView({ behavior: "smooth", block: "center" });
-  }));
-  kolom.appendChild(barisLompat);
-  (a.nama || []).forEach((n) => {
-    const kartu = kartuIsi((d) => {
-      const atas = el("div", "kartu-atas");
-      atas.appendChild(el("h3", null, n.latin));
-      atas.appendChild(lencana(String(n.no)));
-      d.appendChild(atas);
-      const p = el("p", "arab asmaul-arab", n.arab);
-      d.appendChild(p);
-      d.appendChild(el("p", "kecil", n.arti));
+  // Kotak cari (permintaan pengguna 2026-12-31: "di Asmaul Husna beri kolom search") —
+  // menggantikan isian "Nama ke-" + tombol "Ke nama": satu isian untuk dua maksud (angka =
+  // nomor nama, selain itu nama/artinya) dan daftarnya menyaring langsung saat diketik.
+  const cari = el("input", "isian-cari");
+  cari.type = "search";
+  cari.placeholder = "Cari nama / arti / nomor…";
+  cari.setAttribute("aria-label", "Cari nama Asmaul Husna");
+  kolom.appendChild(cari);
+  const semuaNama = a.nama || [];
+  const tampilkan = () => {
+    daftar.textContent = "";
+    const kueri = cari.value.trim().toLowerCase();
+    const angka = parseInt(kueri, 10);
+    const hasil = semuaNama.filter((n) => !kueri ||
+      (Number.isFinite(angka) && String(angka) === kueri && n.no === angka) ||
+      n.latin.toLowerCase().includes(kueri) ||
+      n.arti.toLowerCase().includes(kueri));
+    if (!hasil.length) {
+      daftar.appendChild(kosong("Tidak ada nama yang cocok — coba kata lain."));
+      return;
+    }
+    hasil.forEach((n) => {
+      const kartu = kartuIsi((d) => {
+        const atas = el("div", "kartu-atas");
+        atas.appendChild(el("h3", null, n.latin));
+        atas.appendChild(lencana(String(n.no)));
+        d.appendChild(atas);
+        const p = el("p", "arab asmaul-arab", n.arab);
+        d.appendChild(p);
+        d.appendChild(el("p", "kecil", n.arti));
+      });
+      kartu.dataset.nama = n.no;
+      daftar.appendChild(kartu);
     });
-    kartu.dataset.nama = n.no;
-    daftar.appendChild(kartu);
-  });
+  };
+  cari.addEventListener("input", tampilkan);
+  tampilkan();
 };
 
 /* ═══ Khataman & Streak (feature/khataman) ════════════════════════════════════════════════ */
@@ -886,18 +967,38 @@ const IndeksCari = {
     (bacaan.bacaan || []).forEach((b) => dok.push({
       id: `bacaan:${b.id}`, judul: b.judul, teks: [b.kapan, b.terjemahan, b.latin, b.arab].filter(Boolean), rute: "sholat",
     }));
-    (wudhu.wudhu?.langkah || []).concat(wudhu.tayamum?.langkah || []).forEach((l, i) => dok.push({
-      id: `wudhu:${i}`, judul: l.judul, teks: [l.keterangan].filter(Boolean), rute: "wudhu",
+    // Langkah wudhu & tayamum (kontennya kini terpisah, 2026-12-31) — masing-masing menunjuk
+    // layar isinya sendiri; lafaz niat & doanya ikut terindeks dari bagiannya.
+    (wudhu.wudhu?.langkah || []).forEach((l, i) => dok.push({
+      id: `wudhu:w${i}`, judul: l.judul, teks: [l.keterangan].filter(Boolean), rute: "wudhu/cara",
     }));
+    (wudhu.tayamum?.langkah || []).forEach((l, i) => dok.push({
+      id: `wudhu:t${i}`, judul: l.judul, teks: [l.keterangan].filter(Boolean), rute: "wudhu/tayamum",
+    }));
+    [["wudhu", "wudhu"], ["tayamum", "tayamum"]].forEach(([bagian]) => {
+      const b = wudhu[bagian] || {};
+      [b.niat, b.doa_setelah].filter(Boolean).forEach((m) => dok.push({
+        id: `bersuci:${bagian}:${m.judul}`, judul: m.judul,
+        teks: [m.terjemahan, m.latin, m.arab].filter(Boolean), rute: `wudhu/${bagian === "wudhu" ? "cara" : "tayamum"}`,
+      }));
+    });
     (ghaib.syarat || []).concat(jenazah.syarat || []).forEach((s, i) => dok.push({
       id: `syarat:${i}`, judul: "Syarat sholat khusus", teks: [s], rute: "sholat-ghaib",
     }));
     dok.push({ id: "ghaib:utama", judul: ghaib.judul, teks: [ghaib.dalil, ghaib.catatan_mazhab].filter(Boolean), rute: "sholat-ghaib" });
     dok.push({ id: "jenazah:utama", judul: jenazah.judul, teks: [jenazah.dalil, jenazah.catatan_mazhab].filter(Boolean), rute: "sholat-jenazah" });
-    [adzan.adzan, adzan.menjawab_adzan, adzan.sholawat_setelah_adzan, adzan.doa_setelah_adzan]
-      .filter(Boolean).forEach((m, i) => dok.push({
-        id: `adzan:${i}`, judul: m.judul || "Adzan", teks: [m.terjemahan, m.latin].filter(Boolean), rute: "adzan-lafaz",
-      }));
+    (adzan.adzan?.daftar || []).forEach((l, i) => dok.push({
+      id: `adzan:${i}`, judul: `Adzan — kalimat ${i + 1}`, teks: [l.terjemahan, l.latin, l.arab].filter(Boolean), rute: "adzan-lafaz",
+    }));
+    // Menjawab adzan: satu dokumen per pasangan (id kartu mengikuti layarnya, 2026-12-31).
+    (adzan.menjawab_adzan?.daftar || []).forEach((l, i) => dok.push({
+      id: `doa:menjawab_adzan${i + 1}`, judul: `Menjawab adzan — muadzin: ${l.muadzin}`,
+      teks: [l.muadzin, l.terjemahan, l.latin, l.arab].filter(Boolean), rute: "adzan-doasebelum",
+    }));
+    [adzan.sholawat_setelah_adzan, adzan.doa_setelah_adzan].filter(Boolean).forEach((m) => dok.push({
+      id: `doa:${m.judul || "adzan"}`, judul: m.judul || "Doa setelah adzan",
+      teks: [m.terjemahan, m.latin, m.arab].filter(Boolean), rute: "adzan-doasesudah",
+    }));
     (adzan.iqomah?.daftar || []).forEach((l, i) => dok.push({
       id: `iqomah:${i}`, judul: `Iqomah kalimat ${i + 1}`, teks: [l.terjemahan, l.latin].filter(Boolean), rute: "iqomah",
     }));
@@ -1191,8 +1292,8 @@ Layar["keterangan/:id"] = async (wadah, { id: asal }) => {
   const NAMA = {
     yasin: "Surat Yasin", tahlil: "Tahlil", dzikir: "Dzikir & Doa", sholat: "Sholat",
     wudhu: "Wudhu & Tayamum", ghaib: "Sholat Ghaib", jenazah: "Sholat Jenazah",
-    adzan: "Adzan & Pengingat", iqomah: "Iqomah", kiblat: "Arah Kiblat", jadwal: "Jadwal Sholat",
-    kalender: "Kalender",
+    adzan: "Adzan & Pengingat", doa_sebelum_adzan: "Menjawab adzan", iqomah: "Iqomah",
+    kiblat: "Arah Kiblat", jadwal: "Jadwal Sholat", kalender: "Kalender",
   };
   kepalaLayar(wadah, `Keterangan — ${NAMA[asal] || asal}`);
   const kolom = kolomLayar(wadah);
@@ -1248,6 +1349,14 @@ Layar["keterangan/:id"] = async (wadah, { id: asal }) => {
       bagian("Dalil", `${g.dalil || ""} ${g.catatan_rujukan || ""}`);
       bagian("Syarat", g.syarat || []);
       bagian("Catatan mazhab", g.catatan_mazhab || "");
+    } else if (asal === "doa_sebelum_adzan") {
+      try {
+        const a = await Konten.baca("adzan.json");
+        bagian("Menjawab adzan", "Tidak ada satu doa khusus yang wajib tepat sebelum adzan. Yang " +
+          "disyariatkan ketika adzan dikumandangkan: " + (a.menjawab_adzan?.catatan ||
+          "menjawab tiap lafaz muadzin sampai adzan selesai — pasangan tiap lafaznya ada di layarnya.") +
+          " Doa setelah adzan ada di layarnya sendiri.");
+      } catch { /* tanpa bundel */ }
     } else if (asal === "adzan") {
       bagian("Pengingat", "Pengingat adzan berjalan sebagai notifikasi di aplikasi Android. " +
         "Versi web menampilkan jadwal dan pengaturannya; notifikasi peramban berbunyi selama " +

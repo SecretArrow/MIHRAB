@@ -78,9 +78,9 @@ class KeadaanLayarSaatDiputarTest {
         // Onboarding: halaman pengantar yang sedang terbuka — pengguna baru yang memutar
         // perangkat di tengah pengantar tidak dilempar ke halaman pertama.
         Triple("feature/onboarding/OnboardingScreen.kt", "halaman", "halaman pengantar yang sedang terbuka"),
-        // Asmaul Husna: isian nomor "Ke nama" — mengetik ulang nomornya hanya karena memutar
+        // Asmaul Husna: isian cari — mengetik ulang kriterianya hanya karena memutar
         // perangkat adalah kehilangan yang tak dipulihkan sendiri.
-        Triple("feature/asmaul/AsmaulHusnaScreen.kt", "lompat", "nomor nama yang sedang diketik"),
+        Triple("feature/asmaul/AsmaulHusnaScreen.kt", "cari", "kata kunci cari nama yang sedang diketik"),
         // Kalender: bulan yang sedang dilihat + hari yang dipilih pengguna.
         Triple("feature/kalender/KalenderScreen.kt", "bulanGeser", "bulan kalender yang sedang dilihat"),
         Triple("feature/kalender/KalenderScreen.kt", "hariPilih", "tanggal yang dipilih pengguna di kisi"),

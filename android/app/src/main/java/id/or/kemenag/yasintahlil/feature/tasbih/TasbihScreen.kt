@@ -1,8 +1,8 @@
 package id.or.kemenag.yasintahlil.feature.tasbih
 
 import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
-import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.gestures.detectDragGesturesAfterLongPress
@@ -43,6 +43,9 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.graphics.StrokeCap
+import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalDensity
@@ -76,10 +79,17 @@ import kotlinx.coroutines.delay
  * diberi jeda agar terasa/terdengar sebagai dua — menandai target tercapai (TANPA teks "Target
  * tercapai" di layar; umpan baliknya cukup dari getar/bunyi dan ganti warna lingkaran).
  *
- * Susunannya mengikuti desain terkini: target chips di **atas**, diikuti baris "Reset hari ini" +
- * "Riwayat 7 hari" (riwayatnya layar tersendiri), dan lingkaran ketuk di **bawah** — angka besar
- * dengan hitungan putaran ("2x") di bawahnya saat hitungan sudah melewati target. Ikon bel di
- * kanan-atas membuka layar Keterangan Tasbih, rumah teks penjelasan yang dahulu menumpuk di sini.
+ * Tata letaknya dirapikan untuk layar sempit (permintaan pengguna, 2026-12-31: *"perbauiki layout
+ * untuk mobile view '33 99 100 999 Lainnya ↺ Reset hari ini Riwayat 7 hari'"*): judul dan ikon
+ * belnya sekarang satu baris (bukan baris bel sendiri yang menggantung), deretan chip targetnya
+ * tetap satu baris geser, dan aksi reset/riwayat menyusul sebagai deretan kecil — bukan tiga baris
+ * tombol bertumpuk yang merebut tinggi layar dari tombol ketuknya sendiri.
+ *
+ * Tombol ketuknya sendiri dibuat menarik (permintaan yang sama: *"buat tombol Tasbih Digital
+ * yang menarik"*): lingkaran besar dengan **cincin kemajuan** — bilah emas yang mengitari tombol
+ * sesuai hitungan terhadap targetnya — angka besar di tengah, dan warna yang berganti saat target
+ * tercapai supaya capaian itu terlihat sekilas dari jauh; pengguna tasbih sering tidak menatap layar
+ * saat menghitung.
  *
  * Hitungan teratur ulang tiap ganti hari — satu baris Room per tanggal — dan 7 hari terakhir
  * tetap dapat dibuka dari layar riwayatnya.
@@ -118,12 +128,16 @@ fun TasbihScreen(go: (String) -> Unit) {
         Modifier.fillMaxSize().padding(16.dp).verticalScroll(rememberScrollState()),
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
-        Text(NamaLayar.TASBIH, style = MaterialTheme.typography.titleLarge)
-
-        // ---- Ikon bel → layar Keterangan Tasbih ---------------------------------------------------
-        // Teks penjelasan (getar, putaran, reset harian, target) tinggal di layar keterangan yang
-        // dibuka dari sini — badan layar cukup alat hitungnya saja.
-        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.End) {
+        // Judul dan ikon belnya satu baris (permintaan pengguna 2026-12-31: *"perbauiki layout
+        // untuk mobile view"*) — bukan baris bel sendiri yang menggantung dan memakan tinggi layar
+        // tanpa isi. Teks penjelasan tasbih tinggal di layar keterangan yang dibuka dari bel ini.
+        Row(
+            Modifier.fillMaxWidth(),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(8.dp),
+        ) {
+            Text(NamaLayar.TASBIH, style = MaterialTheme.typography.titleLarge,
+                modifier = Modifier.weight(1f))
             IconButton(
                 onClick = { go(Routes.TASBIH_INFO) },
                 modifier = Modifier
@@ -150,15 +164,16 @@ fun TasbihScreen(go: (String) -> Unit) {
             FilterChip(s.target !in targetPilihan, { dialogTerbuka = true }, { Text("Lainnya") })
         }
 
-        // ---- Reset + riwayat — mengikuti baris target -------------------------------------------------
+        // ---- Reset + riwayat — deretan aksi kecil, bukan tombol besar bertumpuk -----------------------
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             OutlinedButton(onClick = { vm.reset() }) {
-                Icon(Icons.Filled.Refresh, contentDescription = null, modifier = Modifier.size(18.dp))
-                Spacer(Modifier.width(6.dp))
-                Text("Reset hari ini")
+                Icon(Icons.Filled.Refresh, contentDescription = null, modifier = Modifier.size(16.dp))
+                Spacer(Modifier.width(4.dp))
+                Text("Reset hari ini", style = MaterialTheme.typography.labelMedium)
             }
             OutlinedButton(onClick = { go(Routes.TASBIH_RIWAYAT) }) {
-                Text("Riwayat ${TasbihViewModel.RIWAYAT_HARI} hari")
+                Text("Riwayat ${TasbihViewModel.RIWAYAT_HARI} hari",
+                    style = MaterialTheme.typography.labelMedium)
             }
         }
 
@@ -205,7 +220,6 @@ fun TasbihScreen(go: (String) -> Unit) {
                     }
                     .clip(CircleShape)
                     .background(latar)
-                    .border(4.dp, MaterialTheme.colorScheme.primary.copy(alpha = 0.3f), CircleShape)
                     .pointerInput(ruangX, ruangY) {
                         detectDragGesturesAfterLongPress(
                             onDragStart = {
@@ -248,6 +262,26 @@ fun TasbihScreen(go: (String) -> Unit) {
                     },
                 contentAlignment = Alignment.Center,
             ) {
+                // Cincin kemajuan (permintaan pengguna, 2026-12-31: *"buat tombol Tasbih Digital
+                // yang menarik"*): bilah emas mengitari tombol sesuai hitungan terhadap target
+                // putaran yang sedang berjalan — penuh tepat saat target dicapai, lalu mulai lagi
+                // untuk putaran berikutnya (Nx), sejalan dengan label putarannya di tengah. Ujungnya
+                // memakai StrokeCap.Round agar bilahnya terasa sebagai lingkar, bukan juring.
+                val warnaBilah = MaterialTheme.colorScheme.secondary
+                val warnaJalur = MaterialTheme.colorScheme.secondary.copy(alpha = 0.22f)
+                Canvas(Modifier.fillMaxSize()) {
+                    val tebal = 8.dp.toPx()
+                    val inset = tebal / 2 + 2.dp.toPx()
+                    val ukuran = Size(size.width - inset * 2, size.height - inset * 2)
+                    val sudutKini = (s.hitung % s.target).coerceAtLeast(0)
+                    val sudut = if (s.target > 0) 360f * sudutKini / s.target else 0f
+                    drawArc(warnaJalur, -90f, 360f, useCenter = false,
+                        topLeft = Offset(inset, inset), size = ukuran,
+                        style = Stroke(tebal, cap = StrokeCap.Round))
+                    drawArc(warnaBilah, -90f, sudut, useCenter = false,
+                        topLeft = Offset(inset, inset), size = ukuran,
+                        style = Stroke(tebal, cap = StrokeCap.Round))
+                }
                 Column(
                     horizontalAlignment = Alignment.CenterHorizontally,
                     verticalArrangement = Arrangement.spacedBy(4.dp),

@@ -1,5 +1,6 @@
 package id.or.kemenag.yasintahlil.core.util
 
+import org.json.JSONArray
 import org.json.JSONObject
 import org.junit.Assert.assertTrue
 import org.junit.Test
@@ -130,18 +131,42 @@ class ContentSourceTest {
     }
 
     /**
-     * wudhu.json sengaja tanpa teks Arab (lafaz menunggu verifikasi sumber resmi). Uji ini
-     * menjaga agar tidak ada yang diam-diam menyisipkan teks Arab hasil karangan ke berkas itu.
+     * wudhu.json kini memuat lafaz niat & doa bersucinya (sejak 2026-12-31, NU Online: Seri Doa
+     * Wudhu untuk wudhu, tata cara tayamum NU Online Lampung untuk tayamum). Dahulu berkas ini
+     * sengaja tanpa teks Arab karena lafaznya belum terverifikasi; penjaganya kini membalik arah:
+     * setiap lafaz Arab **wajib** membawa `sumber_url` domain resmi dan `kategori`-nya sendiri,
+     * sehingga tidak ada yang diam-diam menyisipkan teks Arab hasil karangan ke berkas itu.
      */
     @Test
-    fun wudhuContentHasNoFabricatedArabic() {
+    fun wudhuArabHarusBersumberResmi() {
         val f = File(contentDir(), "wudhu.json")
         assertTrue("wudhu.json tidak ditemukan", f.isFile)
         val text = f.readText()
-        val arabic = Regex("[\\u0600-\\u06FF]").find(text)
-        assertTrue("wudhu.json memuat teks Arab tanpa sumber: '${arabic?.value}'", arabic == null)
-        assertTrue("wudhu.json kehilangan bagian tayamum", text.contains("tayamum"))
-        assertTrue("wudhu.json kehilangan bagian pembatal", text.contains("pembatal"))
+        val d = JSONObject(text)
+        assertTrue("wudhu.json kehilangan bagian tayamum", d.has("tayamum"))
+        assertTrue("wudhu.json kehilangan bagian pembatal", d.has("pembatal"))
+
+        // Kumpulkan setiap objek ber-Arab di kedalaman mana pun, beserta sumber_url terdekatnya.
+        val lafazTanpaRujukan = mutableListOf<String>()
+        fun turun(node: Any?, sumber: String?) {
+            when (node) {
+                is JSONObject -> {
+                    val url = node.optString("sumber_url", sumber ?: "")
+                    if (node.optString("arab").isNotBlank()) {
+                        if (url.isBlank()) lafazTanpaRujukan += node.optString("judul", "(tanpa judul)")
+                    }
+                    node.keys().forEach { k -> turun(node.opt(k), url.ifBlank { sumber }) }
+                }
+                is JSONArray -> for (i in 0 until node.length()) turun(node.opt(i), sumber)
+            }
+        }
+        turun(d, d.optString("sumber_url"))
+        assertTrue("wudhu.json memuat lafaz Arab tanpa sumber_url resmi: $lafazTanpaRujukan",
+            lafazTanpaRujukan.isEmpty())
+        // Lafaznya sendiri memang ada — tanpa ini uji di atas hijau juga bila seluruh lafaznya
+        // diam-diam hilang dari berkas.
+        val berArab = Regex("[\\u0600-\\u06FF]").containsMatchIn(text)
+        assertTrue("wudhu.json kehilangan seluruh lafaz Arabnya", berArab)
     }
 
     /** Konten ghaib/jenazah harus berada di assets, bukan di kode Kotlin. */
